@@ -1,8 +1,0 @@
-node_modules/
-.next/
-out/
-public/images/opt/
-.env*
-!.env.example
-*.tsbuildinfo
-next-env.d.ts
