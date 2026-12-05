@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090806">
+  <meta name="description" content="VenusLuxe — a curated destination for premium beauty, fashion, electronics and lifestyle products.">
+  <title>VenusLuxe | Luxury, Delivered Worldwide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">WORLDWIDE EXPORT ENQUIRIES WELCOME <span>✦</span> PERSONAL SERVICE FROM VENUSLUXE</div>
+  <header class="site-header">
+    <div class="header-main container">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      <a class="brand" href="#" aria-label="VenusLuxe home"><img src="assets/venusluxe-logo.webp" alt="VenusLuxe crowned gold logo"></a>
+      <form class="search-box" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products">
+        <select id="categorySearch" aria-label="Search category"><option value="all">All categories</option></select>
+        <button aria-label="Search">⌕</button>
+      </form>
+      <div class="header-actions">
+        <button class="header-action" id="accountBtn"><span class="action-icon">♙</span><span>Account</span></button>
+        <button class="header-action" id="wishlistTopBtn"><span class="action-icon">♡</span><span>Wishlist</span><b class="count" id="wishCount">0</b></button>
+        <button class="header-action" id="cartTopBtn"><span class="action-icon">♧</span><span>Cart</span><b class="count" id="cartCount">0</b></button>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container nav-inner">
+        <a href="#home" class="active">Home</a>
+        <a href="#categories">Shop by category</a>
+        <a href="#products">All products</a>
+        <a href="#worldwide">Worldwide orders</a>
+        <a href="#about">About VenusLuxe</a>
+        <button class="nav-contact" id="navChatBtn">Contact the owner <span>↗</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> THE VENUSLUXE COLLECTION</div>
+        <h1>Discover a world<br>of <em>exceptional</em> finds.</h1>
+        <p>Beauty, fashion, technology and everyday essentials — thoughtfully selected and available for worldwide enquiries.</p>
+        <div class="hero-buttons"><a class="btn btn-gold" href="#products">Explore collection <span>→</span></a><button class="btn btn-outline" id="heroChatBtn">Speak to the owner</button></div>
+        <div class="hero-proof"><div class="proof-item"><b>01</b><span>One dedicated seller</span></div><div class="proof-item"><b>02</b><span>Personal order support</span></div><div class="proof-item"><b>03</b><span>Worldwide enquiries</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame"><img src="assets/design-reference.webp" alt="Luxury gold bars and premium dark-gold product styling"></div>
+        <div class="hero-stamp"><span>VL</span><small>CURATED<br>WITH CARE</small></div>
+        <div class="hero-caption">LUXURY IN EVERY DETAIL <span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="benefits container">
+      <div><span class="benefit-icon">◇</span><div><b>Direct owner contact</b><small>Talk to one dedicated seller</small></div></div>
+      <div><span class="benefit-icon">◎</span><div><b>Worldwide enquiries</b><small>Discuss international delivery</small></div></div>
+      <div><span class="benefit-icon">⌑</span><div><b>Personal order assistance</b><small>Support from selection to request</small></div></div>
+      <div><span class="benefit-icon">✧</span><div><b>Curated collections</b><small>Multiple categories, one destination</small></div></div>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading"><div><div class="eyebrow">EXPLORE VENUSLUXE</div><h2>Shop by category</h2></div><a href="#products" class="text-link">View all products <span>→</span></a></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="featured-band">
+      <div class="container featured-inner">
+        <div><div class="eyebrow">A MORE PERSONAL WAY TO SHOP</div><h2>One store. Many possibilities.</h2><p>Build your wishlist, add items to your cart and send your order request directly to the VenusLuxe owner.</p></div>
+        <button class="btn btn-gold" id="featuredChatBtn">Make an enquiry <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="section container" id="products">
+      <div class="section-heading products-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Explore our products</h2><p class="muted">Browse the collection and contact the owner for availability, pricing and export details.</p></div>
+        <div class="view-tools"><label class="filter-label">Sort by <select id="sortSelect"><option value="featured">Featured</option><option value="name">Name: A–Z</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label></div>
+      </div>
+      <div class="shop-toolbar"><div class="category-pills" id="categoryPills"><button class="pill active" data-category="all">All</button></div><div class="results-label" id="resultsLabel">Showing all products</div></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No products found</h3><p>Try another search or category.</p><button class="btn btn-outline-dark" id="clearFiltersBtn">Clear filters</button></div>
+    </section>
+
+    <section class="worldwide-section" id="worldwide"><div class="container worldwide-inner">
+      <div class="worldwide-mark">VL</div><div><div class="eyebrow">FROM OUR STORE TO YOUR DOOR</div><h2>Shopping across borders?</h2><p>Tell us what you need and where you are located. The owner can discuss availability, quantities, shipping options and export arrangements with you directly.</p></div>
+      <button class="btn btn-gold" id="exportChatBtn">Discuss an international order <span>→</span></button>
+    </div></section>
+
+    <section class="section about-section container" id="about"><div class="about-logo"><img src="assets/venusluxe-logo.webp" alt="VenusLuxe logo"></div><div><div class="eyebrow">THE VENUSLUXE EXPERIENCE</div><h2>Personal service.<br><em>Elevated selection.</em></h2><p>VenusLuxe is an owner-operated online store bringing together products across beauty, fashion, electronics and lifestyle. Every enquiry goes directly to the store owner, so you can discuss your needs before confirming an order.</p><button class="text-link" id="aboutChatBtn">Get in touch with the owner <span>→</span></button></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><div class="footer-brand"><img src="assets/venusluxe-logo.webp" alt="VenusLuxe"><p>Luxury-inspired finds, with personal service.</p></div><div><b>Explore</b><a href="#categories">Categories</a><a href="#products">All products</a><a href="#worldwide">Worldwide orders</a></div><div><b>Customer care</b><a href="#" id="footerContact">Contact the owner</a><a href="#" id="footerAccount">My account</a><a href="#" id="footerCart">Shopping cart</a></div><div><b>Shopping information</b><p>Prices and availability are confirmed directly with the owner. No online payment is collected on this demo storefront.</p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> VenusLuxe. All rights reserved.</span><span>Designed in black & gold.</span></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawer-head"><div><small>YOUR SELECTION</small><h3>Shopping cart <span id="cartTitleCount">(0)</span></h3></div><button class="close-btn" data-close>×</button></div><div class="drawer-body" id="cartItems"></div><div class="drawer-foot"><div class="drawer-total"><span>Estimated subtotal</span><b id="cartSubtotal">Price on request</b></div><p>Final pricing, shipping and availability are confirmed by the owner. No payment is taken here.</p><button class="btn btn-gold full" id="checkoutBtn">Continue to order request →</button><button class="btn btn-quiet full" data-close>Continue shopping</button></div></aside>
+  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist"><div class="drawer-head"><div><small>SAVED FOR LATER</small><h3>Your wishlist</h3></div><button class="close-btn" data-close>×</button></div><div class="drawer-body" id="wishlistItems"></div></aside>
+
+  <section class="modal" id="accountModal"><div class="modal-head"><div><small>WELCOME TO VENUSLUXE</small><h3>Your account</h3></div><button class="close-btn" data-close>×</button></div><div class="tab-switch"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div><form id="accountForm" class="form-stack"><label id="nameField" class="hidden">Full name<input name="name" placeholder="Your full name"></label><label>Email address<input type="email" name="email" required placeholder="you@example.com"></label><label>Password<input type="password" name="password" required minlength="4" placeholder="Enter password"></label><button class="btn btn-gold full" id="accountSubmit">Sign in</button><p class="form-note">Demo account interface only. Account information is stored in this browser, not on a secure server.</p></form><div class="account-summary hidden" id="accountSummary"></div></section>
+
+  <section class="modal wide-modal" id="checkoutModal"><div class="modal-head"><div><small>ORDER ENQUIRY</small><h3>Request your order</h3></div><button class="close-btn" data-close>×</button></div><p class="modal-intro">Send your selected items and contact details to the owner. This is an order request only — no payment method is included.</p><form id="checkoutForm" class="form-stack"><div class="form-grid"><label>Full name<input name="name" required placeholder="Your name"></label><label>Email or WhatsApp<input name="contact" required placeholder="Email address or phone"></label><label>Country<input name="country" required placeholder="Your country"></label><label>City / delivery area<input name="city" placeholder="City"></label></div><label>Order notes<textarea name="notes" rows="3" placeholder="Preferred quantities, product options, export or delivery questions..."></textarea></label><div class="order-review" id="checkoutReview"></div><button class="btn btn-gold full">Send order request to owner →</button><p class="form-note">This demo prepares an enquiry on this device. Connect a backend or business messaging account to receive real orders.</p></form></section>
+
+  <aside class="chat-panel" id="chatPanel"><div class="chat-head"><div class="owner-avatar">VL</div><div><b>VenusLuxe Owner</b><small><i></i> Direct enquiry channel</small></div><button class="close-btn" id="chatClose">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-date">TODAY</div><div class="chat-bubble owner-message">Welcome to VenusLuxe. How can I help you today? You can ask about products, availability, bulk orders or international shipping.</div></div><div class="chat-quick"><button data-quick="I would like to know more about a product.">Product enquiry</button><button data-quick="I am interested in an international order.">Export enquiry</button></div><form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="Write your message..." required><button aria-label="Send message">➤</button></form><div class="chat-disclaimer">Demo chat: messages stay in this browser until a real messaging service is connected.</div></aside>
+  <button class="floating-chat" id="floatingChat" aria-label="Chat with owner">✉<span>Chat with owner</span></button>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
