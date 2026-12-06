@@ -1038,7 +1038,7 @@ window.VL_DATA = {
       "type": "TV and video",
       "price": 260,
       "was": 299,
-      "inStock": false,
+      "inStock": true,
       "exportMin": 3,
       "desc": "Sample description. Replace this with the material, quality and what is in the package for your 43 inch smart tv.",
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
