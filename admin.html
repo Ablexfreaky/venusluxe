@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- The editor may only talk to GitHub. This also stops a stray script from sending your token elsewhere. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Shop editor | VenusLuxe</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiM0YTE3NTIiLz48cGF0aCBkPSJNMTAgMTdoNi4yTDI0IDMybDcuOC0xNUgzOEwyNCA0MnoiIGZpbGw9IiNlN2I2NWMiLz48cGF0aCBkPSJNMjQgNWwxLjA3IDQuOTFMMjkuMyA3LjJsLTIuNzEgNC4yMyA0LjkxIDEuMDctNC45MSAxLjA3IDIuNzEgNC4yMy00LjIzLTIuNzFMMjQgMjBsLTEuMDctNC45MS00LjIzIDIuNzEgMi43MS00LjIzLTQuOTEtMS4wNyA0LjkxLTEuMDdMMTguNyA3LjJsNC4yMyAyLjcxeiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=" type="image/svg+xml">
+<style>
+:root {
+  --brand-dark: #2a0b30; --brand: #5b1d63; --brand-soft: #f0e6f2;
+  --accent: #c4245c; --accent-dark: #9f1a49; --gold: #e7b65c;
+  --bg: #f5f2f7; --surface: #fff; --ink: #1e1222; --muted: #6b5f70; --line: #e4dde8;
+  --ok: #17704f; --error: #b3261e;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif; }
+body.has-bar { padding-bottom: 100px; }
+h1, h2, h3 { margin: 0 0 10px; line-height: 1.25; }
+h1 { font-size: 24px; } h2 { font-size: 19px; } h3 { font-size: 16px; }
+p { margin: 0 0 12px; }
+a { color: var(--brand); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { width: min(880px, 100% - 24px); margin-inline: auto; }
+.muted { color: var(--muted); } .small { font-size: 13.5px; }
+
+.top { background: var(--brand-dark); color: #fff; }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.brandmark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; }
+.brandmark svg { width: 34px; height: 34px; }
+.top-nav { display: flex; align-items: center; gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.top-nav a { color: #fff; }
+.who { opacity: .8; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main { display: block; padding: 18px 0 40px; }
+main:focus { outline: none; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.narrow { max-width: 540px; margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border-radius: 999px; border: 1.5px solid transparent; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; position: relative; text-align: center; }
+.btn:hover { background: var(--accent-dark); }
+.btn.alt { background: var(--surface); color: var(--brand); border-color: var(--brand); }
+.btn.alt:hover { background: var(--brand-soft); }
+.btn.gold { background: var(--gold); color: var(--brand-dark); }
+.btn.gold:hover { background: #f2c878; }
+.btn.danger { background: var(--error); }
+.btn.block { width: 100%; }
+.btn.sm { min-height: 40px; padding: 6px 16px; font-size: 15px; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.link { background: none; border: 0; padding: 8px 0; color: var(--brand); text-decoration: underline; }
+.link.light { color: #fff; padding: 0; }
+.link.red { color: var(--error); }
+
+.field { display: grid; gap: 5px; margin-bottom: 14px; min-width: 0; }
+.field > span:first-child { font-weight: 600; font-size: 15px; }
+input[type=text], input[type=email], input[type=tel], input[type=number], input[type=search], input[type=password], select, textarea {
+  width: 100%; min-height: 46px; padding: 9px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; min-width: 0; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgba(91, 29, 99, .15); }
+.field.bad input, .field.bad textarea, .field.bad .money { border-color: var(--error); }
+.err { color: var(--error); font-size: 14px; }
+.two { display: grid; gap: 0 14px; }
+.money { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; padding-left: 12px; min-height: 46px; min-width: 0; }
+.money:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(91, 29, 99, .15); }
+.money input { border: 0; box-shadow: none !important; min-height: 42px; padding: 6px 10px 6px 6px; background: transparent; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 14px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand); flex: none; }
+.pw { display: flex; gap: 8px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.tabs a { padding: 9px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.tabs a.on { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+.tools { display: grid; gap: 8px; margin-bottom: 10px; }
+
+.prow { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "thumb main edit" "price sold sold"; gap: 8px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+.prow .thumb { grid-area: thumb; } .prow .pmain { grid-area: main; min-width: 0; } .prow .pedit { grid-area: edit; }
+.prow .money { grid-area: price; width: 140px; } .prow .switch { grid-area: sold; justify-self: end; }
+.prow.is-sold .thumb { opacity: .5; filter: grayscale(.7); }
+.prow.is-sold .pname { color: var(--muted); }
+.prow.is-new { border-color: var(--accent); }
+.thumb { width: 64px; height: 64px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #f1ebf3; display: block; }
+.thumb img, .thumb svg, .frame img, .frame svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pname { background: none; border: 0; padding: 0; text-align: left; font-weight: 600; font-size: 16px; display: block; max-width: 100%; overflow-wrap: anywhere; }
+.pname:hover { text-decoration: underline; }
+.switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 46px; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.track { width: 48px; height: 28px; border-radius: 14px; background: #cfc5d3; position: relative; transition: background .15s; flex: none; }
+.track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(20px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.photo { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; align-items: start; }
+.frame { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #f1ebf3; border: 1px solid var(--line); }
+.frame img.missing { visibility: hidden; }
+.file-btn { overflow: hidden; }
+.sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 8px; justify-items: start; background: var(--bg); border-radius: 12px; padding: 10px; }
+.tile .frame { width: 100%; }
+.tile strong { font-size: 14px; }
+.bn { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.bn:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+
+.note { padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.note p { margin: 0; }
+.note.ok { background: #e4f4ec; border: 1px solid #b5dcc8; }
+.note.bad { background: #fbe9e7; border: 1px solid #f1c0ba; }
+.note.info { background: #fdf4e2; border: 1px solid #f0d79f; }
+details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; }
+ol.steps { padding-left: 22px; margin: 10px 0 0; } ol.steps li { margin-bottom: 8px; }
+code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font-size: .92em; overflow-wrap: anywhere; }
+
+.bar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; background: var(--brand-dark); color: #fff; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.bar-in { width: min(880px, 100%); margin-inline: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.bar-in .acts { display: flex; gap: 8px; margin-left: auto; }
+.bar .btn.alt { background: transparent; color: #fff; border-color: #fff; }
+.bar .btn.alt:hover { background: rgba(255,255,255,.12); }
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(30, 18, 34, .6); display: grid; place-items: center; padding: 16px; }
+.modal .box { background: #fff; border-radius: 16px; padding: 20px; width: min(420px, 100%); }
+.modal .btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.toasts { position: fixed; left: 12px; right: 12px; bottom: 90px; z-index: 60; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.toast { background: var(--brand-dark); color: #fff; border-radius: 999px; padding: 10px 18px; box-shadow: 0 10px 28px rgba(42, 11, 48, .3); font-size: 15px; }
+
+@media (min-width: 700px) {
+  .two { grid-template-columns: 1fr 1fr; }
+  .tools { grid-template-columns: minmax(0, 1fr) 200px auto; }
+  .prow { grid-template-columns: 64px minmax(0, 1fr) 140px auto auto; grid-template-areas: "thumb main price sold edit"; }
+  .prow .switch { justify-self: start; }
+  .photo { grid-template-columns: 170px minmax(0, 1fr); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brandmark" href="#products">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#5b1d63"/><path d="M10 17h6.2L24 32l7.8-15H38L24 42z" fill="#e7b65c"/><path d="M24 5l1.07 4.91L29.3 7.2l-2.71 4.23 4.91 1.07-4.91 1.07 2.71 4.23-4.23-2.71L24 20l-1.07-4.91-4.23 2.71 2.71-4.23-4.91-1.07 4.91-1.07L18.7 7.2l4.23 2.71z" fill="#fff"/></svg>
+      <span>VenusLuxe shop editor</span>
+    </a>
+    <nav class="top-nav" aria-label="Editor">
+      <a href="index.html" target="_blank" rel="noopener">View shop</a>
+      <span id="who" class="who" hidden></span>
+      <button type="button" class="link light" id="disc" data-act="disconnect" hidden>Disconnect</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1"></main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <strong id="barText" aria-live="polite"></strong>
+    <div class="acts">
+      <button type="button" class="btn alt sm" data-act="discard">Discard</button>
+      <button type="button" class="btn gold sm" id="pubBtn" data-act="publish">Publish changes</button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:20px">Please turn on JavaScript to use the editor.</p></noscript>
+
+<script>
+/* Original line-free product illustrations, used until real photos are added. */
+(function () {
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const f = c => Math.max(0, Math.min(255, Math.round(amt < 0 ? c * (1 + amt) : c + (255 - c) * amt)));
+    return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(c => f(c).toString(16).padStart(2, "0")).join("");
+  }
+
+  // c = main colour, d = darker, l = lighter
+  const draw = {
+    wig: (c, d, l) => `<path d="M100 28C62 28 48 60 50 92c2 28-14 40-8 66 5 20 30 24 38 10-8-22-6-48-4-70h48c2 22 4 48-4 70 8 14 33 10 38-10 6-26-10-38-8-66 2-32-12-64-50-64z" fill="${c}"/><ellipse cx="100" cy="96" rx="27" ry="35" fill="#e9d6d0"/><path d="M72 92c0-30 14-42 30-42 4 18 22 26 28 34 0-30-12-48-30-48-22 0-34 22-28 56z" fill="${d}"/><path d="M58 70c-6 30 4 52-6 84M142 70c6 30-4 52 6 84" stroke="${l}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M92 131h16v22H92z" fill="#e9d6d0"/>`,
+    curly: (c, d, l) => { let s = ""; [[100,52,30],[70,66,26],[130,66,26],[58,96,24],[142,96,24],[62,126,22],[138,126,22],[86,48,22],[116,48,22]].forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${c}"/><path d="M${p[0]-10} ${p[1]}a10 10 0 1 1 10 10" stroke="${l}" stroke-width="3" fill="none" stroke-linecap="round"/>`); return s + `<ellipse cx="100" cy="104" rx="28" ry="36" fill="#e9d6d0"/><path d="M70 92c8-4 24-12 30-26 8 14 20 20 32 24-2-22-14-36-32-36s-30 16-30 38z" fill="${d}"/><path d="M92 138h16v22H92z" fill="#e9d6d0"/>`; },
+    bundle: (c, d, l) => [52, 100, 148].map((x, i) => `<path d="M${x-14} 38h28c8 30-14 52-2 82 8 20 4 36-8 48-4-14-16-8-18-26-3-24 14-36 4-60-6-14-8-30-4-44z" fill="${i === 1 ? d : c}"/><path d="M${x} 46c6 28-14 48-2 78 4 12 4 22 0 32" stroke="${l}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="${x-17}" y="32" width="34" height="14" rx="4" fill="#e7b65c"/>`).join(""),
+    closure: (c, d, l) => `<rect x="62" y="38" width="76" height="52" rx="10" fill="#e9d6d0"/><path d="M100 40v48" stroke="${d}" stroke-width="3"/><path d="M62 62c-8 36 8 62-8 98h40c-6-32 8-52 2-84zM138 62c8 36-8 62 8 98h-40c6-32-8-52-2-84z" fill="${c}"/><path d="M76 84c-6 28 4 44-4 66M124 84c6 28-4 44 4 66" stroke="${l}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    phone: (c, d, l) => `<rect x="62" y="24" width="76" height="152" rx="16" fill="${d}"/><rect x="68" y="30" width="64" height="140" rx="11" fill="${c}"/><circle cx="100" cy="112" r="30" fill="${l}" opacity=".55"/><circle cx="118" cy="88" r="16" fill="#e7b65c" opacity=".85"/><rect x="86" y="35" width="28" height="9" rx="4.5" fill="#120b18"/>`,
+    buttonphone: (c, d, l) => { let k = ""; for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) k += `<rect x="${79+q*15}" y="${111+r*14}" width="12" height="9" rx="3" fill="${l}"/>`; return `<rect x="68" y="24" width="64" height="152" rx="18" fill="${c}"/><rect x="77" y="40" width="46" height="56" rx="5" fill="#cfe6df"/><rect x="88" y="31" width="24" height="3" rx="1.5" fill="${d}"/><rect x="84" y="100" width="32" height="6" rx="3" fill="${d}"/>${k}`; },
+    case: (c, d, l) => `<rect x="60" y="26" width="80" height="148" rx="20" fill="${c}"/><rect x="68" y="34" width="38" height="38" rx="11" fill="${d}"/><circle cx="79" cy="45" r="7" fill="#17111c"/><circle cx="95" cy="61" r="7" fill="#17111c"/><circle cx="100" cy="122" r="18" fill="none" stroke="${l}" stroke-width="5"/>`,
+    dress: (c, d, l) => `<path d="M80 30l10 14h20l10-14 8 4-8 40 38 94c-34 12-82 12-116 0l38-94-8-40z" fill="${c}"/><path d="M80 74h40l2 10H78z" fill="#e7b65c"/><path d="M90 86L74 172M110 86l16 86M100 86v90" stroke="${d}" stroke-width="3" fill="none"/>`,
+    shirt: (c, d, l) => `<path d="M72 36l-34 20-12 48 22 6 10-30v88h84V80l10 30 22-6-12-48-34-20-14 10h-28z" fill="${c}"/><path d="M72 36l28 22-14 14-16-28zM128 36l-28 22 14 14 16-28z" fill="${l}"/><path d="M100 58v110" stroke="${d}" stroke-width="3"/><g fill="${d}"><circle cx="106" cy="80" r="3"/><circle cx="106" cy="104" r="3"/><circle cx="106" cy="128" r="3"/><circle cx="106" cy="152" r="3"/></g>`,
+    hoodie: (c, d, l) => `<path d="M70 50l-32 18-14 72 22 6 14-44v68h80v-68l14 44 22-6-14-72-32-18z" fill="${c}"/><path d="M70 50c0-36 60-36 60 0-8 22-52 22-60 0z" fill="${d}"/><path d="M80 128h40l10 28H70z" fill="${d}"/><path d="M90 68v28M110 68v28" stroke="${l}" stroke-width="3" stroke-linecap="round"/><rect x="60" y="164" width="80" height="10" rx="3" fill="${d}"/>`,
+    lipstick: (c, d, l) => `<path d="M84 90V52c0-8 12-26 32-26v64z" fill="${c}"/><path d="M92 90V50c4-8 10-14 16-18v58z" fill="${l}" opacity=".5"/><rect x="78" y="88" width="44" height="26" rx="3" fill="#e7b65c"/><rect x="72" y="112" width="56" height="64" rx="6" fill="#2a1030"/><rect x="82" y="118" width="6" height="52" rx="3" fill="#6b3b72"/>`,
+    palette: (c, d, l) => { const t = [c, d, l, "#e7b65c", "#8d5a43", "#c98a9b", shade(c,.4), shade(c,-.5), "#e8cdbb", "#6d4a9c", "#b5651d", "#3d2a34"]; return `<rect x="28" y="50" width="144" height="108" rx="12" fill="#2a1030"/>` + t.map((x, i) => `<rect x="${38+(i%4)*32}" y="${60+Math.floor(i/4)*31}" width="28" height="27" rx="6" fill="${x}"/>`).join(""); },
+    foundation: (c, d, l) => `<rect x="86" y="26" width="28" height="30" rx="4" fill="#2a1030"/><rect x="90" y="54" width="20" height="14" fill="#e7b65c"/><rect x="66" y="66" width="68" height="108" rx="16" fill="${c}"/><rect x="74" y="74" width="9" height="90" rx="4.5" fill="${l}" opacity=".6"/><rect x="82" y="108" width="40" height="34" rx="3" fill="#fff" opacity=".85"/>`,
+    brushes: (c, d, l) => [0,1,2,3].map(i => `<g transform="rotate(${-24+i*16} 100 170)"><rect x="96" y="82" width="8" height="82" rx="4" fill="#2a1030"/><rect x="94" y="68" width="12" height="18" fill="#e7b65c"/><path d="M94 68c-8-16-2-34 6-40 8 6 14 24 6 40z" fill="${i%2 ? c : l}"/></g>`).join("") + `<path d="M64 128h72l-8 48H72z" fill="${d}"/>`,
+    headphones: (c, d, l) => `<path d="M46 118V96c0-72 108-72 108 0v22" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/><rect x="32" y="102" width="36" height="64" rx="17" fill="${d}"/><rect x="132" y="102" width="36" height="64" rx="17" fill="${d}"/><rect x="58" y="110" width="14" height="48" rx="7" fill="${l}"/><rect x="128" y="110" width="14" height="48" rx="7" fill="${l}"/>`,
+    earbuds: (c, d, l) => `<rect x="48" y="102" width="104" height="66" rx="30" fill="${c}"/><path d="M50 128h100" stroke="${d}" stroke-width="3"/><circle cx="100" cy="146" r="4" fill="#e7b65c"/><g fill="${d}"><circle cx="70" cy="52" r="18"/><rect x="72" y="52" width="11" height="42" rx="5.5"/><circle cx="130" cy="52" r="18"/><rect x="117" y="52" width="11" height="42" rx="5.5"/></g><g fill="${l}"><circle cx="66" cy="50" r="7"/><circle cx="134" cy="50" r="7"/></g>`,
+    laptop: (c, d, l) => `<rect x="44" y="44" width="112" height="82" rx="8" fill="${d}"/><rect x="51" y="51" width="98" height="68" rx="3" fill="${l}"/><path d="M51 108l32-30 24 20 20-16 22 18v19H51z" fill="${c}"/><circle cx="126" cy="68" r="8" fill="#e7b65c"/><path d="M26 130h148l-8 18H34z" fill="${c}"/><rect x="86" y="130" width="28" height="5" rx="2" fill="${d}"/>`,
+    tv: (c, d, l) => `<rect x="24" y="40" width="152" height="100" rx="8" fill="${d}"/><rect x="31" y="47" width="138" height="86" rx="3" fill="${c}"/><path d="M31 133c30-50 54-30 76-44s40-20 62-8v52z" fill="${l}" opacity=".6"/><circle cx="62" cy="72" r="11" fill="#e7b65c"/><path d="M70 164l16-24h28l16 24" stroke="${d}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    powerbank: (c, d, l) => `<rect x="58" y="32" width="84" height="142" rx="18" fill="${c}"/><rect x="68" y="42" width="11" height="120" rx="5.5" fill="${l}" opacity=".55"/><path d="M108 74l-20 34h14l-8 30 24-40h-14z" fill="#e7b65c"/><g fill="${d}"><circle cx="86" cy="156" r="4"/><circle cx="100" cy="156" r="4"/><circle cx="114" cy="156" r="4"/></g>`,
+    speaker: (c, d, l) => `<rect x="54" y="30" width="92" height="146" rx="30" fill="${c}"/><circle cx="100" cy="72" r="19" fill="${d}"/><circle cx="100" cy="72" r="8" fill="${l}"/><circle cx="100" cy="128" r="33" fill="${d}"/><circle cx="100" cy="128" r="15" fill="${l}"/><rect x="88" y="24" width="24" height="8" rx="4" fill="#e7b65c"/>`,
+    sneaker: (c, d, l) => `<path d="M30 122V78c14 8 30 6 40-6l34 32c20 14 66 10 68 36v8H30z" fill="${c}"/><path d="M30 144h142v8c0 6-4 10-10 10H40c-6 0-10-4-10-10z" fill="#fff"/><path d="M76 88l-12 12M90 100l-12 12M104 110l-12 12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 128c30 0 50 14 80 14" stroke="${d}" stroke-width="7" fill="none"/>`,
+    heel: (c, d, l) => `<path d="M42 54c14 4 20 42 54 62 22 12 58 12 74 32 4 8 0 14-10 14h-40c-18 0-30-28-54-34l-6-2c-18-6-26-42-18-72z" fill="${c}"/><path d="M46 122h20l-4 46H50z" fill="${d}"/><path d="M52 72c8 22 22 38 44 50" stroke="${l}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    handbag: (c, d, l) => `<path d="M70 84V66c0-40 60-40 60 0v18" fill="none" stroke="${d}" stroke-width="9"/><path d="M48 78h104l16 90c0 6-4 8-10 8H42c-6 0-10-2-10-8z" fill="${c}"/><path d="M48 78h104l4 24c-30 28-82 28-112 0z" fill="${d}"/><rect x="90" y="114" width="20" height="18" rx="5" fill="#e7b65c"/>`,
+    backpack: (c, d, l) => `<path d="M80 46c0-24 40-24 40 0" fill="none" stroke="${d}" stroke-width="8"/><rect x="50" y="42" width="100" height="134" rx="34" fill="${c}"/><rect x="62" y="104" width="76" height="60" rx="14" fill="${d}"/><path d="M72 118h56M68 76c18-12 46-12 64 0" stroke="${l}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    necklace: (c, d, l) => `<path d="M46 34c0 62 30 102 54 102s54-40 54-102" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M60 34c0 40 18 68 40 68s40-28 40-68" fill="none" stroke="${d}" stroke-width="2.5"/><path d="M100 134l18 20-18 24-18-24z" fill="#7c3a8c"/><path d="M100 134l6 20-6 24-18-24z" fill="#a86bb5"/><circle cx="100" cy="102" r="7" fill="${c}"/>`,
+    watch: (c, d, l) => `<rect x="80" y="18" width="40" height="164" rx="10" fill="#3a2030"/><circle cx="100" cy="100" r="48" fill="${c}"/><circle cx="100" cy="100" r="38" fill="#fdfbfd"/><path d="M100 100V74M100 100l20 11" stroke="#2a1030" stroke-width="5" stroke-linecap="round"/><g fill="${d}"><circle cx="100" cy="68" r="3"/><circle cx="132" cy="100" r="3"/><circle cx="100" cy="132" r="3"/><circle cx="68" cy="100" r="3"/></g><rect x="147" y="93" width="9" height="14" rx="3" fill="${d}"/>`,
+    earrings: (c, d, l) => [66, 134].map(x => `<circle cx="${x}" cy="48" r="9" fill="none" stroke="${c}" stroke-width="5"/><path d="M${x} 58v36" stroke="${d}" stroke-width="3"/><path d="M${x} 90c-4 16-22 32-22 50a22 22 0 0 0 44 0c0-18-18-34-22-50z" fill="${c}"/><circle cx="${x-8}" cy="136" r="6" fill="${l}"/>`).join(""),
+    lamp: (c, d, l) => `<path d="M66 34h68l24 62H42z" fill="${l}"/><rect x="96" y="96" width="8" height="18" fill="#e7b65c"/><path d="M82 112h36c20 14 22 46 2 62H80c-20-16-18-48 2-62z" fill="${c}"/><path d="M84 124c-8 12-8 26-2 36" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    pot: (c, d, l) => `<rect x="42" y="88" width="116" height="76" rx="16" fill="${c}"/><rect x="36" y="76" width="128" height="16" rx="8" fill="${d}"/><path d="M64 76c8-22 64-22 72 0z" fill="${l}"/><rect x="88" y="48" width="24" height="12" rx="6" fill="#2a1030"/><path d="M42 108H24M158 108h18" stroke="#2a1030" stroke-width="10" stroke-linecap="round"/>`,
+    blanket: (c, d, l) => `<rect x="36" y="118" width="128" height="42" rx="14" fill="${d}"/><rect x="42" y="82" width="116" height="42" rx="14" fill="${c}"/><rect x="48" y="48" width="104" height="40" rx="14" fill="${l}"/><path d="M60 68h80M54 102h92M48 139h104" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" opacity=".7"/>`
+  };
+
+  window.VL_ART = function (kind, color, label) {
+    const c = color || "#6b2464";
+    const fn = draw[kind] || draw.handbag;
+    // Pale colours get a deeper backdrop so they stay visible.
+    const n = parseInt(c.slice(1), 16);
+    const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    const bg = lum > 0.7 ? "#ddd2e0" : "#f1ebf3";
+    const a11y = label ? `role="img" aria-label="${String(label).replace(/[&<>"]/g, "")}"` : `aria-hidden="true"`;
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" ${a11y}><rect width="200" height="200" fill="${bg}"/><ellipse cx="100" cy="180" rx="62" ry="6" fill="#2a0b30" opacity=".12"/>${fn(c, shade(c, -0.28), shade(c, 0.38))}</svg>`;
+  };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  const API = "https://api.github.com";
+  const STORE_KEY = "venusluxe-editor-v1";
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const friendly = msg => Object.assign(new Error(msg), { friendly: true });
+  const main = $("#main");
+
+  let conn = null;            // owner, repo, token, branch, prefix, sha
+  let data = null;            // the shop data being edited
+  let baseline = "", baseObj = null;
+  const pending = new Map();  // new photos not on GitHub yet: path -> { dataUrl, b64 }
+  const shown = new Map();    // photos just published, so they keep showing until the site updates
+  const errors = {};          // product id -> field errors
+  let notice = null, busy = "", startError = "";
+  let filter = { q: "", cat: "" };
+
+  /* ---------- Saved connection ---------- */
+  function readSaved() {
+    for (const k of ["localStorage", "sessionStorage"]) {
+      try { const v = JSON.parse(window[k].getItem(STORE_KEY)); if (v && v.token && v.repo) return v; } catch (e) { /* storage blocked */ }
+    }
+    return null;
+  }
+  function clearSaved() { for (const k of ["localStorage", "sessionStorage"]) try { window[k].removeItem(STORE_KEY); } catch (e) { /* ignore */ } }
+  function writeSaved(repo, token, remember) {
+    clearSaved();
+    try { (remember ? localStorage : sessionStorage).setItem(STORE_KEY, JSON.stringify({ repo, token, remember })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(STORE_KEY + "-repo", repo); } catch (e) { /* ignore */ }
+  }
+  function guessRepo() {
+    try { const r = localStorage.getItem(STORE_KEY + "-repo"); if (r) return r; } catch (e) { /* ignore */ }
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (m) return m[1] + "/" + (location.pathname.split("/")[1] && !/\.html?$/i.test(location.pathname.split("/")[1]) ? location.pathname.split("/")[1] : m[0]);
+    return "";
+  }
+
+  /* ---------- GitHub ---------- */
+  const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+  async function gh(method, path, body, accept) {
+    const headers = { Accept: accept || "application/vnd.github+json", Authorization: "Bearer " + conn.token, "X-GitHub-Api-Version": "2022-11-28" };
+    if (body) headers["Content-Type"] = "application/json";
+    const res = await fetch(API + path, { method, headers, cache: "no-store", body: body ? JSON.stringify(body) : undefined });
+    if (!res.ok) {
+      let msg = res.statusText;
+      try { msg = (await res.json()).message || msg; } catch (e) { /* no body */ }
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
+    return accept ? res : res.json();
+  }
+  const fileUrl = (path, extra) => `/repos/${conn.owner}/${conn.repo}/contents/${encPath(path)}?ref=${encodeURIComponent(conn.branch)}${extra || ""}`;
+  const toB64 = text => {
+    const bytes = new TextEncoder().encode(text);
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+  function explain(e) {
+    if (e.friendly) return e.message;
+    if (e.status === undefined) return "Could not reach GitHub. Check your internet connection and try again.";
+    if (e.status === 401) return "GitHub did not accept the token. It may be copied wrongly or may have expired. Make a new token and connect again.";
+    if (e.status === 403) return /rate limit/i.test(e.message) ? "GitHub says there were too many requests. Wait a few minutes and try again." : "This token is not allowed to change the repository. When you create the token, choose this repository and set Contents to Read and write.";
+    if (e.status === 404) return "GitHub cannot find this repository, or the token has no access to it. Check the name and the token's repository access.";
+    if (e.status === 409 || e.status === 422) return "The shop file on GitHub was changed after you opened the editor, maybe from another phone or computer. Reload this page to get the latest version, then repeat your last edits.";
+    return "GitHub said: " + e.message;
+  }
+
+  /* ---------- Data ---------- */
+  function parseData(text) {
+    const k = text.indexOf("window.VL_DATA"), a = text.indexOf("{", k), b = text.lastIndexOf("}");
+    if (k < 0 || a < 0 || b < a) throw friendly("data.js does not look right. Upload the original file again.");
+    return JSON.parse(text.slice(a, b + 1));
+  }
+  function normalize(d) {
+    d = d && typeof d === "object" ? d : {};
+    d.settings = Object.assign({ currencySymbol: "$", sampleMode: true, topStrip: "", footerText: "" }, d.settings);
+    d.settings.contact = Object.assign({ whatsapp: "", telegram: "", email: "", phone: "", location: "" }, d.settings.contact);
+    const b = Array.isArray(d.settings.banners) ? d.settings.banners : [];
+    d.settings.banners = [0, 1, 2].map(i => Object.assign({ title: "", text: "", button: "", link: "#shop", image: "" }, b[i]));
+    d.categories = Array.isArray(d.categories) ? d.categories : [];
+    d.categories.forEach(c => { c.types = Array.isArray(c.types) ? c.types : []; c.image = c.image || ""; });
+    d.products = (Array.isArray(d.products) ? d.products : []).map(p => Object.assign(
+      { name: "", cat: "", type: "", price: 0, was: 0, inStock: true, exportMin: 10, desc: "", details: "", art: "", added: 0, image: "", colors: [{ name: "Standard", hex: "#6b2464" }], option: null }, p));
+    if (!d.categories.length) throw friendly("data.js has no categories. Upload the original file again.");
+    return d;
+  }
+  const snap = () => JSON.stringify(data);
+  function setBaseline() { baseline = snap(); baseObj = JSON.parse(baseline); }
+  function changeCount() {
+    if (!data) return 0;
+    let n = 0;
+    const bm = new Map(baseObj.products.map(p => [p.id, JSON.stringify(p)]));
+    const cm = new Map(data.products.map(p => [p.id, JSON.stringify(p)]));
+    cm.forEach((s, id) => { if (bm.get(id) !== s) n++; });
+    bm.forEach((s, id) => { if (!cm.has(id)) n++; });
+    if (JSON.stringify(baseObj.settings) !== JSON.stringify(data.settings)) n++;
+    if (JSON.stringify(baseObj.categories) !== JSON.stringify(data.categories)) n++;
+    if (!n && JSON.stringify(baseObj.products.map(p => p.id)) !== JSON.stringify(data.products.map(p => p.id))) n++;
+    return n;
+  }
+  const round2 = v => Math.round((Number(v) || 0) * 100) / 100;
+
+  async function connect(repoText, token) {
+    const parts = repoText.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, "").split("/");
+    if (parts.length < 2 || !parts[0] || !parts[1]) throw friendly("Write the repository like this: your-username/venusluxe");
+    if (!token.trim()) throw friendly("Paste your access token.");
+    conn = { owner: parts[0], repo: parts[1], token: token.trim(), branch: "main", prefix: "", sha: "" };
+    try {
+      const repo = await gh("GET", `/repos/${conn.owner}/${conn.repo}`);
+      conn.branch = repo.default_branch || "main";
+      if (repo.permissions && repo.permissions.push === false) throw friendly("The token can only read this repository. Set Contents to Read and write when you create it.");
+      await loadData();
+    } catch (e) { conn = null; throw e; }
+  }
+  async function loadData() {
+    let found = null;
+    for (const dataPath of ["data.js", "js/data.js", "venusluxe/data.js", "venusluxe/js/data.js"]) {
+      try { found = { dataPath, file: await gh("GET", fileUrl(dataPath, "&t=" + Date.now())) }; break; }
+      catch (e) { if (e.status !== 404) throw e; }
+    }
+    if (!found) throw friendly("Connected, but data.js is not in this repository. Upload index.html, shop.js, data.js and admin.html to GitHub first.");
+    conn.dataPath = found.dataPath;
+    conn.prefix = found.dataPath.replace(/(js\/)?data\.js$/, "");
+    conn.sha = found.file.sha;
+    let text;
+    if (found.file.content) text = fromB64(found.file.content);
+    else text = await (await gh("GET", fileUrl(found.dataPath), null, "application/vnd.github.raw+json")).text();
+    data = normalize(parseData(text));
+    setBaseline();
+    pending.clear();
+  }
+
+  /* ---------- Small helpers for the screens ---------- */
+  const catOf = id => data.categories.find(c => c.id === id);
+  const sym = () => esc(data.settings.currencySymbol || "$");
+  function pic(path, art, color) {
+    const src = path && (pending.has(path) ? pending.get(path).dataUrl : shown.get(path) || path);
+    if (src) return `<img src="${esc(src)}" data-path="${esc(path)}" alt="">`;
+    return window.VL_ART ? window.VL_ART(art || "handbag", color || "#6b2464", "") : "";
+  }
+  const prodPic = p => pic(p.image, p.art, p.colors && p.colors[0] ? p.colors[0].hex : "");
+  function toast(msg) {
+    const t = document.createElement("div");
+    t.className = "toast"; t.textContent = msg;
+    $("#toasts").append(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+  function ask(title, text, yes, danger) {
+    return new Promise(done => {
+      const prev = document.activeElement, wrap = document.createElement("div");
+      wrap.className = "modal";
+      wrap.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${esc(title)}</h2><p>${esc(text)}</p><div class="btns"><button type="button" class="btn alt" data-v="0">Cancel</button><button type="button" class="btn${danger ? " danger" : ""}" data-v="1">${esc(yes)}</button></div></div>`;
+      const finish = v => { wrap.remove(); document.removeEventListener("keydown", onKey, true); if (prev && prev.focus) prev.focus(); done(v); };
+      const onKey = e => { if (e.key === "Escape") { e.stopPropagation(); finish(false); } };
+      wrap.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) finish(b.dataset.v === "1"); else if (e.target === wrap) finish(false); });
+      document.addEventListener("keydown", onKey, true);
+      document.body.append(wrap);
+      $("[data-v='1']", wrap).focus();
+    });
+  }
+  const field = (label, control, err, hint) => `<label class="field${err ? " bad" : ""}"><span>${label}</span>${control}${hint ? `<span class="small muted">${hint}</span>` : ""}${err ? `<span class="err">${esc(err)}</span>` : ""}</label>`;
+  const noticeHTML = () => notice ? `<div class="note ${notice.kind}" role="${notice.kind === "bad" ? "alert" : "status"}"><p>${esc(notice.text)}${notice.link ? ` <a href="index.html" target="_blank" rel="noopener">View the shop</a>` : ""}</p><button type="button" class="link" data-act="dismiss" aria-label="Close message">Close</button></div>` : "";
+
+  /* ---------- Screens ---------- */
+  function connectHTML() {
+    return `<section class="card narrow">
+      <h1>Connect to GitHub</h1>
+      <p>This editor changes your shop files on GitHub. Your shop updates a minute or two after you publish.</p>
+      ${startError ? `<div class="note bad" role="alert"><p>${esc(startError)}</p></div>` : ""}
+      <form id="connectForm" novalidate>
+        <label class="field"><span>Your repository</span><input name="repo" type="text" value="${esc(guessRepo())}" placeholder="your-username/venusluxe" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <div class="field"><label for="tok"><strong>Access token</strong></label>
+          <div class="pw"><input id="tok" name="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_..."><button type="button" class="btn alt sm" data-act="showtoken" aria-pressed="false">Show</button></div>
+        </div>
+        <label class="check"><input type="checkbox" name="remember"><span>Keep me connected on this device. Do not tick this on a shared computer.</span></label>
+        <p class="err" id="connErr" role="alert" hidden></p>
+        <button class="btn block" type="submit">Connect</button>
+      </form>
+      <details><summary>How do I get a token?</summary>
+        <ol class="steps">
+          <li>Sign in at github.com, tap your picture, then <strong>Settings</strong>.</li>
+          <li>At the bottom of the menu choose <strong>Developer settings</strong>, then <strong>Personal access tokens</strong>, then <strong>Fine-grained tokens</strong>, then <strong>Generate new token</strong>.</li>
+          <li>Name it <code>VenusLuxe editor</code> and choose the longest expiry you are comfortable with.</li>
+          <li>Under <strong>Repository access</strong> choose <strong>Only select repositories</strong> and pick your shop repository.</li>
+          <li>Under <strong>Permissions</strong>, <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
+          <li>Tap <strong>Generate token</strong>, copy it, and paste it above. GitHub shows it only once. Never send it to anyone.</li>
+        </ol>
+      </details>
+    </section>`;
+  }
+
+  function tabsHTML(on) {
+    return `<nav class="tabs" aria-label="Sections"><a href="#products"${on === "products" ? ' class="on" aria-current="page"' : ""}>Products</a><a href="#shop"${on === "shop" ? ' class="on" aria-current="page"' : ""}>Shop text and photos</a></nav>`;
+  }
+
+  function rowHTML(p) {
+    const cat = catOf(p.cat), id = esc(p.id), sold = !p.inStock;
+    return `<article class="prow${sold ? " is-sold" : ""}${baseObj.products.some(b => b.id === p.id) ? "" : " is-new"}">
+      <button type="button" class="thumb" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name || "new product")}">${prodPic(p)}</button>
+      <div class="pmain"><button type="button" class="pname" data-act="edit" data-id="${id}">${esc(p.name || "Untitled product")}</button><div class="small muted">${esc(cat ? cat.name : "")}${p.type ? ", " + esc(p.type) : ""}</div></div>
+      <label class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" value="${esc(p.price)}" data-p="${id}" data-f="price" aria-label="Price of ${esc(p.name || "product")}"></label>
+      <label class="switch"><input type="checkbox" data-p="${id}" data-f="soldOut"${sold ? " checked" : ""}><span class="track"></span><span>Sold out</span></label>
+      <button type="button" class="btn alt sm pedit" data-act="edit" data-id="${id}">Edit</button>
+    </article>`;
+  }
+  function visibleProducts() {
+    const q = filter.q.trim().toLowerCase();
+    return data.products.filter(p => (!filter.cat || p.cat === filter.cat) && (!q || (p.name + " " + p.type).toLowerCase().includes(q)));
+  }
+  function rowsHTML() {
+    const list = visibleProducts();
+    return list.length ? list.map(rowHTML).join("") : `<div class="card"><p>No products match. ${data.products.length ? "Clear the search to see them all." : "Tap Add product to start."}</p></div>`;
+  }
+  function listHTML() {
+    return `${tabsHTML("products")}
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search products" aria-label="Search products" value="${esc(filter.q)}" autocomplete="off">
+        <select id="catf" aria-label="Show category"><option value="">All categories</option>${data.categories.map(c => `<option value="${esc(c.id)}"${filter.cat === c.id ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+        <button type="button" class="btn" data-act="add">Add product</button>
+      </div>
+      <p class="small muted" id="pcount">${data.products.length} products. Change a price or switch on Sold out right here. Tap Edit for the photo and text.</p>
+      <div id="plist">${rowsHTML()}</div>`;
+  }
+
+  function editHTML(p) {
+    const e = errors[p.id] || {}, id = esc(p.id), cat = catOf(p.cat) || data.categories[0];
+    return `<p><a href="#products">&larr; All products</a></p>
+      <h1>${p.name ? "Edit product" : "New product"}</h1>
+      <section class="card"><h2>Photo</h2>
+        <div class="photo"><div class="frame" id="frame">${prodPic(p)}</div>
+          <div><label class="btn alt file-btn">${p.image ? "Change photo" : "Choose photo"}<input class="sr-file" type="file" accept="image/*" data-upload="p:${id}"></label>
+          ${p.image ? `<div><button type="button" class="link red" data-act="rm-photo" data-upload="p:${id}">Remove photo</button></div>` : ""}
+          <p class="small muted">The photo is cropped to a square from the middle, so keep the product in the centre. Without a photo the shop shows a drawing.</p></div>
+        </div>
+      </section>
+      <section class="card"><h2>Details</h2>
+        ${field("Product name", `<input type="text" data-p="${id}" data-f="name" value="${esc(p.name)}" maxlength="120" autocomplete="off">`, e.name)}
+        <div class="two">
+          ${field("Price", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-p="${id}" data-f="price" value="${esc(p.price)}"></span>`, e.price)}
+          ${field("Old price (optional)", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-p="${id}" data-f="was" value="${p.was ? esc(p.was) : ""}"></span>`, e.was, "Shows a price drop. It must be higher than the price.")}
+        </div>
+        <label class="switch"><input type="checkbox" data-p="${id}" data-f="soldOut"${p.inStock ? "" : " checked"}><span class="track"></span><span><strong>Sold out</strong> (the shop shows a Sold out marker and blocks adding to cart)</span></label>
+        <div class="two" style="margin-top:14px">
+          ${field("Category", `<select data-p="${id}" data-f="cat">${data.categories.map(c => `<option value="${esc(c.id)}"${c.id === p.cat ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`)}
+          ${field("Type", `<input type="text" list="types" data-p="${id}" data-f="type" value="${esc(p.type)}" maxlength="40" autocomplete="off"><datalist id="types">${cat.types.map(t => `<option value="${esc(t)}">`).join("")}</datalist>`, "", "Choose one or write your own.")}
+        </div>
+        ${field("Smallest export order (pieces)", `<input type="number" inputmode="numeric" min="1" step="1" data-p="${id}" data-f="exportMin" value="${esc(p.exportMin)}">`, e.exportMin)}
+      </section>
+      <section class="card"><h2>Text</h2>
+        ${field("Description", `<textarea data-p="${id}" data-f="desc" maxlength="1500">${esc(p.desc)}</textarea>`, "", "What it is made of, quality, what comes in the package.")}
+        ${field("More details (optional)", `<textarea data-p="${id}" data-f="details" maxlength="800" placeholder="Brand: Samsung&#10;Warranty: 1 year">${esc(p.details)}</textarea>`, "", "One per line, written like <code>Brand: Samsung</code>.")}
+      </section>
+      <div class="card"><button type="button" class="btn" data-act="done" data-id="${id}">Done</button>
+        <button type="button" class="link" data-act="top" data-id="${id}">Show this product first</button>
+        <button type="button" class="link red" data-act="delete" data-id="${id}">Delete product</button></div>`;
+  }
+
+  const LINKS = () => [["#shop", "All products"], ["#chat", "Chat with the owner"], ["#help", "How ordering works"]].concat(data.categories.map(c => ["#shop-" + c.id, c.name]));
+  function shopHTML() {
+    const s = data.settings, c = s.contact;
+    const txt = (label, path, val, o) => { o = o || {}; return field(label, `<input type="${o.type || "text"}" data-s="${path}" value="${esc(val)}"${o.max ? ` maxlength="${o.max}"` : ""}${o.ph ? ` placeholder="${esc(o.ph)}"` : ""}${o.mode ? ` inputmode="${o.mode}"` : ""} autocomplete="off">`, "", o.hint); };
+    return `${tabsHTML("shop")}
+      <section class="card"><h2>Shop details</h2>
+        ${txt("Message at the top of every page", "settings.topStrip", s.topStrip, { max: 120 })}
+        ${field("Text in the footer", `<textarea data-s="settings.footerText" maxlength="300">${esc(s.footerText)}</textarea>`)}
+        ${txt("Money symbol", "settings.currencySymbol", s.currencySymbol, { max: 6, hint: "Shown before every price, for example $ or ETB." })}
+        <label class="check"><input type="checkbox" data-s="settings.sampleMode"${s.sampleMode ? " checked" : ""}><span>Show the "sample products" notices. Untick this when your real products are ready.</span></label>
+      </section>
+      <section class="card"><h2>Contact details</h2>
+        <p class="small muted">These appear in the footer and on the buttons that send an order or message to you.</p>
+        ${txt("WhatsApp number", "settings.contact.whatsapp", c.whatsapp, { type: "tel", mode: "tel", ph: "251911223344", hint: "With the country code, no plus sign or spaces." })}
+        ${txt("Telegram username", "settings.contact.telegram", c.telegram, { ph: "yourname" })}
+        ${txt("Email", "settings.contact.email", c.email, { type: "email", mode: "email" })}
+        ${txt("Phone number", "settings.contact.phone", c.phone, { type: "tel", mode: "tel" })}
+        ${txt("Shop location", "settings.contact.location", c.location, { ph: "City and country" })}
+      </section>
+      <section class="card"><h2>Home page banners</h2>
+        ${s.banners.map((b, i) => `<div class="bn"><h3>Banner ${i + 1}</h3>
+          <div class="photo"><div class="frame">${pic(b.image, ["wig", "phone", "dress"][i], ["#231a1c", "#6d4a9c", "#c4245c"][i])}</div>
+            <div><label class="btn alt file-btn">${b.image ? "Change photo" : "Choose photo"}<input class="sr-file" type="file" accept="image/*" data-upload="b:${i}"></label>
+            ${b.image ? `<div><button type="button" class="link red" data-act="rm-photo" data-upload="b:${i}">Remove photo</button></div>` : ""}</div></div>
+          <div style="margin-top:12px">${txt("Headline", `settings.banners.${i}.title`, b.title, { max: 70 })}${txt("Short text", `settings.banners.${i}.text`, b.text, { max: 140 })}
+          <div class="two">${txt("Button text", `settings.banners.${i}.button`, b.button, { max: 30 })}
+          ${field("Button goes to", `<select data-s="settings.banners.${i}.link">${(LINKS().some(l => l[0] === b.link) ? LINKS() : LINKS().concat([[b.link, b.link]])).map(l => `<option value="${esc(l[0])}"${l[0] === b.link ? " selected" : ""}>${esc(l[1])}</option>`).join("")}</select>`)}</div></div></div>`).join("")}
+      </section>
+      <section class="card"><h2>Category photos</h2>
+        <p class="small muted">The round pictures on the home page and in the menu.</p>
+        <div class="tiles">${data.categories.map(c => `<div class="tile"><div class="frame">${pic(c.image, c.art, "#6b2464")}</div><strong>${esc(c.name)}</strong>
+          <label class="btn alt sm file-btn">${c.image ? "Change" : "Choose photo"}<input class="sr-file" type="file" accept="image/*" data-upload="c:${esc(c.id)}"></label>
+          ${c.image ? `<button type="button" class="link red" data-act="rm-photo" data-upload="c:${esc(c.id)}">Remove</button>` : ""}</div>`).join("")}</div>
+      </section>`;
+  }
+
+  function splitHash() { const h = location.hash.slice(1) || "products", i = h.indexOf("-"); return i < 0 ? [h, ""] : [h.slice(0, i), h.slice(i + 1)]; }
+
+  function render(keep) {
+    const y = keep ? window.scrollY : 0, on = !!(conn && data);
+    $("#who").hidden = $("#disc").hidden = !on;
+    if (!on) { main.innerHTML = connectHTML(); $("#bar").hidden = true; document.body.classList.remove("has-bar"); document.title = "Shop editor | VenusLuxe"; return; }
+    $("#who").textContent = conn.owner + "/" + conn.repo;
+    const [name, id] = splitHash(), p = data.products.find(x => x.id === id);
+    let html;
+    if (name === "edit" && p) { html = editHTML(p); document.title = "Edit product | VenusLuxe editor"; }
+    else if (name === "shop") { html = shopHTML(); document.title = "Shop text and photos | VenusLuxe editor"; }
+    else { html = listHTML(); document.title = "Products | VenusLuxe editor"; }
+    main.innerHTML = noticeHTML() + html;
+    updateBar();
+    window.scrollTo(0, y);
+  }
+  let keepNotice = false;   // lets a message survive the page change that follows it
+  window.addEventListener("hashchange", () => { if (keepNotice) keepNotice = false; else notice = null; render(); });
+
+  function updateBar() {
+    const n = changeCount(), bar = $("#bar");
+    bar.hidden = !n && !busy;
+    document.body.classList.toggle("has-bar", !bar.hidden);
+    $("#barText").textContent = busy || (n === 1 ? "1 unpublished change" : n + " unpublished changes");
+    $("#pubBtn").disabled = !!busy;
+    $("[data-act=discard]").disabled = !!busy;
+  }
+  window.addEventListener("beforeunload", e => { if (data && (changeCount() || busy)) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- Editing ---------- */
+  function setPath(obj, path, val) { const k = path.split("."), last = k.pop(); let o = obj; k.forEach(x => { o = o[x]; }); o[last] = val; }
+
+  function onEdit(el) {
+    if (el.dataset.p) {
+      const p = data.products.find(x => x.id === el.dataset.p);
+      if (!p) return;
+      const f = el.dataset.f;
+      if (f === "soldOut") {
+        p.inStock = !el.checked;
+        $$(`[data-p="${CSS.escape(p.id)}"][data-f="soldOut"]`).forEach(x => { x.checked = el.checked; });
+        const row = el.closest(".prow");
+        if (row) row.classList.toggle("is-sold", el.checked);
+      } else if (el.type === "number") {
+        const v = el.value === "" ? 0 : Number(el.value);
+        p[f] = isFinite(v) ? v : 0;
+        $$(`[data-p="${CSS.escape(p.id)}"][data-f="${f}"]`).forEach(x => { if (x !== el && document.activeElement !== x) x.value = el.value; });
+      } else p[f] = el.value;
+      const lab = el.closest(".field.bad");
+      if (lab && errors[p.id]) { delete errors[p.id][f]; lab.classList.remove("bad"); const m = $(".err", lab); if (m) m.remove(); }
+    } else if (el.dataset.s) {
+      setPath(data, el.dataset.s, el.type === "checkbox" ? el.checked : el.value);
+    } else return;
+    updateBar();
+  }
+  document.addEventListener("input", e => {
+    if (e.target.id === "q") { filter.q = e.target.value; $("#plist").innerHTML = rowsHTML(); return; }
+    onEdit(e.target);
+  });
+  document.addEventListener("change", e => {
+    const el = e.target;
+    if (el.id === "catf") { filter.cat = el.value; $("#plist").innerHTML = rowsHTML(); return; }
+    if (el.dataset.upload) return uploadPhoto(el);
+    if (el.matches('[data-f="cat"]')) {
+      const p = data.products.find(x => x.id === el.dataset.p), cat = catOf(el.value);
+      p.cat = cat.id; p.art = cat.art;
+      if (!cat.types.includes(p.type)) p.type = cat.types[0] || "";
+      const t = $('[data-f="type"]'); t.value = p.type;
+      $("#types").innerHTML = cat.types.map(x => `<option value="${esc(x)}">`).join("");
+      return updateBar();
+    }
+    onEdit(el);
+  });
+
+  /* ---------- Photos ---------- */
+  function loadImage(file) {
+    return new Promise((ok, fail) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); fail(friendly("This file could not be opened as a photo. Try a JPG or PNG.")); };
+      img.src = url;
+    });
+  }
+  async function processPhoto(file) {
+    const img = await loadImage(file), w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h), out = Math.min(900, side);
+    if (!side) throw friendly("This photo is empty. Try another one.");
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = out;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, out, out);
+    ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+    const dataUrl = cv.toDataURL("image/jpeg", 0.85);
+    return { dataUrl, b64: dataUrl.split(",")[1] };
+  }
+  function imageHolder(target) {
+    const [kind, id] = target.split(":");
+    if (kind === "p") return data.products.find(p => p.id === id);
+    if (kind === "b") return data.settings.banners[Number(id)];
+    if (kind === "c") return catOf(id);
+    return null;
+  }
+  async function uploadPhoto(el) {
+    const file = el.files && el.files[0], target = el.dataset.upload;
+    el.value = "";
+    const holder = imageHolder(target);
+    if (!file || !holder) return;
+    try {
+      const out = await processPhoto(file);
+      const slug = (target.replace(":", "-").toLowerCase().replace(/[^a-z0-9-]/g, "") || "photo").slice(0, 40);
+      const path = `images/${slug}-${Date.now().toString(36)}.jpg`;
+      pending.delete(holder.image);
+      pending.set(path, out);
+      holder.image = path;
+      render(true);
+    } catch (e) { notice = { kind: "bad", text: explain(e) }; render(true); }
+  }
+
+  // If a photo is not on the website yet, load it straight from GitHub.
+  document.addEventListener("error", async e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.path || img.dataset.tried || !conn) return;
+    img.dataset.tried = "1";
+    try {
+      const res = await gh("GET", fileUrl(conn.prefix + img.dataset.path), null, "application/vnd.github.raw+json");
+      const ext = (img.dataset.path.split(".").pop() || "jpg").toLowerCase();
+      img.src = URL.createObjectURL(new Blob([await res.arrayBuffer()], { type: ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg" }));
+    } catch (err) { img.classList.add("missing"); }
+  }, true);
+
+  /* ---------- Publishing ---------- */
+  function validate(p) {
+    const e = {};
+    if (!String(p.name).trim()) e.name = "Write the product name.";
+    if (!(Number(p.price) > 0)) e.price = "Enter a price above 0.";
+    if (Number(p.was) > 0 && Number(p.was) <= Number(p.price)) e.was = "The old price must be higher than the price. Leave it empty if there is none.";
+    if (!(Number(p.exportMin) >= 1)) e.exportMin = "Enter 1 or more.";
+    return e;
+  }
+  function prepareForSave() {
+    const s = data.settings, c = s.contact;
+    s.currencySymbol = String(s.currencySymbol || "").trim().slice(0, 6) || "$";
+    s.topStrip = s.topStrip.trim(); s.footerText = s.footerText.trim();
+    c.whatsapp = c.whatsapp.replace(/\D/g, "");
+    c.telegram = c.telegram.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
+    ["email", "phone", "location"].forEach(k => { c[k] = c[k].trim(); });
+    s.banners.forEach(b => { b.title = b.title.trim(); b.text = b.text.trim(); b.button = b.button.trim(); });
+    data.products.forEach(p => {
+      p.name = p.name.trim(); p.desc = p.desc.trim(); p.details = p.details.trim(); p.type = p.type.trim();
+      p.price = round2(p.price); p.was = Number(p.was) > 0 ? round2(p.was) : 0; p.exportMin = Math.max(1, Math.round(Number(p.exportMin) || 1));
+      const cat = catOf(p.cat);
+      if (cat && p.type && !cat.types.includes(p.type)) cat.types.push(p.type);
+    });
+  }
+  const usedImages = () => new Set([].concat(data.products.map(p => p.image), data.settings.banners.map(b => b.image), data.categories.map(c => c.image)).filter(Boolean));
+  const serialize = () => "/* VenusLuxe shop data. Written by the shop editor (admin.html).\n   You can also edit it by hand, but keep the structure the same. */\nwindow.VL_DATA = " + JSON.stringify(data, null, 2) + ";\n";
+  const putFile = (path, b64, message, sha) => gh("PUT", `/repos/${conn.owner}/${conn.repo}/contents/${encPath(path)}`, Object.assign({ message, content: b64, branch: conn.branch }, sha ? { sha } : {}));
+
+  async function publish() {
+    if (busy) return;
+    let bad = null;
+    data.products.forEach(p => { const e = validate(p); if (Object.keys(e).length) { errors[p.id] = e; bad = bad || p; } else delete errors[p.id]; });
+    if (bad) {
+      notice = { kind: "bad", text: `Fix "${bad.name.trim() || "the new product"}" before publishing. The problems are marked in red.` };
+      if (location.hash === "#edit-" + bad.id) render(); else { keepNotice = true; location.hash = "#edit-" + bad.id; }
+      return;
+    }
+    busy = "Publishing..."; notice = null; updateBar();
+    try {
+      prepareForSave();
+      const used = usedImages(), up = Array.from(pending).filter(x => used.has(x[0]));
+      for (let i = 0; i < up.length; i++) {
+        busy = `Uploading photo ${i + 1} of ${up.length}...`; updateBar();
+        await putFile(conn.prefix + up[i][0], up[i][1].b64, "Add photo from shop editor");
+        shown.set(up[i][0], up[i][1].dataUrl); pending.delete(up[i][0]);
+      }
+      busy = "Saving your changes..."; updateBar();
+      const res = await putFile(conn.dataPath, toB64(serialize()), "Update shop from the shop editor", conn.sha);
+      conn.sha = res.content.sha;
+      pending.clear(); setBaseline();
+      notice = { kind: "ok", link: true, text: "Published. Your shop usually shows the changes after 1 to 2 minutes. Refresh the shop page if you do not see them yet." };
+    } catch (e) { notice = { kind: "bad", text: explain(e) }; }
+    busy = ""; render(true);
+  }
+
+  /* ---------- Buttons ---------- */
+  const acts = {
+    add() {
+      const cat = data.categories[0];
+      const p = { id: "n" + Date.now().toString(36), name: "", cat: cat.id, type: cat.types[0] || "", price: 0, was: 0, inStock: true, exportMin: 10, desc: "", details: "", art: cat.art, added: data.products.reduce((m, x) => Math.max(m, Number(x.added) || 0), 0) + 1, image: "", colors: [{ name: "Standard", hex: "#6b2464" }], option: null };
+      data.products.unshift(p);
+      location.hash = "#edit-" + p.id;
+    },
+    edit(el) { location.hash = "#edit-" + el.dataset.id; },
+    done(el) {
+      const p = data.products.find(x => x.id === el.dataset.id), e = validate(p);
+      if (Object.keys(e).length) { errors[p.id] = e; render(true); const bad = $(".field.bad input, .field.bad textarea"); if (bad) bad.focus(); return; }
+      delete errors[p.id];
+      location.hash = "#products";
+    },
+    async delete(el) {
+      const p = data.products.find(x => x.id === el.dataset.id);
+      if (!(await ask("Delete this product?", (p.name || "This product") + " will be removed from the shop when you publish.", "Delete product", true))) return;
+      data.products = data.products.filter(x => x !== p);
+      delete errors[p.id];
+      location.hash = "#products";
+      toast("Product deleted. Publish to remove it from the shop.");
+    },
+    top(el) {
+      const i = data.products.findIndex(x => x.id === el.dataset.id);
+      data.products.unshift(data.products.splice(i, 1)[0]);
+      updateBar(); toast("This product now shows first in the shop.");
+    },
+    "rm-photo"(el) {
+      const h = imageHolder(el.dataset.upload);
+      if (!h) return;
+      pending.delete(h.image); h.image = ""; render(true);
+    },
+    async discard() {
+      if (!(await ask("Discard your changes?", "Everything you changed since the last publish will be lost.", "Discard changes", true))) return;
+      data = JSON.parse(baseline); pending.clear(); Object.keys(errors).forEach(k => delete errors[k]);
+      notice = null; render(true); toast("Changes discarded.");
+    },
+    publish,
+    async disconnect() {
+      if (changeCount() && !(await ask("Disconnect?", "You have unpublished changes. They will be lost.", "Disconnect", true))) return;
+      clearSaved(); conn = null; data = null; pending.clear(); notice = null; startError = "";
+      location.hash = "#products"; render();
+    },
+    dismiss() { notice = null; render(true); },
+    showtoken(el) {
+      const i = $("#tok"), show = i.type === "password";
+      i.type = show ? "text" : "password"; el.textContent = show ? "Hide" : "Show"; el.setAttribute("aria-pressed", show);
+    }
+  };
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-act]");
+    if (el && acts[el.dataset.act]) acts[el.dataset.act](el);
+  });
+
+  document.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (e.target.id !== "connectForm") return;
+    const f = e.target, btn = $("[type=submit]", f), err = $("#connErr");
+    err.hidden = true; btn.disabled = true; btn.textContent = "Connecting...";
+    const repoText = f.elements.repo.value, token = f.elements.token.value, remember = f.elements.remember.checked;
+    try {
+      await connect(repoText, token);
+      writeSaved(conn.owner + "/" + conn.repo, conn.token, remember);
+      startError = ""; notice = null; keepNotice = false; location.hash = "#products"; render();
+    } catch (x) { err.textContent = explain(x); err.hidden = false; btn.disabled = false; btn.textContent = "Connect"; }
+  });
+
+  /* ---------- Start ---------- */
+  (async function start() {
+    const saved = readSaved();
+    if (saved) {
+      main.innerHTML = `<p class="card narrow" role="status">Connecting to GitHub...</p>`;
+      try { await connect(saved.repo, saved.token); }
+      catch (e) { startError = explain(e); if (e.status === 401 || e.status === 403) clearSaved(); }
+    }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
