@@ -23,11 +23,11 @@ window.VL_PHOTOS = {
   // "home": "images/home.jpg",   // Home and living
 
   // Products: Human hair
-  // "hh1": "images/hh1.jpg",   // Body wave lace front wig
-  // "hh2": "images/hh2.jpg",   // Straight hair bundles, set of 3
-  // "hh3": "images/hh3.jpg",   // Deep curly bob wig
-  // "hh4": "images/hh4.jpg",   // 4x4 lace closure
-  // "hh5": "images/hh5.jpg",   // Clip-in hair extensions
+  "hh1": "images/982ef85d7fc96b3b4480ca660ed40519.jpg",   // Body wave lace front wig
+  "hh2": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",   // Straight hair bundles, set of 3
+  "hh3": "images/de5018227abbe6321156f30d4d89da80.jpg",   // Deep curly bob wig
+  "hh4": "images/2ecc5ce3ebf5e6a6dcfce2b6cbd238de.jpg",   // 4x4 lace closure
+  "hh5": "images/3f8fcd6cfa32cae9a24affcd8196b7b1.jpg",   // Clip-in hair extensions
 
   // Products: Mobile phones
   "ph1": "images/iphone 17 rpo max orange.jpg",   // 6.7 inch 5G smartphone
