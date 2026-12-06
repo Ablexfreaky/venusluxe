@@ -12,8 +12,8 @@ window.VL_PHOTOS = {
    "banner3": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",   // Export
 
   // Category circles
-  // "human-hair": "images/human-hair.jpg",   // Human hair
-  // "phones": "images/phones.jpg",   // Mobile phones
+  "human-hair": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",   // Human hair
+  "phones": "images/iphone 17 rpo max orange.jpg",   // Mobile phones
   // "clothing": "images/clothing.jpg",   // Clothing
   // "makeup": "images/makeup.jpg",   // Makeup
   // "electronics": "images/electronics.jpg",   // Electronics
