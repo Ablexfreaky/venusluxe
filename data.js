@@ -629,7 +629,7 @@ window.VL_DATA = {
       "type": "Extensions",
       "price": 64,
       "was": 0,
-      "inStock": false,
+      "inStock": true,
       "exportMin": 10,
       "desc": "Sample description. Replace this with the material, quality and what is in the package for your clip-in hair extensions.",
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
