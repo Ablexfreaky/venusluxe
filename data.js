@@ -141,7 +141,28 @@ window.VL_DATA = {
   ],
   "products": [
     {
-      "id": "hh1",
+      "id": "nmxc3obwe",
+      "name": "Coka Cola",
+      "cat": "home",
+      "type": "Lighting",
+      "price": 0.5,
+      "was": 0.6,
+      "inStock": true,
+      "exportMin": 11,
+      "desc": "using strong asid and base by mixing using chemical reaction",
+      "details": "brand: coca cola",
+      "art": "lamp",
+      "added": 33,
+      "image": "images/p-nmxc3obwe-mxc3p0vf.jpg",
+      "colors": [
+        {
+          "name": "Standard",
+          "hex": "#6b2464"
+        }
+      ],
+      "option": null
+    },
+    {
       "name": "Body wave lace front wig",
       "cat": "human-hair",
       "type": "Wigs",
@@ -181,10 +202,10 @@ window.VL_DATA = {
           "24 in"
         ],
         "step": 18
-      }
+      },
+      "id": "hh1"
     },
     {
-      "id": "ph1",
       "name": "6.7 inch 5G smartphone",
       "cat": "phones",
       "type": "Smartphones",
@@ -219,10 +240,10 @@ window.VL_DATA = {
           "256 GB"
         ],
         "step": 35
-      }
+      },
+      "id": "ph1"
     },
     {
-      "id": "cl1",
       "name": "Flowing maxi dress",
       "cat": "clothing",
       "type": "Women",
@@ -262,10 +283,10 @@ window.VL_DATA = {
           "XL"
         ],
         "step": 0
-      }
+      },
+      "id": "cl1"
     },
     {
-      "id": "mk1",
       "name": "Velvet matte lipstick",
       "cat": "makeup",
       "type": "Lips",
@@ -296,10 +317,10 @@ window.VL_DATA = {
           "hex": "#7c2151"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk1"
     },
     {
-      "id": "el1",
       "name": "Wireless over-ear headphones",
       "cat": "electronics",
       "type": "Audio",
@@ -326,10 +347,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el1"
     },
     {
-      "id": "jw2",
       "name": "Classic dial wristwatch",
       "cat": "jewelry",
       "type": "Watches",
@@ -356,10 +377,10 @@ window.VL_DATA = {
           "hex": "#c47f6e"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw2"
     },
     {
-      "id": "sh1",
       "name": "Everyday running sneakers",
       "cat": "shoes",
       "type": "Sneakers",
@@ -402,10 +423,10 @@ window.VL_DATA = {
           "43"
         ],
         "step": 0
-      }
+      },
+      "id": "sh1"
     },
     {
-      "id": "bg1",
       "name": "Structured leather-look handbag",
       "cat": "bags",
       "type": "Handbags",
@@ -436,10 +457,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "bg1"
     },
     {
-      "id": "hh3",
       "name": "Deep curly bob wig",
       "cat": "human-hair",
       "type": "Wigs",
@@ -479,10 +500,10 @@ window.VL_DATA = {
           "24 in"
         ],
         "step": 18
-      }
+      },
+      "id": "hh3"
     },
     {
-      "id": "mk2",
       "name": "12 shade eyeshadow palette",
       "cat": "makeup",
       "type": "Eyes",
@@ -513,10 +534,10 @@ window.VL_DATA = {
           "hex": "#7c2151"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk2"
     },
     {
-      "id": "hh2",
       "name": "Straight hair bundles, set of 3",
       "cat": "human-hair",
       "type": "Bundles",
@@ -556,10 +577,10 @@ window.VL_DATA = {
           "24 in"
         ],
         "step": 18
-      }
+      },
+      "id": "hh2"
     },
     {
-      "id": "hh4",
       "name": "4x4 lace closure",
       "cat": "human-hair",
       "type": "Closures",
@@ -599,10 +620,10 @@ window.VL_DATA = {
           "24 in"
         ],
         "step": 18
-      }
+      },
+      "id": "hh4"
     },
     {
-      "id": "hh5",
       "name": "Clip-in hair extensions",
       "cat": "human-hair",
       "type": "Extensions",
@@ -642,10 +663,10 @@ window.VL_DATA = {
           "24 in"
         ],
         "step": 18
-      }
+      },
+      "id": "hh5"
     },
     {
-      "id": "ph2",
       "name": "6.1 inch compact smartphone",
       "cat": "phones",
       "type": "Smartphones",
@@ -680,10 +701,10 @@ window.VL_DATA = {
           "256 GB"
         ],
         "step": 35
-      }
+      },
+      "id": "ph2"
     },
     {
-      "id": "ph3",
       "name": "Dual SIM button phone",
       "cat": "phones",
       "type": "Basic phones",
@@ -710,10 +731,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "ph3"
     },
     {
-      "id": "ph4",
       "name": "Shockproof phone case",
       "cat": "phones",
       "type": "Phone accessories",
@@ -744,10 +765,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "ph4"
     },
     {
-      "id": "cl2",
       "name": "Cotton oxford shirt",
       "cat": "clothing",
       "type": "Men",
@@ -787,10 +808,10 @@ window.VL_DATA = {
           "XL"
         ],
         "step": 0
-      }
+      },
+      "id": "cl2"
     },
     {
-      "id": "cl3",
       "name": "Heavyweight pullover hoodie",
       "cat": "clothing",
       "type": "Unisex",
@@ -830,10 +851,10 @@ window.VL_DATA = {
           "XL"
         ],
         "step": 0
-      }
+      },
+      "id": "cl3"
     },
     {
-      "id": "cl4",
       "name": "Embroidered occasion dress",
       "cat": "clothing",
       "type": "Women",
@@ -873,10 +894,10 @@ window.VL_DATA = {
           "XL"
         ],
         "step": 0
-      }
+      },
+      "id": "cl4"
     },
     {
-      "id": "mk3",
       "name": "Long-wear liquid foundation",
       "cat": "makeup",
       "type": "Face",
@@ -907,10 +928,10 @@ window.VL_DATA = {
           "hex": "#6a3f2b"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk3"
     },
     {
-      "id": "mk4",
       "name": "Makeup brush set, 8 pieces",
       "cat": "makeup",
       "type": "Tools",
@@ -941,10 +962,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk4"
     },
     {
-      "id": "el2",
       "name": "True wireless earbuds",
       "cat": "electronics",
       "type": "Audio",
@@ -971,10 +992,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el2"
     },
     {
-      "id": "el3",
       "name": "14 inch laptop",
       "cat": "electronics",
       "type": "Computers",
@@ -1008,10 +1029,10 @@ window.VL_DATA = {
           "16 GB"
         ],
         "step": 70
-      }
+      },
+      "id": "el3"
     },
     {
-      "id": "el4",
       "name": "43 inch smart TV",
       "cat": "electronics",
       "type": "TV and video",
@@ -1038,10 +1059,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el4"
     },
     {
-      "id": "el5",
       "name": "20000 mAh power bank",
       "cat": "electronics",
       "type": "Power",
@@ -1068,10 +1089,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el5"
     },
     {
-      "id": "el6",
       "name": "Portable Bluetooth speaker",
       "cat": "electronics",
       "type": "Audio",
@@ -1098,10 +1119,10 @@ window.VL_DATA = {
           "hex": "#a9adb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el6"
     },
     {
-      "id": "sh2",
       "name": "Pointed block heels",
       "cat": "shoes",
       "type": "Heels",
@@ -1144,10 +1165,10 @@ window.VL_DATA = {
           "43"
         ],
         "step": 0
-      }
+      },
+      "id": "sh2"
     },
     {
-      "id": "bg2",
       "name": "Laptop backpack",
       "cat": "bags",
       "type": "Backpacks",
@@ -1178,10 +1199,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "bg2"
     },
     {
-      "id": "jw1",
       "name": "Layered pendant necklace",
       "cat": "jewelry",
       "type": "Jewelry",
@@ -1208,10 +1229,10 @@ window.VL_DATA = {
           "hex": "#c47f6e"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw1"
     },
     {
-      "id": "jw3",
       "name": "Drop earrings",
       "cat": "jewelry",
       "type": "Jewelry",
@@ -1238,10 +1259,10 @@ window.VL_DATA = {
           "hex": "#c47f6e"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw3"
     },
     {
-      "id": "hm1",
       "name": "Ceramic table lamp",
       "cat": "home",
       "type": "Lighting",
@@ -1272,10 +1293,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm1"
     },
     {
-      "id": "hm2",
       "name": "Non-stick cooking pot set",
       "cat": "home",
       "type": "Kitchen",
@@ -1306,10 +1327,10 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm2"
     },
     {
-      "id": "hm3",
       "name": "Soft fleece blanket",
       "cat": "home",
       "type": "Bedding",
@@ -1340,7 +1361,8 @@ window.VL_DATA = {
           "hex": "#d9cdb8"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm3"
     }
   ]
 };
