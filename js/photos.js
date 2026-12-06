@@ -8,7 +8,7 @@ window.VL_PHOTOS = {
 
   // Home page banners
    "banner1": "images/de5018227abbe6321156f30d4d89da80.jpg",   // Human hair
-   "banner2": "images/de5018227abbe6321156f30d4d89da80.jpg",   // Phones and electronics
+   "banner2": "images/iphone 17 rpo max orange.jpg",   // Phones and electronics
    "banner3": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",   // Export
 
   // Category circles
@@ -30,7 +30,7 @@ window.VL_PHOTOS = {
   // "hh5": "images/hh5.jpg",   // Clip-in hair extensions
 
   // Products: Mobile phones
-  // "ph1": "images/ph1.jpg",   // 6.7 inch 5G smartphone
+  "ph1": "images/iphone 17 rpo max orange.jpg",   // 6.7 inch 5G smartphone
   // "ph2": "images/ph2.jpg",   // 6.1 inch compact smartphone
   // "ph3": "images/ph3.jpg",   // Dual SIM button phone
   // "ph4": "images/ph4.jpg",   // Shockproof phone case
