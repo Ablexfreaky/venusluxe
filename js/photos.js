@@ -8,8 +8,8 @@ window.VL_PHOTOS = {
 
   // Home page banners
    "banner1": "images/de5018227abbe6321156f30d4d89da80.jpg",   // Human hair
-  // "banner2": "images/banner2.jpg",   // Phones and electronics
-  // "banner3": "images/banner3.jpg",   // Export
+   "banner2": "images/de5018227abbe6321156f30d4d89da80.jpg",   // Phones and electronics
+   "banner3": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",   // Export
 
   // Category circles
   // "human-hair": "images/human-hair.jpg",   // Human hair
