@@ -8,11 +8,11 @@ window.VL_DATA = {
     "topStrip": "One seller. Export enquiries answered by the owner.",
     "footerText": "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export.",
     "contact": {
-      "whatsapp": "",
+      "whatsapp": "8613522872484",
       "telegram": "",
-      "email": "",
-      "phone": "",
-      "location": ""
+      "email": "abelbruk213@gmail.com",
+      "phone": "+8613522872484",
+      "location": "China Shenzhen"
     },
     "banners": [
       {
@@ -141,7 +141,6 @@ window.VL_DATA = {
   ],
   "products": [
     {
-      "id": "nmxc3obwe",
       "name": "Coka Cola",
       "cat": "home",
       "type": "Lighting",
@@ -160,7 +159,8 @@ window.VL_DATA = {
           "hex": "#6b2464"
         }
       ],
-      "option": null
+      "option": null,
+      "id": "nmxc3obwe"
     },
     {
       "name": "Body wave lace front wig",
