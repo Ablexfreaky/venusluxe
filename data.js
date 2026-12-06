@@ -9,7 +9,7 @@ window.VL_DATA = {
     "footerText": "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export.",
     "contact": {
       "whatsapp": "8613522872484",
-      "telegram": "",
+      "telegram": "abelbruk",
       "email": "abelbruk213@gmail.com",
       "phone": "+8613522872484",
       "location": "China Shenzhen"
