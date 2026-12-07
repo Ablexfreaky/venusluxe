@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<!-- The editor may only talk to GitHub. This also stops a stray script from sending your token elsewhere. -->
-<meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- The editor may only talk to GitHub (your shop files) and Firebase (orders, chat, sign-in). This also stops a stray script from sending your token elsewhere. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://venusluxe-7410c.firebaseapp.com; base-uri 'none'; form-action 'none'">
 <title>Shop editor | VenusLuxe</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiM0YTE3NTIiLz48cGF0aCBkPSJNMTAgMTdoNi4yTDI0IDMybDcuOC0xNUgzOEwyNCA0MnoiIGZpbGw9IiNlN2I2NWMiLz48cGF0aCBkPSJNMjQgNWwxLjA3IDQuOTFMMjkuMyA3LjJsLTIuNzEgNC4yMyA0LjkxIDEuMDctNC45MSAxLjA3IDIuNzEgNC4yMy00LjIzLTIuNzFMMjQgMjBsLTEuMDctNC45MS00LjIzIDIuNzEgMi43MS00LjIzLTQuOTEtMS4wNyA0LjkxLTEuMDdMMTguNyA3LjJsNC4yMyAyLjcxeiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=" type="image/svg+xml">
 <style>
@@ -129,6 +129,43 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
 .toasts { position: fixed; left: 12px; right: 12px; bottom: 90px; z-index: 60; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
 .toast { background: var(--brand-dark); color: #fff; border-radius: 999px; padding: 10px 18px; box-shadow: 0 10px 28px rgba(42, 11, 48, .3); font-size: 15px; }
 
+.areas { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 0 0; }
+.areas a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+.areas a.on { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: #fff; font: 700 12px/20px system-ui, sans-serif; text-align: center; }
+.obar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; }
+.chips button.on { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+details.order { margin-top: 0; padding: 0; }
+details.order > summary { list-style: none; display: grid; gap: 2px; padding: 14px 16px; cursor: pointer; }
+details.order > summary::-webkit-details-marker { display: none; }
+details.order[open] > summary { border-bottom: 1px solid var(--line); }
+.obody { padding: 14px 16px 16px; display: grid; gap: 12px; }
+.obody h3 { margin: 0 0 4px; font-size: 15px; }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; background: #fdf0d4; color: #7a5208; }
+.pill.s-confirmed { background: #e3ecfb; color: #1f4a9a; }
+.pill.s-paid, .pill.s-shipped { background: #efe3f5; color: var(--brand); }
+.pill.s-delivered { background: #e4f4ec; color: var(--ok); }
+.pill.s-cancelled { background: #f6dfdd; color: var(--error); }
+.items { width: 100%; border-collapse: collapse; font-size: 14px; }
+.items td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.items td:last-child { text-align: right; white-space: nowrap; }
+.hist { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; color: var(--ink); text-decoration: none; }
+.row:hover { border-color: var(--brand); }
+.row .main { flex: 1; min-width: 0; }
+.row .main strong, .row .main span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.unread strong { color: var(--accent-dark); }
+.tmsgs { display: flex; flex-direction: column; gap: 8px; height: 300px; height: clamp(200px, calc(100vh - 450px), 460px); height: clamp(200px, calc(100dvh - 450px), 460px); overflow-y: auto; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+.bub { max-width: 82%; padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.bub time { display: block; font-size: 11px; opacity: .7; margin-top: 3px; }
+.bub.mine { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+.bub.theirs { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.reply { display: flex; gap: 8px; align-items: flex-end; }
+.reply textarea { min-height: 46px; height: 46px; max-height: 160px; }
+
 @media (min-width: 700px) {
   .two { grid-template-columns: 1fr 1fr; }
   .tools { grid-template-columns: minmax(0, 1fr) 200px auto; }
@@ -155,6 +192,13 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
   </div>
 </header>
 
+<nav class="wrap areas" id="areas" aria-label="Areas">
+  <a href="#products" data-area="shop">Shop content</a>
+  <a href="#orders" data-area="orders">Orders <b class="count" id="cOrders" hidden></b></a>
+  <a href="#messages" data-area="messages">Messages <b class="count" id="cMsgs" hidden></b></a>
+  <a href="#customers" data-area="customers">Customers</a>
+</nav>
+
 <main id="main" class="wrap" tabindex="-1"></main>
 
 <div class="bar" id="bar" hidden>
@@ -169,6 +213,7 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:20px">Please turn on JavaScript to use the editor.</p></noscript>
 
+<script src="firebase.js"></script>
 <script>
 /* Original line-free product illustrations, used until real photos are added. */
 (function () {
@@ -304,7 +349,7 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
   }
   function normalize(d) {
     d = d && typeof d === "object" ? d : {};
-    d.settings = Object.assign({ currencySymbol: "$", sampleMode: true, topStrip: "", footerText: "" }, d.settings);
+    d.settings = Object.assign({ currencySymbol: "$", sampleMode: true, phoneLogin: false, topStrip: "", footerText: "" }, d.settings);
     d.settings.contact = Object.assign({ whatsapp: "", telegram: "", email: "", phone: "", location: "" }, d.settings.contact);
     const b = Array.isArray(d.settings.banners) ? d.settings.banners : [];
     d.settings.banners = [0, 1, 2].map(i => Object.assign({ title: "", text: "", button: "", link: "#shop", image: "" }, b[i]));
@@ -497,6 +542,10 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
         ${txt("Money symbol", "settings.currencySymbol", s.currencySymbol, { max: 6, hint: "Shown before every price, for example $ or ETB." })}
         <label class="check"><input type="checkbox" data-s="settings.sampleMode"${s.sampleMode ? " checked" : ""}><span>Show the "sample products" notices. Untick this when your real products are ready.</span></label>
       </section>
+      <section class="card"><h2>Customer sign-in</h2>
+        <p class="small muted">Customers can always sign in with email and password or with Google.</p>
+        <label class="check"><input type="checkbox" data-s="settings.phoneLogin"${s.phoneLogin ? " checked" : ""}><span><strong>Also allow sign-in with a phone number</strong> (text message code). Firebase only sends these on its paid plan and charges for each text. Keep this off until you have added a card in Firebase.</span></label>
+      </section>
       <section class="card"><h2>Contact details</h2>
         <p class="small muted">These appear in the footer and on the buttons that send an order or message to you.</p>
         ${txt("WhatsApp number", "settings.contact.whatsapp", c.whatsapp, { type: "tel", mode: "tel", ph: "251911223344", hint: "With the country code, no plus sign or spaces." })}
@@ -525,6 +574,10 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
   function splitHash() { const h = location.hash.slice(1) || "products", i = h.indexOf("-"); return i < 0 ? [h, ""] : [h.slice(0, i), h.slice(i + 1)]; }
 
   function render(keep) {
+    const area = splitHash()[0];
+    setArea(area);
+    if (OWNER_VIEWS.includes(area)) return ownerRender(keep);
+    stopThread();
     const y = keep ? window.scrollY : 0, on = !!(conn && data);
     $("#who").hidden = $("#disc").hidden = !on;
     if (!on) { main.innerHTML = connectHTML(); $("#bar").hidden = true; document.body.classList.remove("has-bar"); document.title = "Shop editor | VenusLuxe"; return; }
@@ -771,6 +824,290 @@ code { background: var(--brand-soft); padding: 1px 6px; border-radius: 5px; font
       writeSaved(conn.owner + "/" + conn.repo, conn.token, remember);
       startError = ""; notice = null; keepNotice = false; location.hash = "#products"; render();
     } catch (x) { err.textContent = explain(x); err.hidden = false; btn.disabled = false; btn.textContent = "Connect"; }
+  });
+
+  /* ---------- Owner area: orders, messages, customers ---------- */
+  /* These pages use Firebase sign-in, not the GitHub token. The Firestore rules decide who may read anything. */
+  const FB = window.VL_FB;
+  const OWNER_VIEWS = ["orders", "messages", "customers"];
+  const STATUSES = ["Waiting to pay", "Confirmed", "Paid", "Shipped", "Delivered", "Cancelled"];
+  const METHOD = { pickup: "Pick up from the seller", local: "Local delivery", export: "Export to another country" };
+  const own = { status: FB ? "loading" : "unavailable", user: null, msg: "", err: "", orders: [], chats: [], users: [], loaded: { orders: false, chats: false, users: false } };
+  let ownStops = [], thread = { uid: "", stop: null, messages: [], meta: null, loaded: false }, ownerPending = false, attached = false;
+  const openOrders = new Set();
+  const oFilter = { q: "", status: "open" }, cq = { q: "" };
+
+  const fmt = t => (t ? new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "");
+  const cash = (o, n) => esc(o.currency || "$") + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  const slug = s => String(s).toLowerCase().replace(/[^a-z]+/g, "-");
+  const matchStatus = (o, k) => k === "all" || (k === "open" ? !["Delivered", "Cancelled"].includes(o.status) : o.status === k);
+  const errNote = () => own.err ? `<div class="note bad" role="alert"><p>${esc(own.err)} If you are the owner, check that the Firestore rules are published in Firebase and that you signed in with the owner account.</p></div>` : "";
+
+  function setArea(name) {
+    const area = OWNER_VIEWS.includes(name) ? name : "shop";
+    $$("#areas a").forEach(a => { const on = a.dataset.area === area; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+  function updateCounts() {
+    const ok = own.status === "owner";
+    const n = ok ? own.orders.filter(o => o.status === "Waiting to pay").length : 0;
+    const m = ok ? own.chats.reduce((a, c) => a + (c.unreadOwner || 0), 0) : 0;
+    [["#cOrders", n], ["#cMsgs", m]].forEach(x => { const b = $(x[0]); b.textContent = x[1]; b.hidden = !x[1]; });
+  }
+
+  function stopThread() { if (thread.stop) thread.stop(); thread = { uid: "", stop: null, messages: [], meta: null, loaded: false }; }
+  function stopOwner() {
+    ownStops.forEach(s => s()); ownStops = []; stopThread();
+    own.orders = []; own.chats = []; own.users = []; own.err = ""; own.loaded = { orders: false, chats: false, users: false };
+  }
+  function startOwner() {
+    const feed = (key, field) => (list, e) => { if (e) own.err = e.message; else { own[field] = list; own.err = ""; own.loaded[key] = true; } ownerChanged(false); };
+    ownStops.push(FB.watchAllOrders(feed("orders", "orders")));
+    ownStops.push(FB.watchChats(feed("chats", "chats")));
+    ownStops.push(FB.watchUsers(feed("users", "users")));
+  }
+  function onOwnerAuth(u) {
+    stopOwner();
+    own.user = u; own.msg = "";
+    if (!u) own.status = "out";
+    else if (FB.isOwner(u)) { own.status = "owner"; startOwner(); }
+    else own.status = "other";
+    ownerChanged(true);
+  }
+  function attachOwner() { if (attached || !FB) return; attached = true; FB.onAuth(onOwnerAuth); }
+  if (FB) {
+    if (FB.state === "ready") attachOwner(); else if (FB.state === "failed") own.status = "unavailable";
+    document.addEventListener("vl:fb", e => {
+      if (e.detail === "ready") attachOwner();
+      else if (e.detail === "failed" && own.status === "loading") { own.status = "unavailable"; ownerChanged(true); }
+    });
+  }
+
+  function ownerChanged(full) {
+    updateCounts();
+    const name = splitHash()[0];
+    if (!OWNER_VIEWS.includes(name)) return;
+    if (full) ownerRender(true); else ownerRefresh(name);
+  }
+
+  /* ----- Sign-in screens ----- */
+  function ownerGate() {
+    if (own.status === "loading") return `<p class="card narrow" role="status">Checking your sign-in...</p>`;
+    if (own.status === "unavailable" || (FB && FB.state === "failed")) {
+      return `<section class="card narrow"><h1>Owner area</h1><p>${FB ? "Could not reach Firebase. Check your internet connection and reload this page." : "Orders and messages are not set up yet. Upload the file <code>firebase.js</code> to the same place as admin.html, then reload this page."}</p></section>`;
+    }
+    if (own.status === "out") {
+      return `<section class="card narrow"><h1>Owner sign-in</h1>
+        <p>Sign in with the owner account to see orders, messages and customers.</p>
+        ${own.msg ? `<div class="note bad" role="alert"><p>${esc(own.msg)}</p></div>` : ""}
+        <button type="button" class="btn block" data-act="ogoogle">Continue with Google</button>
+        <details><summary>Use email and password instead</summary>
+          <form id="ownerForm" novalidate style="margin-top:10px">
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password"></label>
+            <button class="btn alt block" type="submit">Sign in</button>
+          </form>
+        </details></section>`;
+    }
+    if (own.status === "other") {
+      const u = own.user, who = esc(u.email || u.phone || "this account");
+      const maybe = !!(u.email && !u.emailVerified && u.email.toLowerCase() === FB.ownerEmail.toLowerCase());
+      return `<section class="card narrow"><h1>${maybe ? "Verify your email first" : "This is not the owner account"}</h1>
+        <p>You are signed in as <strong>${who}</strong>. ${maybe ? "This is the owner email, but it is not verified yet. Open the verification link that was emailed to you, then sign in again. Signing in with Google skips this step." : "Only the owner account can open orders, messages and customers."}</p>
+        ${own.msg ? `<div class="note ok" role="status"><p>${esc(own.msg)}</p></div>` : ""}
+        ${maybe ? `<button type="button" class="btn alt" data-act="overify">Send the verification email again</button> ` : ""}
+        <button type="button" class="btn" data-act="osignout">Sign out</button></section>`;
+    }
+    return "";
+  }
+  const ownerBar = () => `<div class="obar"><span class="small muted">Signed in as ${esc(own.user.email || own.user.phone)}</span><button type="button" class="link" data-act="osignout">Sign out</button></div>`;
+
+  /* ----- Orders ----- */
+  function chipsHTML() {
+    const count = k => own.orders.filter(o => matchStatus(o, k)).length;
+    return [["open", "Open"], ["all", "All"]].concat(STATUSES.map(s => [s, s])).map(x => `<button type="button" data-act="ofilter" data-k="${esc(x[0])}" class="${oFilter.status === x[0] ? "on" : ""}">${esc(x[1])} (${count(x[0])})</button>`).join("");
+  }
+  function orderHTML(o) {
+    const d = o.delivery || {}, id = esc(o.id), digits = String(d.phone || o.customerPhone || "").replace(/\D/g, ""), mail = o.customerEmail || d.email || "";
+    return `<details class="card order" data-oid="${id}"${openOrders.has(o.id) ? " open" : ""}>
+      <summary><span><strong>${id}</strong> <span class="pill s-${slug(o.status)}">${esc(o.status)}</span></span>
+        <span class="small muted">${esc(o.customerName || d.name || "Customer")}, ${esc(fmt(o.createdAt))}, ${cash(o, o.subtotal)}</span></summary>
+      <div class="obody">
+        <label class="field" style="margin:0"><span>Status</span><select data-ostatus="${id}">${STATUSES.map(s => `<option${s === o.status ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+        <div><h3>Items</h3><table class="items"><tbody>${(o.items || []).map(i => `<tr><td>${esc(i.qty)} × ${esc(i.name)}${i.variant ? ` <span class="muted">(${esc(i.variant)})</span>` : ""}</td><td>${cash(o, (Number(i.price) || 0) * (Number(i.qty) || 0))}</td></tr>`).join("")}<tr><td><strong>Subtotal</strong></td><td><strong>${cash(o, o.subtotal)}</strong></td></tr></tbody></table></div>
+        <div><h3>Customer and delivery</h3><p style="margin:0">${esc(d.name || o.customerName)}${d.phone ? ", " + esc(d.phone) : ""}<br>${esc(d.address)}, ${esc(d.city)}, ${esc(d.country)}<br>${esc(METHOD[d.method] || d.method || "")}${d.notes ? `<br><span class="muted">Notes: ${esc(d.notes)}</span>` : ""}</p></div>
+        <div class="links">${digits ? `<a class="btn alt sm" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt sm" href="tel:+${digits}">Call</a>` : ""}${mail ? `<a class="btn alt sm" href="mailto:${esc(mail)}">Email</a>` : ""}<a class="btn alt sm" href="#messages-${esc(o.uid)}">Open chat</a></div>
+        <label class="field" style="margin:0"><span>Note for the customer (optional)</span><textarea data-onote="${id}" maxlength="1000" placeholder="For example: how to pay, or the delivery date">${esc(o.ownerNote)}</textarea><span class="small muted">The customer sees this on their order.</span></label>
+        <div><button type="button" class="btn sm" data-act="onote" data-id="${id}">Save note</button></div>
+        <div><h3>History</h3><ul class="hist">${(o.history || []).slice().reverse().map(h => `<li>${esc(h.status)}, ${esc(fmt(h.at))}</li>`).join("")}</ul></div>
+      </div></details>`;
+  }
+  function ordersList() {
+    if (!own.loaded.orders) return errNote() || `<p class="muted">Loading orders...</p>`;
+    const q = oFilter.q.trim().toLowerCase();
+    const list = own.orders.filter(o => matchStatus(o, oFilter.status) && (!q || [o.id, o.customerName, o.customerPhone, (o.delivery || {}).phone, (o.delivery || {}).name].join(" ").toLowerCase().includes(q)));
+    return errNote() + (list.length ? list.map(orderHTML).join("") : `<div class="card"><p>${!own.orders.length ? "No orders yet. Orders appear here as soon as a customer places one." : q ? "No orders match your search." : "No orders in this view. Choose All to see every order."}</p></div>`);
+  }
+  const ordersView = () => ownerBar() + `<h1>Orders</h1>
+    <input type="search" id="oq" placeholder="Search by order number, name or phone" aria-label="Search orders" value="${esc(oFilter.q)}" autocomplete="off" style="margin-bottom:10px">
+    <div class="chips" id="ochips">${chipsHTML()}</div>
+    <div id="olist">${ordersList()}</div>`;
+
+  /* ----- Customers ----- */
+  function customersList() {
+    if (!own.loaded.users) return errNote() || `<p class="muted">Loading customers...</p>`;
+    const per = new Map();
+    own.orders.forEach(o => { const a = per.get(o.uid) || { n: 0 }; a.n++; per.set(o.uid, a); });
+    const q = cq.q.trim().toLowerCase();
+    const list = own.users.filter(u => !q || [u.name, u.email, u.phone, u.country].join(" ").toLowerCase().includes(q));
+    return errNote() + (list.length ? list.map(u => {
+      const digits = String(u.phone || "").replace(/\D/g, ""), n = (per.get(u.uid) || { n: 0 }).n;
+      return `<article class="card"><strong>${esc(u.name || "No name")}</strong>
+        <div class="small muted">${esc(u.email)}${u.phone ? ", " + esc(u.phone) : ""}${u.country ? ", " + esc(u.country) : ""}</div>
+        <div class="small muted">Joined ${esc(fmt(u.createdAt))}. ${n} ${n === 1 ? "order" : "orders"}.</div>
+        <div class="links" style="margin-top:10px"><a class="btn alt sm" href="#messages-${esc(u.uid)}">Chat</a>${digits ? `<a class="btn alt sm" href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${u.email ? `<a class="btn alt sm" href="mailto:${esc(u.email)}">Email</a>` : ""}</div></article>`;
+    }).join("") : `<div class="card"><p>${own.users.length ? "No customers match." : "No customers yet. People who create an account appear here."}</p></div>`);
+  }
+  const customersView = () => ownerBar() + `<h1>Customers</h1>
+    <input type="search" id="cq" placeholder="Search by name, email or phone" aria-label="Search customers" value="${esc(cq.q)}" autocomplete="off" style="margin-bottom:10px">
+    <p class="small muted" id="csum">${own.users.length} ${own.users.length === 1 ? "customer" : "customers"}</p>
+    <div id="clist">${customersList()}</div>`;
+
+  /* ----- Messages ----- */
+  function chatsList() {
+    if (!own.loaded.chats) return errNote() || `<p class="muted">Loading conversations...</p>`;
+    return errNote() + (own.chats.length ? own.chats.map(c => `<a class="row${c.unreadOwner ? " unread" : ""}" href="#messages-${esc(c.uid)}"><div class="main"><strong>${esc(c.name || c.email || "Customer")}</strong><span class="muted small">${c.lastFrom === "owner" ? "You: " : ""}${esc(c.lastText)}</span></div><span class="small muted">${esc(fmt(c.lastAt))}</span>${c.unreadOwner ? `<b class="count">${c.unreadOwner}</b>` : ""}</a>`).join("") : `<div class="card"><p>No conversations yet. When a customer writes to you, it appears here.</p></div>`);
+  }
+  const chatsView = () => ownerBar() + `<h1>Messages</h1><div id="clist2">${chatsList()}</div>`;
+  function threadMsgs() {
+    if (!thread.loaded) return errNote() || `<p class="muted">Loading messages...</p>`;
+    return thread.messages.length
+      ? thread.messages.map(m => `<div class="bub ${m.from === "owner" ? "mine" : "theirs"}">${esc(m.text)}<time>${esc(fmt(m.ts))}${m.pending ? ", sending" : ""}</time></div>`).join("")
+      : `<p class="muted">No messages yet.</p>`;
+  }
+  function threadView(uid) {
+    const c = own.chats.find(x => x.uid === uid) || thread.meta || {}, u = own.users.find(x => x.uid === uid) || {};
+    const name = c.name || u.name || c.email || u.email || "Customer", email = c.email || u.email || "", phone = c.phone || u.phone || "", digits = String(phone).replace(/\D/g, "");
+    return ownerBar() + `<p><a href="#messages">&larr; All conversations</a></p><h1>${esc(name)}</h1>
+      <p class="small muted">${esc(email)}${phone ? ", " + esc(phone) : ""}${digits ? ` <a href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</p>
+      <div class="tmsgs" id="tmsgs" aria-live="polite">${threadMsgs()}</div>
+      <form id="replyForm" class="reply" data-uid="${esc(uid)}"><textarea name="text" maxlength="1000" placeholder="Write a reply" aria-label="Your reply"></textarea><button class="btn" type="submit">Send</button></form>`;
+  }
+  function startThread(uid) {
+    if (thread.uid === uid) return;
+    stopThread();
+    thread = { uid, stop: null, messages: [], meta: null, loaded: false };
+    thread.stop = FB.watchThread(uid, (res, e) => {
+      if (e) { own.err = e.message; threadUpdate(); return; }
+      thread.messages = res.messages; thread.meta = res.meta; thread.loaded = true; own.err = "";
+      threadUpdate();
+    });
+  }
+  function threadUpdate() {
+    const box = $("#tmsgs");
+    if (!box) return;
+    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 90 || !box.dataset.shown;
+    box.innerHTML = threadMsgs(); box.dataset.shown = "1";
+    if (atEnd) box.scrollTop = box.scrollHeight;
+    if (thread.meta && thread.meta.unreadOwner > 0) FB.ownerRead(thread.uid);
+  }
+
+  /* ----- Drawing ----- */
+  function ownerRender(keep) {
+    const [name, id] = splitHash(), y = keep ? window.scrollY : 0;
+    $("#who").hidden = $("#disc").hidden = !(conn && data);
+    document.title = { orders: "Orders", messages: "Messages", customers: "Customers" }[name] + " | VenusLuxe editor";
+    const gate = ownerGate();
+    let html = gate;
+    if (!gate) html = name === "orders" ? ordersView() : name === "customers" ? customersView() : id ? threadView(id) : chatsView();
+    main.innerHTML = html;
+    if (data) updateBar(); else { $("#bar").hidden = true; document.body.classList.remove("has-bar"); }
+    if (own.status === "owner" && name === "messages" && id) startThread(id); else stopThread();
+    if (own.status === "owner" && name === "messages" && id) threadUpdate();
+    window.scrollTo(0, y);
+  }
+  function ownerRefresh(name) {
+    if (own.status !== "owner") return;
+    const id = splitHash()[1];
+    const typing = box => box && box.contains(document.activeElement) && document.activeElement.matches("input, textarea, select");
+    if (name === "orders") {
+      const list = $("#olist");
+      if (!list) return ownerRender(true);
+      $("#ochips").innerHTML = chipsHTML();
+      if (typing(list)) ownerPending = true; else list.innerHTML = ordersList();
+    } else if (name === "messages" && !id) {
+      const list = $("#clist2");
+      if (!list) return ownerRender(true);
+      list.innerHTML = chatsList();
+    } else if (name === "customers") {
+      const list = $("#clist");
+      if (!list) return ownerRender(true);
+      list.innerHTML = customersList();
+      $("#csum").textContent = `${own.users.length} ${own.users.length === 1 ? "customer" : "customers"}`;
+    }
+  }
+
+  /* ----- Buttons and fields ----- */
+  const ownerFail = e => { toast(e && e.message ? e.message : "Something went wrong. Try again."); };
+  Object.assign(acts, {
+    async ogoogle(el) {
+      el.disabled = true;
+      try { await FB.google(); } catch (e) { own.msg = e.message; el.disabled = false; ownerRender(true); }
+    },
+    async osignout() { try { await FB.signOut(); } catch (e) { ownerFail(e); } },
+    async overify() {
+      try { await FB.sendVerify(); own.msg = "Verification email sent. Open the link in it, then sign in again."; } catch (e) { own.msg = e.message; }
+      ownerRender(true);
+    },
+    ofilter(el) { oFilter.status = el.dataset.k; $("#ochips").innerHTML = chipsHTML(); $("#olist").innerHTML = ordersList(); },
+    async onote(el) {
+      const id = el.dataset.id, box = $(`[data-onote="${CSS.escape(id)}"]`);
+      el.disabled = true;
+      try { await FB.setOrderNote(id, box.value.trim()); toast("Note saved"); } catch (e) { ownerFail(e); }
+      el.disabled = false;
+    }
+  });
+
+  document.addEventListener("input", e => {
+    if (e.target.id === "oq") { oFilter.q = e.target.value; $("#olist").innerHTML = ordersList(); }
+    else if (e.target.id === "cq") { cq.q = e.target.value; $("#clist").innerHTML = customersList(); }
+  });
+  document.addEventListener("change", async e => {
+    const el = e.target;
+    if (!el.dataset || !el.dataset.ostatus) return;
+    const id = el.dataset.ostatus, status = el.value;
+    el.disabled = true;
+    try { await FB.setOrderStatus(id, status); toast(`${id}: ${status}`); }
+    catch (x) { ownerFail(x); const list = $("#olist"); if (list) list.innerHTML = ordersList(); }
+    el.disabled = false;
+  });
+  document.addEventListener("toggle", e => {
+    const d = e.target;
+    if (d && d.matches && d.matches("details[data-oid]")) { if (d.open) openOrders.add(d.dataset.oid); else openOrders.delete(d.dataset.oid); }
+  }, true);
+  document.addEventListener("focusout", () => {
+    if (!ownerPending) return;
+    setTimeout(() => {
+      const list = $("#olist");
+      if (ownerPending && list && !list.contains(document.activeElement)) { ownerPending = false; list.innerHTML = ordersList(); }
+    }, 50);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.matches && e.target.matches("#replyForm textarea")) { e.preventDefault(); e.target.form.requestSubmit(); }
+  });
+  document.addEventListener("submit", async e => {
+    const f = e.target;
+    if (f.id === "replyForm") {
+      e.preventDefault();
+      const box = f.elements.text, text = box.value.trim();
+      if (!text) return;
+      box.value = "";
+      try { await FB.ownerReply(f.dataset.uid, text); } catch (x) { ownerFail(x); box.value = text; }
+    } else if (f.id === "ownerForm") {
+      e.preventDefault();
+      const email = f.elements.email.value.trim(), pw = f.elements.password.value;
+      if (!email || !pw) { own.msg = "Enter your email and password."; return ownerRender(true); }
+      try { await FB.signIn(email, pw); } catch (x) { own.msg = x.message; ownerRender(true); }
+    }
   });
 
   /* ---------- Start ---------- */

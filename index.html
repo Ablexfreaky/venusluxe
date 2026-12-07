@@ -452,6 +452,14 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .success-mark path { stroke-dashoffset: 0; }
 }
+
+/* Sign-in and live chat */
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.notice.ok { background: #e4f4ec; border-color: #b5dcc8; }
+.notice.bad { background: #fbe9e7; border-color: #f1c0ba; }
+.msg.them { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.status.ok { background: #e4f4ec; color: var(--ok); }
 </style>
 </head>
 <body>
@@ -496,7 +504,7 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
 <nav class="tabbar" aria-label="Main">
   <a href="#home" data-tab="home"><svg class="ico"><use href="#i-home"/></svg>Home</a>
   <button type="button" data-action="open-categories" data-tab="shop"><svg class="ico"><use href="#i-grid"/></svg>Categories</button>
-  <a href="#chat" data-tab="chat"><svg class="ico"><use href="#i-chat"/></svg>Chat</a>
+  <a href="#chat" data-tab="chat"><svg class="ico"><use href="#i-chat"/></svg>Chat<b class="badge" data-count="chat" hidden></b></a>
   <a href="#cart" data-tab="cart" id="tabCart"><svg class="ico"><use href="#i-cart"/></svg>Cart<b class="badge" data-count="cart" hidden></b></a>
   <a href="#account" data-tab="account"><svg class="ico"><use href="#i-user"/></svg>Account</a>
 </nav>
@@ -532,6 +540,7 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-5 16-3-7z"/></symbol>
 </svg>
 
+<script src="firebase.js"></script>
 <script src="data.js"></script>
 <script src="shop.js"></script>
 <script>

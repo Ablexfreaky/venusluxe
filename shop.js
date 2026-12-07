@@ -24,6 +24,8 @@
     brand: "VenusLuxe",
     currencySymbol: some(D.currencySymbol, "$"),
     sampleMode: D.sampleMode !== false,
+    // Phone (SMS) sign-in. Off until the owner switches it on in the editor (needs the Firebase paid plan).
+    phoneLogin: D.phoneLogin === true,
     topStrip: text(D.topStrip, "One seller. Export enquiries answered by the owner."),
     footerText: some(D.footerText, "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export."),
     contact: {
@@ -150,11 +152,13 @@
 })();
 
 ;
-/* Shopper data. Front-end only: everything stays in this browser.
-   Passwords are never saved. Replace this file with server calls later. */
+/* Shopper data.
+   The cart, wishlist and addresses live in this browser and, when the shopper
+   is signed in, are also saved to their account (see cloud.js).
+   Passwords are never stored here. */
 (function () {
   const KEY = "venusluxe-v1";
-  const blank = () => ({ cart: [], waitlist: [], wishlist: [], orders: [], addresses: [], messages: [], recent: [], user: null });
+  const blank = () => ({ cart: [], waitlist: [], wishlist: [], orders: [], addresses: [], messages: [], recent: [], user: null, uid: "", chatMeta: null });
 
   let data = blank();
   try {
@@ -166,13 +170,22 @@
   const find = id => products.find(p => p.id === id);
 
   // Drop entries for products that were later removed from the catalogue.
-  data.cart = data.cart.filter(l => find(l.id));
-  data.waitlist = data.waitlist.filter(l => find(l.id));
-  data.wishlist = data.wishlist.filter(find);
-  data.recent = data.recent.filter(find);
+  const prune = () => {
+    data.cart = data.cart.filter(l => find(l.id));
+    data.waitlist = data.waitlist.filter(l => find(l.id));
+    data.wishlist = data.wishlist.filter(find);
+    data.recent = data.recent.filter(find);
+  };
+  prune();
 
-  function save() {
+  // loading: waiting for the sign-in service. in: signed in. out: not signed in. unavailable: the service did not load.
+  const auth = { status: "loading" };
+
+  function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  }
+  function save() {
+    persist();
     document.dispatchEvent(new CustomEvent("vl:change"));
   }
 
@@ -190,9 +203,27 @@
     else list.push(line);
   }
 
+  function newOrderId() {
+    let tail = "";
+    try { tail = Array.from(crypto.getRandomValues(new Uint8Array(2)), b => (b % 36).toString(36)).join(""); } catch (e) { tail = Math.random().toString(36).slice(2, 4); }
+    return ("VL-" + Date.now().toString(36).slice(-6) + tail).toUpperCase();
+  }
+
+  // Merge two lists of cart lines or addresses without losing either side.
+  function unionLines(a, b) {
+    const out = a.map(l => Object.assign({}, l));
+    b.forEach(l => {
+      const f = out.find(x => x.key === l.key);
+      if (f) f.qty = Math.min(999, Math.max(f.qty, l.qty)); else out.push(Object.assign({}, l));
+    });
+    return out;
+  }
+  const addrKey = a => [a.label, a.address, a.city].join("|").toLowerCase();
+
   window.VL_STORE = {
     get data() { return data; },
-    find, unitPrice, save,
+    get auth() { return auth; },
+    find, unitPrice, save, persist, newOrderId,
 
     add(id, color, option, qty) {
       const p = find(id);
@@ -228,26 +259,194 @@
     count() { return data.cart.reduce((n, l) => n + l.qty, 0); },
     total(lines) { return lines.reduce((n, l) => n + unitPrice(find(l.id), l.option) * l.qty, 0); },
 
-    placeOrder(delivery) {
+    /* An order object, without changing anything yet. */
+    makeOrder(delivery, id) {
       const items = data.cart.map(l => { const p = find(l.id); return { id: l.id, name: p.name, color: l.color, option: l.option, qty: l.qty, price: unitPrice(p, l.option), variant: [p.colors.length > 1 ? l.color : "", l.option].filter(Boolean).join(", ") }; });
-      const order = {
-        id: "VL-" + Date.now().toString(36).slice(-6).toUpperCase(),
+      return {
+        id: id || newOrderId(), currency: (window.VL_CONFIG && window.VL_CONFIG.currencySymbol) || "$",
         date: new Date().toISOString(), status: "Waiting to pay",
         items, subtotal: items.reduce((n, i) => n + i.price * i.qty, 0), delivery
       };
-      data.orders.unshift(order);
+    },
+    /* Keep an order in the list and empty the cart. */
+    commitOrder(order) {
+      data.orders = [order].concat(data.orders.filter(o => o.id !== order.id));
       data.cart = [];
       save();
       return order;
     },
+    placeOrder(delivery) { return this.commitOrder(this.makeOrder(delivery)); },
     cancelOrder(id) {
       const o = data.orders.find(x => x.id === id);
       if (o) { o.status = "Cancelled"; save(); }
     },
-    signIn(user) { data.user = user; save(); },
-    signOut() { data.user = null; save(); },
+
+    /* Account state. cloud.js calls these. They save quietly: no vl:change event. */
+    setAuth(status) { auth.status = status; },
+    signedIn() { return auth.status === "in" && !!data.user; },
+    setUser(user) { data.user = user; data.uid = user ? user.uid : ""; persist(); },
+    shopSlice() { return { cart: data.cart, waitlist: data.waitlist, wishlist: data.wishlist, addresses: data.addresses }; },
+    applyShop(shop) {
+      data.cart = shop.cart; data.waitlist = shop.waitlist; data.wishlist = shop.wishlist; data.addresses = shop.addresses;
+      prune(); persist();
+    },
+    mergeShop(cloud) {
+      const local = this.shopSlice();
+      return {
+        cart: unionLines(local.cart, cloud.cart),
+        waitlist: unionLines(local.waitlist, cloud.waitlist),
+        wishlist: local.wishlist.concat(cloud.wishlist.filter(id => !local.wishlist.includes(id))),
+        addresses: local.addresses.concat(cloud.addresses.filter(a => !local.addresses.some(x => addrKey(x) === addrKey(a))))
+      };
+    },
+    setOrders(list) { data.orders = list; persist(); },
+    setMessages(list, meta) { data.messages = list; data.chatMeta = meta || null; persist(); },
+    /* Remove everything that belongs to a signed-in account from this device. */
+    wipeAccount() {
+      const recent = data.recent;
+      data = Object.assign(blank(), { recent });
+      persist();
+    },
+    signOut() { this.wipeAccount(); document.dispatchEvent(new CustomEvent("vl:change")); },
     clearAll() { data = blank(); save(); }
   };
+})();
+
+;
+/* Connects the shopper's data to their account.
+   Signed in: cart, wishlist and addresses are saved to the account, orders and
+   chat come from the shop database. Signed out: everything stays on this device. */
+(function () {
+  const S = window.VL_STORE;
+  let stops = [], uid = "", loaded = false, lastSig = "", timer = 0, seq = 0, attached = false;
+  const cloud = { error: "", ordersLoaded: false, missing: false };
+
+  const FB = () => window.VL_FB;
+  const emit = () => document.dispatchEvent(new CustomEvent("vl:cloud"));
+  const notice = msg => document.dispatchEvent(new CustomEvent("vl:notice", { detail: msg }));
+  const sig = () => JSON.stringify(S.shopSlice());
+  const stopListeners = () => { stops.forEach(s => s()); stops = []; };
+
+  function startListeners(id) {
+    stopListeners();
+    stops.push(FB().watchOrders(id, (list, err) => {
+      if (err) { cloud.error = err.message; return emit(); }
+      cloud.error = ""; cloud.ordersLoaded = true; S.setOrders(list); emit();
+    }));
+    stops.push(FB().watchChat(id, (res, err) => {
+      if (err) { cloud.error = err.message; return emit(); }
+      S.setMessages(res.messages, res.meta); emit();
+    }));
+  }
+
+  async function flush() {
+    clearTimeout(timer);
+    if (!loaded || !uid) return;
+    const s = sig();
+    if (s === lastSig) return;
+    try { await FB().saveShop(uid, S.shopSlice()); lastSig = s; }
+    catch (e) { timer = setTimeout(flush, 8000); }
+  }
+
+  document.addEventListener("vl:change", () => {
+    if (!loaded || !uid || sig() === lastSig) return;
+    clearTimeout(timer);
+    timer = setTimeout(flush, 700);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+  window.addEventListener("pagehide", flush);
+
+  async function onUser(u) {
+    const mine = ++seq;
+    if (!u) {
+      stopListeners(); clearTimeout(timer);
+      loaded = false; uid = ""; cloud.error = ""; cloud.ordersLoaded = false;
+      if (S.data.uid) S.wipeAccount();     // that data belonged to an account that is no longer signed in
+      S.setAuth("out");
+      document.dispatchEvent(new CustomEvent("vl:change"));
+      emit();
+      return;
+    }
+    loaded = false; uid = u.uid;
+    if (S.data.uid && S.data.uid !== u.uid) S.wipeAccount();
+    const sameAccount = S.data.uid === u.uid;
+    const old = sameAccount && S.data.user ? S.data.user : {};
+    S.setUser({ uid: u.uid, name: u.name || old.name || "", email: u.email, phone: u.phone || old.phone || "", country: old.country || "", emailVerified: u.emailVerified, provider: u.provider });
+    S.setAuth("in");
+    document.dispatchEvent(new CustomEvent("vl:change"));
+    emit();
+
+    const before = sig();
+    let result;
+    try { result = await FB().loadUser(u, S.shopSlice()); }
+    catch (e) { if (mine === seq) { notice(e.message); emit(); } return; }
+    if (mine !== seq) return;
+
+    // Same account and nothing changed meanwhile: the saved copy wins (so removals made on another device stay removed).
+    // Otherwise (guest cart, or edits made while loading): combine both.
+    const merged = sameAccount && sig() === before ? result.shop : S.mergeShop(result.shop);
+    S.applyShop(merged);
+    const p = result.profile;
+    S.setUser({ uid: u.uid, name: p.name || u.name || "", email: p.email || u.email, phone: p.phone || u.phone || "", country: p.country || "", emailVerified: u.emailVerified, provider: u.provider });
+    lastSig = JSON.stringify(result.shop);
+    loaded = true;
+    if (sig() !== lastSig) flush();
+    startListeners(u.uid);
+    document.dispatchEvent(new CustomEvent("vl:change"));
+    emit();
+  }
+
+  function attach() {
+    if (attached || !FB()) return;
+    attached = true;
+    FB().onAuth(onUser);
+  }
+
+  function start() {
+    const fb = FB();
+    if (!fb) { cloud.missing = true; S.setAuth("unavailable"); return; }
+    if (fb.state === "ready") attach();
+    else if (fb.state === "failed") S.setAuth("unavailable");
+  }
+  document.addEventListener("vl:fb", e => {
+    if (e.detail === "ready") attach();
+    else if (e.detail === "failed" && S.auth.status === "loading") { S.setAuth("unavailable"); emit(); }
+  });
+  start();
+
+  /* ---------- What the pages call ---------- */
+  Object.assign(cloud, {
+    flush,
+    /* Sends the order to the shop database when signed in, otherwise keeps it on this device only. */
+    async placeOrder(delivery, id) {
+      if (!S.signedIn()) return S.placeOrder(delivery);
+      const order = S.makeOrder(delivery, id);
+      await FB().createOrder(order);
+      return S.commitOrder(order);
+    },
+    async cancelOrder(id) {
+      if (!S.signedIn()) return S.cancelOrder(id);
+      await FB().cancelOrder(id);
+    },
+    async sendMessage(text) {
+      await FB().sendChat(S.data.uid, S.data.user, text);
+    },
+    markRead() {
+      const m = S.data.chatMeta;
+      if (S.signedIn() && m && m.unreadCustomer > 0) FB().markChatRead(S.data.uid);
+    },
+    async saveProfile(p) {
+      await FB().saveProfile(S.data.uid, p);
+      S.setUser(Object.assign({}, S.data.user, p));
+      document.dispatchEvent(new CustomEvent("vl:change"));
+    },
+    async clearSaved() {
+      S.applyShop({ cart: [], waitlist: [], wishlist: [], addresses: [] });
+      document.dispatchEvent(new CustomEvent("vl:change"));
+      await flush();
+    }
+  });
+  window.VL_CLOUD = cloud;
 })();
 
 ;
@@ -294,6 +493,8 @@
   }
 
   const grid = (list, view) => `<div class="products${view === "list" ? " list" : ""}">${list.map(card).join("")}</div>`;
+
+  const wait = text => `<div class="wrap"><p class="card" role="status">${esc(text)}</p></div>`;
 
   function empty(title, text, href, cta) {
     return `<div class="empty"><h2>${esc(title)}</h2><p>${esc(text)}</p>${href ? `<a class="btn" href="${href}">${esc(cta)}</a>` : ""}</div>`;
@@ -569,10 +770,19 @@
   function checkout(co, errors) {
     const lines = S.data.cart, f = co.form;
     if (!lines.length) return `<div class="wrap">${empty("Nothing to check out", "Your cart is empty.", "#shop", "Browse products")}</div>`;
+    const status = S.auth.status;
+    if (status === "loading" && S.data.user) return `<div class="wrap"><p class="card" role="status">Checking your sign-in...</p></div>`;
+    if (status === "out" || (status === "loading" && !S.data.user)) {
+      return `<div class="wrap"><div class="card auth" style="text-align:center">
+        <h1>Sign in to place your order</h1>
+        <p style="margin-inline:auto">Your cart is kept. With an account the owner sees your order, and you can follow it and chat with the owner.</p>
+        <div class="share-row" style="justify-content:center"><button type="button" class="btn" data-action="gate" data-mode="login">Sign in</button><button type="button" class="btn alt" data-action="gate" data-mode="register">Create account</button></div>
+      </div></div>`;
+    }
     const names = ["Your details", "Delivery", "Review"];
     let body = "";
     if (co.step === 1) {
-      body = `${S.data.user ? "" : `<p class="small">Have an account? <a href="#account">Sign in</a>, or continue as a guest.</p>`}
+      body = `${S.signedIn() ? "" : `<p class="notice">Sign-in is not available right now. Your order will be kept on this device. Send it to the owner on the next page.</p>`}
         ${S.data.addresses.length ? `<div class="chips" style="display:flex">${S.data.addresses.map((a, i) => `<button type="button" class="chip" data-action="use-address" data-i="${i}">Use ${esc(a.label)}</button>`).join("")}</div>` : ""}
         <div class="grid-2">
           ${field("name", "Full name", f.name, 'type="text" autocomplete="name"', errors)}
@@ -635,8 +845,11 @@
     return `<div class="wrap"><div class="card auth" style="max-width:620px;text-align:center">
       <svg class="success-mark" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><path d="M24 42l11 11 22-25"/></svg>
       <h1>You're on the payment waitlist</h1>
-      <p style="margin-inline:auto">Order <strong>${esc(o.id)}</strong> is saved on this device. <strong>Send it to the owner</strong> so they can confirm the price and delivery.</p>
-      <div class="share-row" style="justify-content:center">${sendVia(orderText(o))}</div>
+      ${o.cloud || S.signedIn()
+        ? `<p style="margin-inline:auto">Order <strong>${esc(o.id)}</strong> is saved to your account and the owner can see it. They will confirm the price and delivery with you. You can follow it in your account.</p>
+           <details style="text-align:left"><summary>Send it to the owner another way too</summary><div class="share-row" style="margin-top:10px">${sendVia(orderText(o))}</div></details>`
+        : `<p style="margin-inline:auto">Order <strong>${esc(o.id)}</strong> is saved on this device. <strong>Send it to the owner</strong> so they can confirm the price and delivery.</p>
+           <div class="share-row" style="justify-content:center">${sendVia(orderText(o))}</div>`}
       <p><a href="#account-orders">View your orders</a></p>
     </div></div>`;
   }
@@ -649,47 +862,83 @@
   }
 
   /* ---------- Sign in and register ---------- */
-  function auth(mode, v, errors) {
-    const reg = mode === "register";
+  function auth(mode, v, errors, ui) {
+    ui = ui || {};
+    const reg = mode === "register", reset = mode === "reset", phone = mode === "phone";
     const pw = (name, label, ac) => `<div class="field${errors[name] ? " bad" : ""}"><label for="f-${name}">${label}</label><div class="pw-wrap"><input id="f-${name}" name="${name}" type="password" autocomplete="${ac}"><button type="button" class="btn alt sm" data-action="show-pw" aria-pressed="false">Show</button></div>${errors[name] ? `<span class="err">${errors[name]}</span>` : ""}</div>`;
-    return `<div class="wrap"><div class="card auth">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" class="${reg ? "" : "on"}" aria-selected="${!reg}" data-action="auth-mode" data-mode="login">Sign in</button>
-        <button type="button" role="tab" class="${reg ? "on" : ""}" aria-selected="${reg}" data-action="auth-mode" data-mode="register">Create account</button>
-      </div>
-      <h1>${reg ? "Create your account" : "Welcome back"}</h1>
-      <p class="notice">Preview only: accounts are not checked on a server and your password is not saved. Do not use a real password.</p>
-      <form id="authForm" data-mode="${mode}" novalidate>
-        ${reg ? field("name", "Full name", v.name || "", 'type="text" autocomplete="name"', errors) : ""}
-        ${field("email", "Email", v.email || "", 'type="email" autocomplete="email"', errors)}
-        ${reg ? field("phone", "Phone number", v.phone || "", 'type="tel" autocomplete="tel"', errors) + selectField("country", "Country", v.country || "", CFG.countries, "Choose a country", errors) : ""}
-        ${pw("password", "Password", reg ? "new-password" : "current-password")}
-        ${reg ? `<div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="small muted" id="meterText">At least 8 characters.</p>${pw("confirm", "Repeat password", "new-password")}
-          <label class="check"><input type="checkbox" name="agree"> I agree to the <span class="placeholder">terms (add yours)</span></label>${errors.agree ? `<p class="err">${errors.agree}</p>` : ""}` : `<button type="button" class="link-btn" data-action="forgot">Forgot password?</button>`}
-        <button class="btn block" type="submit">${reg ? "Create account" : "Sign in"}</button>
-      </form>
-    </div></div>`;
+    const banner = ui.message ? `<p class="notice ${ui.kind === "ok" ? "ok" : "bad"}" role="${ui.kind === "ok" ? "status" : "alert"}">${esc(ui.message)}</p>` : "";
+    const missing = window.VL_CLOUD && window.VL_CLOUD.missing;
+    const down = S.auth.status === "unavailable" ? `<p class="notice bad" role="alert">${missing ? "Sign-in is not set up yet. Owner: upload the file firebase.js to the same place as index.html." : "Sign-in is not available right now. Check your internet connection and reload the page."}</p>` : "";
+    let inner;
+
+    if (reset) {
+      inner = `<h1>Reset your password</h1>${down}${banner}
+        ${ui.sent ? `<p class="notice ok" role="status">If an account exists for <strong>${esc(v.email || "")}</strong>, a link to choose a new password is on its way. Check your inbox and your spam folder.</p>` : `<p>Enter your email. We will send you a link to choose a new password.</p>`}
+        <form id="authForm" data-mode="reset" novalidate>
+          ${field("email", "Email", v.email || "", 'type="email" autocomplete="email"', errors)}
+          <button class="btn block" type="submit">${ui.sent ? "Send it again" : "Send reset link"}</button>
+        </form>
+        <p style="margin-top:14px"><button type="button" class="link-btn" data-action="auth-mode" data-mode="login">Back to sign in</button></p>`;
+    } else if (phone) {
+      const code = ui.step === "code";
+      inner = `<h1>Sign in with your phone</h1>${down}${banner}
+        <form id="authForm" data-mode="phone" data-step="${code ? "code" : "number"}" novalidate>
+          ${code
+            ? `<p>We sent a code by text message to <strong>${esc(v.phone || "")}</strong>.</p>${field("code", "6-digit code", "", 'type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"', errors)}`
+            : `<p class="small muted">We send you a text message with a code. Message rates from your phone company may apply.</p>${field("phone", "Phone number with country code", v.phone || "", 'type="tel" autocomplete="tel" placeholder="+251911223344"', errors)}`}
+          <button class="btn block" type="submit">${code ? "Confirm code" : "Send code"}</button>
+        </form>
+        <p style="margin-top:14px">${code ? `<button type="button" class="link-btn" data-action="phone-back">Use a different number</button> ` : ""}<button type="button" class="link-btn" data-action="auth-mode" data-mode="login" style="margin-left:${code ? 14 : 0}px">Back to sign in</button></p>`;
+    } else {
+      inner = `<div class="tabs" role="tablist">
+          <button type="button" role="tab" class="${reg ? "" : "on"}" aria-selected="${!reg}" data-action="auth-mode" data-mode="login">Sign in</button>
+          <button type="button" role="tab" class="${reg ? "on" : ""}" aria-selected="${reg}" data-action="auth-mode" data-mode="register">Create account</button>
+        </div>
+        <h1>${reg ? "Create your account" : "Welcome back"}</h1>
+        ${reg ? `<p class="small muted">Save your cart on every device, follow your orders and chat with the owner.</p>` : ""}
+        ${down}${banner}
+        <button type="button" class="btn alt block" data-action="google">Continue with Google</button>
+        ${CFG.phoneLogin ? `<button type="button" class="btn alt block" data-action="auth-mode" data-mode="phone" style="margin-top:8px">Continue with phone number</button>` : ""}
+        <div class="or"><span>or use your email</span></div>
+        <form id="authForm" data-mode="${mode}" novalidate>
+          ${reg ? field("name", "Full name", v.name || "", 'type="text" autocomplete="name"', errors) : ""}
+          ${field("email", "Email", v.email || "", 'type="email" autocomplete="email"', errors)}
+          ${reg ? field("phone", "Phone number", v.phone || "", 'type="tel" autocomplete="tel"', errors) + selectField("country", "Country", v.country || "", CFG.countries, "Choose a country", errors) : ""}
+          ${pw("password", "Password", reg ? "new-password" : "current-password")}
+          ${reg ? `<div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="small muted" id="meterText">At least 8 characters.</p>${pw("confirm", "Repeat password", "new-password")}
+            <label class="check"><input type="checkbox" name="agree"> I agree to the <span class="placeholder">terms (add yours)</span></label>${errors.agree ? `<p class="err">${errors.agree}</p>` : ""}` : `<button type="button" class="link-btn" data-action="auth-mode" data-mode="reset">Forgot password?</button>`}
+          <button class="btn block" type="submit">${reg ? "Create account" : "Sign in"}</button>
+        </form>`;
+    }
+    return `<div class="wrap"><div class="card auth">${inner}</div></div>`;
   }
 
   /* ---------- Dashboard ---------- */
+  const STAGE = { "Waiting to pay": 1, Confirmed: 2, Paid: 3, Shipped: 3, Delivered: 4 };
   function orderCard(o) {
-    const cancelled = o.status === "Cancelled";
+    const cancelled = o.status === "Cancelled", delivered = o.status === "Delivered";
+    const now = STAGE[o.status] || 1;
     return `<article class="card order">
-      <div class="line-top"><div><strong>${esc(o.id)}</strong> <span class="status${cancelled ? " cancel" : ""}">${esc(o.status)}</span><div class="small muted">${new Date(o.date).toLocaleDateString(undefined, { dateStyle: "medium" })}. ${methodName(o.delivery.method)}</div></div><span class="price">${money(o.subtotal)}</span></div>
+      <div class="line-top"><div><strong>${esc(o.id)}</strong> <span class="status${cancelled ? " cancel" : delivered ? " ok" : ""}">${esc(o.status)}</span><div class="small muted">${new Date(o.date).toLocaleDateString(undefined, { dateStyle: "medium" })}. ${methodName((o.delivery || {}).method)}</div></div><span class="price">${money(o.subtotal)}</span></div>
       <div class="order-pics">${o.items.map(i => { const p = S.find(i.id); return p ? `<span title="${esc(i.name)}">${pic(p, i.color)}</span>` : ""; }).join("")}</div>
       <div class="small">${o.items.map(i => `${i.qty} × ${esc(i.name)}`).join("<br>")}</div>
-      ${cancelled ? "" : `<ol class="progress" style="margin:14px 0 8px"><li class="done">On waitlist</li><li class="now">Owner confirms</li><li>Payment</li><li>Delivery</li></ol>
-      <div class="share-row">${sendVia(orderText(o))}</div>`}
+      ${o.ownerNote ? `<p class="small" style="margin-top:10px"><strong>From the owner:</strong> ${esc(o.ownerNote)}</p>` : ""}
+      ${cancelled ? "" : `<ol class="progress" style="margin:14px 0 8px">${["On waitlist", "Owner confirms", "Payment", "Delivery"].map((n, i) => `<li class="${i < now ? "done" : i === now ? "now" : ""}">${n}</li>`).join("")}</ol>
+      ${o.cloud ? "" : `<div class="share-row">${sendVia(orderText(o))}</div>`}`}
       <button type="button" class="link-btn" data-action="reorder" data-id="${esc(o.id)}">Add these items to cart again</button>
-      ${cancelled ? "" : `<button type="button" class="link-btn" data-action="cancel-order" data-id="${esc(o.id)}" style="margin-left:14px">Cancel order</button>`}
+      ${o.status === "Waiting to pay" ? `<button type="button" class="link-btn" data-action="cancel-order" data-id="${esc(o.id)}" style="margin-left:14px">Cancel order</button>` : ""}
     </article>`;
   }
 
+  const fromMe = m => m.from !== "owner";
   function account(tab, errors) {
     const d = S.data, u = d.user;
-    const tabs = [["overview", "Overview"], ["orders", "Orders"], ["wishlist", "Wishlist"], ["addresses", "Addresses"], ["messages", "Messages"], ["profile", "Profile"]];
+    const unread = d.chatMeta ? d.chatMeta.unreadCustomer : 0;
+    const tabs = [["overview", "Overview"], ["orders", "Orders"], ["wishlist", "Wishlist"], ["addresses", "Addresses"], ["messages", "Messages" + (unread ? ` (${unread})` : "")], ["profile", "Profile"]];
+    const cloudErr = window.VL_CLOUD && window.VL_CLOUD.error ? `<p class="notice bad" role="alert">${esc(window.VL_CLOUD.error)}</p>` : "";
+    const first = (u.name || u.email || "there").split(/[ @]/)[0];
     let body = "";
-    if (tab === "orders") body = d.orders.length ? d.orders.map(orderCard).join("") : empty("No orders yet", "Orders you place on the payment waitlist appear here.", "#shop", "Start shopping");
+    if (tab === "orders") body = cloudErr + (d.orders.length ? d.orders.map(orderCard).join("") : empty("No orders yet", "Orders you place on the payment waitlist appear here.", "#shop", "Start shopping"));
     else if (tab === "wishlist") body = wishlist(true);
     else if (tab === "addresses") body = `${d.addresses.map((a, i) => `<div class="card order"><div class="line-top"><strong>${esc(a.label)}</strong><button type="button" class="link-btn" data-action="del-address" data-i="${i}">Remove</button></div><div>${esc(a.address)}, ${esc(a.city)}, ${esc(a.country)}<br>${esc(a.phone)}</div></div>`).join("")}
       <form class="card" id="addressForm" novalidate><h3>Add an address</h3><div class="grid-2">
@@ -699,24 +948,27 @@
         ${field("city", "City", "", 'type="text"', errors)}
         </div>${field("address", "Street, area or landmark", "", 'type="text"', errors)}
         <button class="btn" type="submit">Save address</button></form>`;
-    else if (tab === "messages") body = `<div class="card">${d.messages.length ? `<p>You have ${d.messages.filter(m => m.from === "me").length} messages in your chat.</p>` : `<p>You have not written to the owner yet.</p>`}<a class="btn" href="#chat">Open chat</a></div>`;
-    else if (tab === "profile") body = `<form class="card" id="profileForm" novalidate><div class="grid-2">
-        ${field("name", "Full name", u.name, 'type="text"', errors)}
-        ${field("email", "Email", u.email, 'type="email"', errors)}
+    else if (tab === "messages") body = `<div class="card">${d.messages.length ? `<p>You have ${d.messages.filter(fromMe).length} messages in your chat${unread ? ` and ${unread} new ${unread === 1 ? "reply" : "replies"} from the owner` : ""}.</p>` : `<p>You have not written to the owner yet.</p>`}<a class="btn" href="#chat">Open chat</a></div>`;
+    else if (tab === "profile") body = `<form class="card" id="profileForm" novalidate>
+        ${u.email && !u.emailVerified && u.provider === "password" ? `<p class="notice">Your email is not verified yet. We sent you a link. <button type="button" class="link-btn" data-action="resend-verify">Send it again</button></p>` : ""}
+        <div class="grid-2">
+        ${field("name", "Full name", u.name, 'type="text" autocomplete="name"', errors)}
+        ${field("email", "Email", u.email || "", 'type="email" disabled', {})}
         ${field("phone", "Phone number", u.phone || "", 'type="tel"', errors)}
         ${selectField("country", "Country", u.country || "", CFG.countries, "Choose a country", errors)}
         </div><button class="btn" type="submit">Save changes</button>
-        <p style="margin-top:18px"><button type="button" class="link-btn" data-action="clear-data">Delete my data from this device</button></p></form>`;
+        <p style="margin-top:18px"><button type="button" class="link-btn" data-action="clear-saved">Clear my saved cart, wishlist and addresses</button></p></form>`;
     else body = `<div class="stats">
         <a href="#account-orders"><b>${d.orders.filter(o => o.status === "Waiting to pay").length}</b>Waiting to pay</a>
         <a href="#cart"><b>${S.count()}</b>In cart</a>
         <a href="#account-wishlist"><b>${d.wishlist.length}</b>Wishlist</a>
-        <a href="#account-messages"><b>${d.messages.filter(m => m.from === "me").length}</b>Messages</a>
+        <a href="#account-messages"><b>${d.messages.filter(fromMe).length}</b>Messages</a>
       </div>
+      ${cloudErr}
       <h2>Latest order</h2>${d.orders.length ? orderCard(d.orders[0]) : `<p class="muted">No orders yet.</p>`}
       ${d.recent.length ? `<h2 style="margin-top:22px">Recently viewed</h2><div class="scroller">${d.recent.map(S.find).filter(Boolean).map(card).join("")}</div>` : ""}`;
     return `<div class="wrap">
-      <h1>Hello, ${esc(u.name.split(" ")[0])}</h1>
+      <h1>Hello, ${esc(first)}</h1>
       <div class="dash">
         <nav class="dash-nav" aria-label="Account">${tabs.map(t => `<a href="#account${t[0] === "overview" ? "" : "-" + t[0]}" class="${tab === t[0] ? "on" : ""}">${t[1]}</a>`).join("")}<button type="button" data-action="sign-out">Sign out</button></nav>
         <div style="min-width:0">${body}</div>
@@ -725,15 +977,24 @@
   }
 
   /* ---------- Chat ---------- */
+  const clock = t => new Date(t).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  function chatMsgs() {
+    const live = S.signedIn();
+    const info = live
+      ? `Write to the owner of ${CFG.brand} about products, price or export.\nThe owner's replies appear here.`
+      : `Write to the owner of ${CFG.brand} about products, price or export.\nWithout an account, messages stay on your device. To deliver one, use the send buttons below.`;
+    return `<div class="msg info">${esc(info)}</div>` + S.data.messages.map(m => fromMe(m)
+      ? `<div class="msg me">${esc(m.text)}<time>${clock(m.ts)}${live ? (m.pending ? ", sending" : "") : ", saved on this device"}</time></div>`
+      : `<div class="msg them">${esc(m.text)}<time>Owner, ${clock(m.ts)}</time></div>`).join("");
+  }
   function chat(draft) {
-    const msgs = S.data.messages;
-    const last = [...msgs].reverse().find(m => m.from === "me");
-    const time = t => new Date(t).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-    return `<div class="chat">
-      <div class="msgs" data-msgs aria-live="polite">
-        <div class="msg info">Write to the owner of ${esc(CFG.brand)} about products, price or export.\nThis preview chat saves messages on your device. To deliver one, use the send buttons below.</div>
-        ${msgs.map(m => `<div class="msg me">${esc(m.text)}<time>${time(m.ts)}, saved on this device</time></div>`).join("")}
-      </div>
+    const live = S.signedIn();
+    const last = live ? null : [...S.data.messages].reverse().find(fromMe);
+    const gate = live ? "" : S.auth.status === "unavailable"
+      ? `<p class="notice">Live chat is not available right now. Use the buttons below to reach the owner.</p>`
+      : `<p class="notice">Sign in to chat with the owner here and see their replies. <a href="#account">Sign in</a></p>`;
+    return `<div class="chat">${gate}
+      <div class="msgs" data-msgs aria-live="polite">${chatMsgs()}</div>
       ${last ? `<div class="send-via"><span>Deliver your last message:</span>${sendVia(last.text)}</div>` : ""}
       <div class="quick">${["Is this still available?", "What is your wholesale price?", "Can you export to my country?", "How long does delivery take?"].map(q => `<button type="button" class="chip" data-action="quick-msg">${q}</button>`).join("")}</div>
       <details><summary>Export enquiry form</summary>
@@ -749,7 +1010,7 @@
       </details>
       <form class="compose" data-compose>
         <textarea name="text" placeholder="Type your message" aria-label="Your message" maxlength="1000">${esc(draft || "")}</textarea>
-        <button class="btn" type="submit" aria-label="Save message">${icon("send")}</button>
+        <button class="btn" type="submit" aria-label="${live ? "Send message" : "Save message"}">${icon("send")}</button>
       </form>
     </div>`;
   }
@@ -785,7 +1046,7 @@
     </div>`;
   }
 
-  window.VL_PAGES = { esc, money, photoOr, pic, card, grid, home, shop, results, filterForm, filtered, sortList, product, cart, checkout, placed, wishlist, auth, account, chat, chatPage, help, footer, empty, matches, methodName };
+  window.VL_PAGES = { wait, esc, money, photoOr, pic, card, grid, home, shop, results, filterForm, filtered, sortList, product, cart, checkout, placed, wishlist, auth, account, chat, chatMsgs, chatPage, help, footer, empty, matches, methodName };
 })();
 
 ;
@@ -802,10 +1063,21 @@
   const state = {
     filters: freshFilters(), limit: 24, homeSort: "featured",
     sel: null, current: null,
-    co: { step: 1, form: { name: "", phone: "", email: "", country: "", city: "", address: "", method: "export", notes: "" } },
-    authMode: "login", returnTo: "", route: ""
+    co: { step: 1, sendId: "", form: { name: "", phone: "", email: "", country: "", city: "", address: "", method: "export", notes: "" } },
+    authMode: "login", authUi: {}, returnTo: "", route: ""
   };
-  let slideTimer = null, lastFocus = null, route = "home";
+  let slideTimer = null, lastFocus = null, route = "home", shownKey = "", chatShownKey = "";
+  const CLOUD = () => window.VL_CLOUD, FB = () => window.VL_FB;
+
+  /* What the current page is showing, so a sign-in change redraws it only when the view really changes. */
+  const chatKey = () => S.signedIn() ? "live" : S.auth.status === "unavailable" ? "down" : "guest";
+  function viewKey() {
+    const st = S.auth.status, u = !!S.data.user;
+    if (route === "account") return S.signedIn() ? "acct" : st === "loading" && u ? "wait" : "auth";
+    if (route === "checkout") return st === "loading" && u ? "wait" : st === "out" || st === "loading" ? "gate" : S.signedIn() ? "form" : "legacy";
+    if (route === "order") return "o" + (S.data.orders.some(o => o.id === parse()[1]) ? 1 : 0);
+    return "";
+  }
 
   /* ---------- Navigation ---------- */
   function go(hash) {
@@ -838,18 +1110,22 @@
     else if (name === "cart") { html = P.cart(); title = "Your cart"; tab = "cart"; }
     else if (name === "checkout") {
       const u = S.data.user;
-      if (u) ["name", "email", "phone", "country"].forEach(k => { if (!state.co.form[k]) state.co.form[k] = u[k] || ""; });
+      if (u && S.signedIn()) ["name", "email", "phone", "country"].forEach(k => { if (!state.co.form[k]) state.co.form[k] = u[k] || ""; });
       html = P.checkout(state.co, {}); title = "Checkout"; tab = "cart";
     }
     else if (name === "order") {
       const o = S.data.orders.find(x => x.id === arg);
-      if (!o) return go("#account-orders");
-      html = P.placed(o); title = "Order " + o.id; tab = "cart";
+      if (!o) {
+        if (S.auth.status === "loading" || (S.signedIn() && !CLOUD().ordersLoaded)) { html = P.wait("Loading your order..."); title = "Your order"; tab = "cart"; }
+        else return go("#account-orders");
+      } else { html = P.placed(o); title = "Order " + o.id; tab = "cart"; }
     }
     else if (name === "wishlist") { html = P.wishlist(); title = "Wishlist"; }
     else if (name === "account") {
-      html = S.data.user ? P.account(arg || "overview", {}) : P.auth(state.authMode, {}, {});
-      title = S.data.user ? "Your account" : "Sign in"; tab = "account";
+      if (S.signedIn()) { html = P.account(arg || "overview", {}); title = "Your account"; }
+      else if (S.auth.status === "loading" && S.data.user) { html = P.wait("Signing you in..."); title = "Your account"; }
+      else { html = P.auth(state.authMode, {}, {}, state.authUi); title = "Sign in"; }
+      tab = "account";
     }
     else if (name === "chat") { closeDrawer(); html = P.chatPage(); title = "Chat with the owner"; tab = "chat"; }
     else if (name === "help") { html = P.help(); title = "How ordering works"; }
@@ -872,6 +1148,8 @@
     if (name === "home") startSlider();
     if (name === "product") bindZoom();
     scrollChats();
+    shownKey = viewKey();
+    if (name === "chat") { chatShownKey = chatKey(); CLOUD().markRead(); }
   }
 
   /* Re-draw the current page without jumping or animating. */
@@ -886,15 +1164,47 @@
 
   /* ---------- Badges, toast, drawer ---------- */
   function updateChrome(bump) {
-    const counts = { cart: S.count(), wish: S.data.wishlist.length };
+    const counts = { cart: S.count(), wish: S.data.wishlist.length, chat: S.signedIn() && S.data.chatMeta ? S.data.chatMeta.unreadCustomer : 0 };
     $$("[data-count]").forEach(b => {
       const n = counts[b.dataset.count], changed = b.textContent !== String(n);
       b.textContent = n; b.hidden = !n;
       if (changed && bump !== false && n) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
     });
-    $("#accountLabel").textContent = S.data.user ? S.data.user.name.split(" ")[0] : "Sign in";
+    const u = S.data.user, st = S.auth.status;
+    $("#accountLabel").textContent = u && (st === "in" || st === "loading") ? (u.name || u.email || "Account").split(/[ @]/)[0] : "Sign in";
   }
   document.addEventListener("vl:change", () => updateChrome());
+
+  /* Orders, chat and sign-in changes that arrive from the shop database. */
+  let cloudQueued = false;
+  document.addEventListener("vl:cloud", () => {
+    if (cloudQueued) return;
+    cloudQueued = true;
+    requestAnimationFrame(() => { cloudQueued = false; onCloud(); });
+  });
+  document.addEventListener("vl:notice", e => toast(e.detail));
+  function onCloud() {
+    updateChrome(false);
+    const hosts = $$("[data-chat-host]");
+    if (hosts.length) {
+      if (chatKey() !== chatShownKey) {
+        chatShownKey = chatKey();
+        hosts.forEach(h => { const t = $("[data-compose] textarea", h); h.innerHTML = P.chat(t ? t.value : ""); const n = $("[data-compose] textarea", h); if (n) grow(n); });
+      } else $$("[data-msgs]").forEach(m => { m.innerHTML = P.chatMsgs(); });
+      scrollChats();
+      if (route === "chat" || !drawer.hidden) CLOUD().markRead();
+    }
+    if (viewKey() !== shownKey) return refresh();
+    // Saved details can arrive just after the checkout page was drawn. Fill any empty box, never one being typed in.
+    const cf = route === "checkout" && S.signedIn() && S.data.user ? $("#checkoutForm") : null;
+    if (cf) ["name", "email", "phone", "country"].forEach(k => {
+      const el = cf.elements[k], v = S.data.user[k];
+      if (el && v && !el.value && el !== document.activeElement) { el.value = v; if (!state.co.form[k]) state.co.form[k] = v; }
+    });
+    const tab = parse()[1];
+    const typing = document.activeElement && document.activeElement.matches("input, textarea, select");
+    if (!typing && ((route === "account" && ["", "overview", "orders", "messages", "wishlist"].includes(tab)) || route === "order")) refresh();
+  }
 
   function toast(msg, linkText, href) {
     const t = document.createElement("div");
@@ -952,7 +1262,9 @@
       return;
     }
     openDrawer("Chat with the owner", P.chat(draft), { chat: true });
+    chatShownKey = chatKey();
     scrollChats();
+    CLOUD().markRead();
     if (draft) { const t = $("[data-compose] textarea", drawerBody); grow(t); t.focus(); }
   }
 
@@ -1153,23 +1465,41 @@
     },
     copy: el => copy(el.dataset.text),
 
-    "auth-mode"(el) { state.authMode = el.dataset.mode; refresh(); },
+    "auth-mode"(el) { state.authMode = el.dataset.mode; state.authUi = {}; refresh(); },
+    gate(el) { state.authMode = el.dataset.mode; state.authUi = {}; state.returnTo = "#checkout"; go("#account"); },
+    "phone-back"() { state.authUi = {}; refresh(); },
+    async google(el) {
+      const label = el.textContent;
+      el.disabled = true; el.textContent = "Opening Google...";
+      try { await FB().google(); finishSignIn("Signed in"); }
+      catch (e) { el.disabled = false; el.textContent = label; authFail(e); }
+    },
+    async "resend-verify"() {
+      try { await FB().sendVerify(); toast("Verification email sent"); } catch (e) { toast(e.message); }
+    },
     "show-pw"(el) {
       const input = el.previousElementSibling, show = input.type === "password";
       input.type = show ? "text" : "password";
       el.textContent = show ? "Hide" : "Show";
       el.setAttribute("aria-pressed", show);
     },
-    forgot: () => toast("Password reset needs a server. It is not part of this preview."),
-    "sign-out"() { S.signOut(); state.authMode = "login"; go("#account"); toast("Signed out"); },
+    async "sign-out"() {
+      state.authMode = "login"; state.authUi = {};
+      try { if (FB() && FB().state === "ready") await FB().signOut(); else S.signOut(); } catch (e) { S.signOut(); }
+      go("#account"); toast("Signed out");
+    },
     "del-address"(el) { S.data.addresses.splice(Number(el.dataset.i), 1); S.save(); refresh(); },
-    "clear-data": () => confirmBox("Delete your data?", "This removes your cart, wishlist, orders, addresses and messages from this device.", "Delete data", () => { S.clearAll(); go("#home"); toast("Data deleted"); }),
+    "clear-saved": () => confirmBox("Clear saved items?", "This empties your cart, wishlist and saved addresses. Your orders and messages stay.", "Clear them", async () => {
+      try { await CLOUD().clearSaved(); refresh(); toast("Cleared"); } catch (e) { toast(e.message); }
+    }),
     reorder(el) {
       const o = S.data.orders.find(x => x.id === el.dataset.id);
       const added = o.items.filter(i => S.add(i.id, i.color, i.option, i.qty)).length;
       if (added) go("#cart"); else toast("Those items are not available now.");
     },
-    "cancel-order": el => confirmBox("Cancel this order?", `Order ${el.dataset.id} will be marked as cancelled. If you already sent it to the owner, tell them too.`, "Cancel order", () => { S.cancelOrder(el.dataset.id); refresh(); toast("Order cancelled"); }),
+    "cancel-order": el => confirmBox("Cancel this order?", `Order ${el.dataset.id} will be marked as cancelled. If you already sent it to the owner, tell them too.`, "Cancel order", async () => {
+      try { await CLOUD().cancelOrder(el.dataset.id); refresh(); toast("Order cancelled"); } catch (e) { toast(e.message); }
+    }),
 
     "quick-msg"(el) {
       const t = $("[data-compose] textarea", el.closest(".chat"));
@@ -1242,13 +1572,16 @@
       if (msg) msg.remove();
     }
     if (e.target.id !== "f-password" || state.authMode !== "register") return;
-    const v = e.target.value;
-    const score = [v.length >= 8, /[A-Z]/.test(v) && /[a-z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v) || v.length >= 14].filter(Boolean).length;
+    updateMeter(e.target.value);
+  });
+  function updateMeter(v) {
     const bar = $("#meter");
+    if (!bar) return;
+    const score = [v.length >= 8, /[A-Z]/.test(v) && /[a-z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v) || v.length >= 14].filter(Boolean).length;
     bar.style.width = score * 25 + "%";
     bar.style.background = ["#b3261e", "#b3261e", "#b97d10", "#17704f", "#17704f"][score];
     $("#meterText").textContent = v.length < 8 ? "At least 8 characters." : ["Weak", "Weak", "Fair", "Good", "Strong"][score] + " password.";
-  });
+  }
 
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { closeDrawer(); suggest.hidden = true; }
@@ -1281,7 +1614,7 @@
     if (bad) bad.focus();
   }
 
-  function submitCheckout(form) {
+  async function submitCheckout(form) {
     const agreed = !!(form.elements.agree && form.elements.agree.checked);
     readCheckout();
     const f = state.co.form, err = {};
@@ -1297,18 +1630,62 @@
     if (state.co.step === 3 && !agreed) err.agree = "Tick the box to continue.";
     if (Object.keys(err).length) return showErrors(P.checkout(state.co, err));
     if (state.co.step < 3) { state.co.step++; refresh(); window.scrollTo(0, 0); return; }
-    const order = S.placeOrder(Object.assign({}, f));
-    state.co.step = 1;
-    state.co.form.notes = "";
-    go("#order-" + order.id);
+    const btn = $("[type=submit]", form), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending your order...";
+    if (!state.co.sendId) state.co.sendId = S.newOrderId();
+    const slow = setTimeout(() => toast("Still sending. Check your internet connection."), 12000);
+    try {
+      const order = await CLOUD().placeOrder(Object.assign({}, f), state.co.sendId);
+      state.co.sendId = ""; state.co.step = 1; state.co.form.notes = "";
+      go("#order-" + order.id);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = label;
+      toast(e.friendly ? e.message : "The order was not sent. Please try again.");
+    } finally { clearTimeout(slow); }
   }
 
-  function submitAuth(form) {
+  function finishSignIn(message) {
+    state.authUi = {};
+    const to = state.returnTo || "#account";
+    state.returnTo = "";
+    toast(message);
+    go(to);
+  }
+  function authFail(e, mode, v, extra) {
+    const message = e && e.friendly ? e.message : "Something went wrong. Please try again.";
+    showErrors(P.auth(mode || state.authMode, v || {}, {}, Object.assign({ message, kind: "bad" }, extra)));
+  }
+  let phoneNumber = "";
+
+  async function submitPhone(form, v) {
+    const step = form.dataset.step, btn = $("[type=submit]", form);
+    if (step === "number") {
+      const num = v.phone.replace(/[\s()-]/g, "");
+      if (!/^\+\d{8,15}$/.test(num)) return showErrors(P.auth("phone", { phone: v.phone }, { phone: "Write the number with the country code, like +251911223344." }, {}));
+      btn.disabled = true; btn.textContent = "Sending...";
+      try {
+        await FB().phoneSend(num);
+        phoneNumber = num; state.authUi = { step: "code" };
+        showErrors(P.auth("phone", { phone: num }, {}, { step: "code" }));
+        const code = $("input[name=code]", app); if (code) code.focus();
+      } catch (e) { authFail(e, "phone", { phone: v.phone }); }
+    } else {
+      if (!/^\d{6}$/.test(v.code)) return showErrors(P.auth("phone", { phone: phoneNumber }, { code: "Enter the 6-digit code." }, { step: "code" }));
+      btn.disabled = true; btn.textContent = "Checking...";
+      try { await FB().phoneConfirm(v.code); finishSignIn("Signed in"); }
+      catch (e) { authFail(e, "phone", { phone: phoneNumber }, { step: "code" }); }
+    }
+  }
+
+  async function submitAuth(form) {
     const mode = form.dataset.mode, v = values(form), err = {};
-    const password = form.elements.password.value;
+    if (!FB()) return authFail({ friendly: true, message: "Sign-in is not set up yet. Owner: upload the file firebase.js to the same place as index.html." }, mode, v);
+    if (mode === "phone") return submitPhone(form, v);
+    const password = form.elements.password ? form.elements.password.value : "";
     if (!isEmail(v.email)) err.email = "Enter a valid email address.";
-    if (password.length < 8) err.password = "Use at least 8 characters.";
+    if (mode === "login" && !password) err.password = "Enter your password.";
     if (mode === "register") {
+      if (password.length < 8) err.password = "Use at least 8 characters.";
       if (v.name.length < 2) err.name = "Enter your full name.";
       if (!isPhone(v.phone)) err.phone = "Enter a phone number with at least 7 digits.";
       if (!v.country) err.country = "Choose your country.";
@@ -1316,13 +1693,28 @@
       if (!form.elements.agree.checked) err.agree = "Accept the terms to continue.";
     }
     delete v.password; delete v.confirm; delete v.agree;
-    if (Object.keys(err).length) return showErrors(P.auth(mode, v, err));
-    const name = v.name || v.email.split("@")[0].replace(/^./, c => c.toUpperCase());
-    S.signIn({ name, email: v.email, phone: v.phone || "", country: v.country || "" });
-    toast(mode === "register" ? "Account created (preview)" : "Signed in (preview)");
-    const to = state.returnTo || "#account";
-    state.returnTo = "";
-    go(to);
+    // The page is redrawn after a problem. Put back what the person typed so they do not retype it.
+    const keep = { confirm: form.elements.confirm ? form.elements.confirm.value : "", agree: !!(form.elements.agree && form.elements.agree.checked) };
+    const restore = () => {
+      const f = $("#authForm", app);
+      if (!f || f.dataset.mode !== mode || mode === "reset") return;
+      if (f.elements.password && password) { f.elements.password.value = password; if (mode === "register") updateMeter(password); }
+      if (f.elements.confirm) f.elements.confirm.value = keep.confirm;
+      if (f.elements.agree) f.elements.agree.checked = keep.agree;
+    };
+    if (Object.keys(err).length) { showErrors(P.auth(mode, v, err, {})); restore(); return; }
+    const btn = $("[type=submit]", form);
+    btn.disabled = true; btn.textContent = "Please wait...";
+    try {
+      if (mode === "reset") { await FB().reset(v.email); state.authUi = { sent: true }; return showErrors(P.auth("reset", v, {}, { sent: true })); }
+      if (mode === "register") {
+        await FB().signUp({ name: v.name, email: v.email, phone: v.phone, country: v.country }, password);
+        finishSignIn("Account created. We sent a link to confirm your email.");
+      } else {
+        await FB().signIn(v.email, password);
+        finishSignIn("Signed in");
+      }
+    } catch (e) { authFail(e, mode, v); restore(); }
   }
 
   document.addEventListener("submit", e => {
@@ -1359,8 +1751,9 @@
     }
     if (form.id === "profileForm") {
       const v = values(form);
-      if (v.name.length < 2 || !isEmail(v.email)) return toast("Enter your name and a valid email.");
-      S.signIn(v); refresh(); return toast("Changes saved");
+      if (v.name.length < 2) return toast("Enter your name.");
+      CLOUD().saveProfile({ name: v.name, phone: v.phone || "", country: v.country || "" }).then(() => { refresh(); toast("Changes saved"); }, e => toast(e.message));
+      return;
     }
     if (form.hasAttribute("data-export")) {
       const v = values(form), box = form.closest(".chat");
@@ -1374,6 +1767,12 @@
     if (form.hasAttribute("data-compose")) {
       const text = form.elements.text.value.trim();
       if (!text) return;
+      if (S.signedIn()) {
+        const box = form.elements.text;
+        box.value = ""; grow(box);
+        CLOUD().sendMessage(text).catch(e => { toast(e.message); box.value = text; grow(box); });
+        return;
+      }
       S.data.messages.push({ from: "me", text, ts: Date.now() });
       S.save();
       $$("[data-chat-host]").forEach(h => h.innerHTML = P.chat());
