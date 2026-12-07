@@ -22,7 +22,6 @@
   // The owner account. This only decides what the owner page shows.
   // The real check is in the Firestore rules.
   var OWNER_EMAIL = "abelbruk32@gmail.com";
-  var OWNER_EMAIL = "selamawitbruk16@gmail.com";
    
   var VERSION = "13.4.0";
   var BASE = "https://www.gstatic.com/firebasejs/" + VERSION + "/";
