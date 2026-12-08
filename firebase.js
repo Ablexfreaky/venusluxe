@@ -21,7 +21,7 @@
   };
   // The owner account. This only decides what the owner page shows.
   // The real check is in the Firestore rules.
-  var OWNER_EMAIL = "abelbruk32@gmail.com";
+  var OWNER_EMAILS = ["abelbruk213@gmail.com", "selamawitbruk16@gmail.com"];
 
   var VERSION = "13.4.0";
   var BASE = "https://www.gstatic.com/firebasejs/" + VERSION + "/";
@@ -31,7 +31,7 @@
   var current = null, authSeen = false, listeners = [];
   var pendingProfile = null, verifier = null, confirmation = null;
 
-  var FB = { state: "loading", ownerEmail: OWNER_EMAIL, projectId: CONFIG.projectId };
+  var FB = { state: "loading", ownerEmails: OWNER_EMAILS, projectId: CONFIG.projectId };
   var resolveReady;
   FB.ready = new Promise(function (r) { resolveReady = r; });
 
@@ -178,7 +178,8 @@
     return function () { listeners = listeners.filter(function (x) { return x !== cb; }); };
   };
   FB.user = function () { return shape(current); };
-  FB.isOwner = function (u) { return !!(u && u.emailVerified && lower(u.email) === lower(OWNER_EMAIL)); };
+  FB.isOwnerEmail = function (e) { return OWNER_EMAILS.indexOf(lower(e)) >= 0; };
+  FB.isOwner = function (u) { return !!(u && u.emailVerified && FB.isOwnerEmail(u.email)); };
 
   FB.signUp = function (p, password) {
     return needReady().then(function () {

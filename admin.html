@@ -910,7 +910,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     }
     if (own.status === "other") {
       const u = own.user, who = esc(u.email || u.phone || "this account");
-      const maybe = !!(u.email && !u.emailVerified && u.email.toLowerCase() === FB.ownerEmail.toLowerCase());
+      const maybe = !!(u.email && !u.emailVerified && FB.isOwnerEmail(u.email));
       return `<section class="card narrow"><h1>${maybe ? "Verify your email first" : "This is not the owner account"}</h1>
         <p>You are signed in as <strong>${who}</strong>. ${maybe ? "This is the owner email, but it is not verified yet. Open the verification link that was emailed to you, then sign in again. Signing in with Google skips this step." : "Only the owner account can open orders, messages and customers."}</p>
         ${own.msg ? `<div class="note ok" role="status"><p>${esc(own.msg)}</p></div>` : ""}
