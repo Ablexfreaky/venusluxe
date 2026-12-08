@@ -147,7 +147,7 @@ window.VL_DATA = {
       "type": "Lighting",
       "price": 0.5,
       "was": 0.6,
-      "inStock": false,
+      "inStock": true,
       "exportMin": 11,
       "desc": "using strong asid and base by mixing using chemical reaction",
       "details": "brand: coca cola",
