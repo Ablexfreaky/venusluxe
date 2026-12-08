@@ -1242,8 +1242,8 @@
   }
   overlay.addEventListener("click", closeDrawer);
 
-  function confirmBox(title, text, yes, onYes) {
-    openDrawer(title, `<p>${P.esc(text)}</p><div class="share-row"><button type="button" class="btn" id="confirmYes">${P.esc(yes)}</button><button type="button" class="btn alt" data-action="close-drawer">Keep it</button></div>`);
+    function confirmBox(title, text, yes, onYes, no) {
+    openDrawer(title, `<p>${P.esc(text)}</p><div class="share-row"><button type="button" class="btn" id="confirmYes">${P.esc(yes)}</button><button type="button" class="btn alt" data-action="close-drawer">${P.esc(no || "Keep it")}</button></div>`);
     $("#confirmYes").addEventListener("click", () => { closeDrawer(); onYes(); });
   }
 
@@ -1483,11 +1483,11 @@
       el.textContent = show ? "Hide" : "Show";
       el.setAttribute("aria-pressed", show);
     },
-    async "sign-out"() {
+        "sign-out": () => confirmBox("Sign out?", "You will need to sign in again to see your orders, messages and saved items.", "Sign out", async () => {
       state.authMode = "login"; state.authUi = {};
       try { if (FB() && FB().state === "ready") await FB().signOut(); else S.signOut(); } catch (e) { S.signOut(); }
       go("#account"); toast("Signed out");
-    },
+    }, "Stay signed in"),
     "del-address"(el) { S.data.addresses.splice(Number(el.dataset.i), 1); S.save(); refresh(); },
     "clear-saved": () => confirmBox("Clear saved items?", "This empties your cart, wishlist and saved addresses. Your orders and messages stay.", "Clear them", async () => {
       try { await CLOUD().clearSaved(); refresh(); toast("Cleared"); } catch (e) { toast(e.message); }
