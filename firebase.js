@@ -68,6 +68,9 @@
     "auth/captcha-check-failed": "The security check failed. Reload the page and try again.",
     "auth/billing-not-enabled": "Phone sign-in is not available yet. Sign in with email or Google.",
     "auth/requires-recent-login": "For safety, sign in again and repeat this.",
+    "auth/provider-already-linked": "This account already has a password. Use Change password instead.",
+    "auth/credential-already-in-use": "That email and password already belong to another account.",
+    "auth/email-already-in-use-link": "That email is already used by another account.",
     "permission-denied": "The shop database refused this. Sign in again. If it keeps happening, tell the owner.",
     "unauthenticated": "Please sign in again.",
     "unavailable": "No connection to the shop right now. Check your internet and try again.",
@@ -203,6 +206,31 @@
       provider.setCustomParameters({ prompt: "select_account" });
       return M.auth.signInWithPopup(auth, provider);
     }).then(function (c) { return shape(c.user); }).catch(function (e) { throw wrap(e, "google"); });
+  };
+  /* Add an email + password to an account that so far only signs in with Google.
+     Must be called while signed in (for example right after "Continue with Google").
+     The password is passed in by the caller and is never stored in this file. */
+  FB.addPassword = function (password) {
+    return needReady().then(function () {
+      if (!current) throw problem("Sign in with Google first, then add the password.");
+      if (!current.email) throw problem("This account has no email address.");
+      if (String(password || "").length < 6) throw problem("The password must have at least 6 characters.");
+      var cred = M.auth.EmailAuthProvider.credential(current.email, password);
+      return M.auth.linkWithCredential(current, cred);
+    }).then(function () { return shape(current); })
+      .catch(function (e) { throw wrap(e, "add password"); });
+  };
+  /* Change the password of an account that already has one. */
+  FB.changePassword = function (oldPassword, newPassword) {
+    return needReady().then(function () {
+      if (!current || !current.email) throw problem("Sign in first.");
+      if (String(newPassword || "").length < 8) throw problem("Choose a new password with at least 8 characters.");
+      var cred = M.auth.EmailAuthProvider.credential(current.email, oldPassword);
+      return M.auth.reauthenticateWithCredential(current, cred).then(function () {
+        return M.auth.updatePassword(current, newPassword);
+      });
+    }).then(function () { return true; })
+      .catch(function (e) { throw wrap(e, "change password"); });
   };
   FB.reset = function (email) {
     return needReady().then(function () { return M.auth.sendPasswordResetEmail(auth, email); })
