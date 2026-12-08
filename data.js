@@ -5,6 +5,7 @@ window.VL_DATA = {
   "settings": {
     "currencySymbol": "$",
     "sampleMode": true,
+    "phoneLogin": false,
     "topStrip": "One seller. Export enquiries answered by the owner.",
     "footerText": "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export.",
     "contact": {
@@ -146,7 +147,7 @@ window.VL_DATA = {
       "type": "Lighting",
       "price": 0.5,
       "was": 0.6,
-      "inStock": true,
+      "inStock": false,
       "exportMin": 11,
       "desc": "using strong asid and base by mixing using chemical reaction",
       "details": "brand: coca cola",
