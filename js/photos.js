@@ -32,7 +32,7 @@ window.VL_PHOTOS = {
   // Products: Mobile phones
   "ph1": "images/iphone 17 rpo max orange.jpg",   // 6.7 inch 5G smartphone
   "ph2": "images/Apple iPhone 16 Pro Max Black .jpg",   // 6.1 inch compact smartphone
-  "ph3": "images/Phone 16 Pro Max grey.jpg",   // Dual SIM button phone
+  "ph3": "images/iPhone 16 Pro Max grey.jpg",   // Dual SIM button phone
   // "ph4": "images/ph4.jpg",   // Shockproof phone case
 
   // Products: Clothing
