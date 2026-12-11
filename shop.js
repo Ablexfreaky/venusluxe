@@ -10,8 +10,8 @@
   const some = (v, d) => (typeof v === "string" && v.trim() ? v : d);
   const c = D.contact || {};
 
-  // Only pictures inside the images folder are accepted. File names may contain spaces.
-  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._ -]+\.(jpe?g|png|webp|gif)$/i.test(v) && !v.includes("..") ? v : "");
+  // Only pictures inside the images folder are accepted. Spaces in a file name are fine.
+  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._ -]+\.(jpe?g|png|webp|gif)$/i.test(v) ? v : "");
 
   const bannerDefaults = [
     { title: "Human hair, by length and colour", text: "Wigs, bundles, closures and extensions.", button: "Shop human hair", link: "#shop-human-hair" },
@@ -813,7 +813,7 @@
           </div>
         </form>
         <aside class="card summary"><h2>Your order</h2>
-          ${lines.map(l => `<div class="sum-row small"><span>${esc(l.qty)} × ${esc(S.find(l.id).name)}</span><span>${money(S.unitPrice(S.find(l.id), l.option) * l.qty)}</span></div>`).join("")}
+          ${lines.map(l => `<div class="sum-row small"><span>${l.qty} × ${esc(S.find(l.id).name)}</span><span>${money(S.unitPrice(S.find(l.id), l.option) * l.qty)}</span></div>`).join("")}
           <div class="sum-row total"><span>Subtotal</span><span>${money(S.total(lines))}</span></div>
           <p class="small muted">Delivery cost is added after the owner quotes it.</p>
         </aside>
@@ -921,7 +921,7 @@
     return `<article class="card order">
       <div class="line-top"><div><strong>${esc(o.id)}</strong> <span class="status${cancelled ? " cancel" : delivered ? " ok" : ""}">${esc(o.status)}</span><div class="small muted">${new Date(o.date).toLocaleDateString(undefined, { dateStyle: "medium" })}. ${methodName((o.delivery || {}).method)}</div></div><span class="price">${money(o.subtotal)}</span></div>
       <div class="order-pics">${o.items.map(i => { const p = S.find(i.id); return p ? `<span title="${esc(i.name)}">${pic(p, i.color)}</span>` : ""; }).join("")}</div>
-      <div class="small">${o.items.map(i => `${esc(i.qty)} × ${esc(i.name)}`).join("<br>")}</div>
+      <div class="small">${o.items.map(i => `${i.qty} × ${esc(i.name)}`).join("<br>")}</div>
       ${o.ownerNote ? `<p class="small" style="margin-top:10px"><strong>From the owner:</strong> ${esc(o.ownerNote)}</p>` : ""}
       ${cancelled ? "" : `<ol class="progress" style="margin:14px 0 8px">${["On waitlist", "Owner confirms", "Payment", "Delivery"].map((n, i) => `<li class="${i < now ? "done" : i === now ? "now" : ""}">${n}</li>`).join("")}</ol>
       ${o.cloud ? "" : `<div class="share-row">${sendVia(orderText(o))}</div>`}`}

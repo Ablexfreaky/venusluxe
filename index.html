@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>online store</title>
+<title>VenusLuxe | Online store</title>
 <meta name="description" content="VenusLuxe: human hair, phones, clothing, makeup, electronics and more from one seller. Chat with the owner about export.">
 <meta name="theme-color" content="#2a0b30">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- The shop may only load its own files, Google Fonts and Firebase. This stops a stray script from sending visitor data elsewhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://venusluxe-7410c.firebaseapp.com; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiM0YTE3NTIiLz48cGF0aCBkPSJNMTAgMTdoNi4yTDI0IDMybDcuOC0xNUgzOEwyNCA0MnoiIGZpbGw9IiNlN2I2NWMiLz48cGF0aCBkPSJNMjQgNWwxLjA3IDQuOTFMMjkuMyA3LjJsLTIuNzEgNC4yMyA0LjkxIDEuMDctNC45MSAxLjA3IDIuNzEgNC4yMy00LjIzLTIuNzFMMjQgMjBsLTEuMDctNC45MS00LjIzIDIuNzEgMi43MS00LjIzLTQuOTEtMS4wNyA0LjkxLTEuMDdMMTguNyA3LjJsNC4yMyAyLjcxeiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
@@ -359,7 +356,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: 14px; }
 /* ---------- Drawer, toast, floating ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(30,18,34,.55); z-index: 50; animation: fade .2s ease; }
 @keyframes fade { from { opacity: 0; } }
-.drawer { position: fixed; z-index: 51; top: 280px; bottom: 380px; right: 5%; width: min(430px, 90%); background: var(--surface); display: flex; flex-direction: column; box-shadow: var(--lift); animation: slideRight .15s ease; }
+.drawer { position: fixed; z-index: 51; top: 0; bottom: 0; right: 0; width: min(430px, 100%); background: var(--surface); display: flex; flex-direction: column; box-shadow: var(--lift); animation: slideRight .26s ease; }
 .drawer.left { right: auto; left: 0; width: min(340px, 90%); animation-name: slideLeft; }
 @keyframes slideRight { from { transform: translateX(100%); } }
 @keyframes slideLeft { from { transform: translateX(-100%); } }
@@ -550,7 +547,7 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
 window.addEventListener("load", function () {
   if (window.VL_READY) return;
   var a = document.getElementById("app");
-  if (a) a.innerHTML = '<div style="max-width:560px;margin:40px auto;padding:0 16px;font-family:system-ui,sans-serif"><h2>The shop is not ready yet</h2><p>Owner: upload the files firebase.js, data.js and shop.js to the same place as index.html, then reload this page.</p></div>';
+  if (a) a.innerHTML = '<div style="max-width:560px;margin:40px auto;padding:0 16px;font-family:system-ui,sans-serif"><h2>The shop is not ready yet</h2><p>Owner: upload the files <code>shop.js</code> and <code>data.js</code> to the same place as index.html, then reload this page.</p></div>';
 });
 </script>
 <noscript><p style="padding:24px">Please turn on JavaScript to browse VenusLuxe.</p></noscript>
