@@ -20,8 +20,10 @@
     appId: "1:620857642136:web:ab5aa65909d677ec3514ed"
   };
   // The owner account. This only decides what the owner page shows.
-  // The real check is in the Firestore rules.
-  var OWNER_EMAILS = ["abelbruk213@gmail.com", "ablexfx@gmail.com", "selamawitbruk16@gmail.com"];
+  // The real check is in the Firestore rules. The addresses are kept
+  // out of this public file: the owner page asks the database who is
+  // allowed in (see FB.isOwner below), so nothing here reveals them.
+  var OWNER_EMAILS = [];
 
   var VERSION = "13.4.0";
   var BASE = "https://www.gstatic.com/firebasejs/" + VERSION + "/";
@@ -31,7 +33,7 @@
   var current = null, authSeen = false, listeners = [];
   var pendingProfile = null, verifier = null, confirmation = null;
 
-  var FB = { state: "loading", ownerEmails: OWNER_EMAILS, projectId: CONFIG.projectId };
+  var FB = { state: "loading", projectId: CONFIG.projectId };
   var resolveReady;
   FB.ready = new Promise(function (r) { resolveReady = r; });
 
@@ -182,7 +184,17 @@
   };
   FB.user = function () { return shape(current); };
   FB.isOwnerEmail = function (e) { return OWNER_EMAILS.indexOf(lower(e)) >= 0; };
-  FB.isOwner = function (u) { return !!(u && u.emailVerified && FB.isOwnerEmail(u.email)); };
+  /* Asks the database whether this account may open the owner pages.
+     The Firestore rules answer: only the owner accounts listed there
+     (with a verified email) can read the owner-only collections, so a
+     "permission-denied" answer means "not the owner". The list itself
+     stays in the rules file, never in this public script. */
+  FB.isOwner = function (u) {
+    if (!u || !u.uid) return Promise.resolve(false);
+    return needReady().then(function () {
+      return fs().getDocs(fs().query(fs().collection(db, "orders"), fs().limit(1)));
+    }).then(function () { return true; }, function () { return false; });
+  };
 
   FB.signUp = function (p, password) {
     return needReady().then(function () {

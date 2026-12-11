@@ -868,10 +868,16 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   function onOwnerAuth(u) {
     stopOwner();
     own.user = u; own.msg = "";
-    if (!u) own.status = "out";
-    else if (FB.isOwner(u)) { own.status = "owner"; startOwner(); }
-    else own.status = "other";
+    if (!u) { own.status = "out"; ownerChanged(true); return; }
+    own.status = "loading";
     ownerChanged(true);
+    // The database decides who is the owner (see FB.isOwner in firebase.js).
+    FB.isOwner(u).then(ok => {
+      if (own.user !== u) return;   // signed out or switched account meanwhile
+      if (ok) { own.status = "owner"; startOwner(); }
+      else own.status = "other";
+      ownerChanged(true);
+    }, () => { if (own.user === u) { own.status = "other"; ownerChanged(true); } });
   }
   function attachOwner() { if (attached || !FB) return; attached = true; FB.onAuth(onOwnerAuth); }
   if (FB) {
@@ -910,7 +916,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     }
     if (own.status === "other") {
       const u = own.user, who = esc(u.email || u.phone || "this account");
-      const maybe = !!(u.email && !u.emailVerified && FB.isOwnerEmail(u.email));
+      const maybe = !!(u.email && !u.emailVerified);
       return `<section class="card narrow"><h1>${maybe ? "Verify your email first" : "This is not the owner account"}</h1>
         <p>You are signed in as <strong>${who}</strong>. ${maybe ? "This is the owner email, but it is not verified yet. Open the verification link that was emailed to you, then sign in again. Signing in with Google skips this step." : "Only the owner account can open orders, messages and customers."}</p>
         ${own.msg ? `<div class="note ok" role="status"><p>${esc(own.msg)}</p></div>` : ""}

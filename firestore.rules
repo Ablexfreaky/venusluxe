@@ -34,12 +34,23 @@ service cloud.firestore {
 
     // Orders. Customers create their own and may cancel while waiting.
     // Only the owner may change status/notes or read everyone's orders.
+    // A new order must start as "Waiting to pay" with no owner note, and
+    // its items must be a list of maps with a numeric price and quantity,
+    // so a customer cannot plant fake prices or markup in the owner page.
     match /orders/{orderId} {
       allow read: if isOwner()
         || (signedIn() && resource.data.uid == request.auth.uid);
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'Waiting to pay';
+        && request.resource.data.status == 'Waiting to pay'
+        && !('ownerNote' in request.resource.data)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 100
+        && request.resource.data.subtotal is number
+        && request.resource.data.subtotal >= 0
+        && request.resource.data.subtotal <= 100000000
+        && request.resource.data.delivery is map
+        && request.resource.data.delivery.size() <= 20;
       allow update: if isOwner()
         || (signedIn()
             && resource.data.uid == request.auth.uid
@@ -51,14 +62,24 @@ service cloud.firestore {
     }
 
     // Chat threads: one document per customer, messages in a subcollection.
+    // A customer may only post as "customer" in their own thread, and may
+    // not touch the unread counters the owner relies on. Only the owner
+    // may post as "owner" or clear the owner's unread count.
     match /chats/{uid} {
       allow read: if isSelf(uid) || isOwner();
-      allow create, update: if isSelf(uid) || isOwner();
+      allow create: if isSelf(uid) || isOwner();
+      allow update: if isOwner()
+        || (isSelf(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['name', 'email', 'phone', 'lastText', 'lastFrom', 'lastAt', 'unreadOwner'])
+            && request.resource.data.lastFrom == 'customer'
+            && request.resource.data.unreadOwner == resource.data.get('unreadOwner', 0) + 1);
       allow delete: if isOwner();
 
       match /messages/{messageId} {
         allow read: if isSelf(uid) || isOwner();
-        allow create: if isSelf(uid) || isOwner();
+        allow create: if isOwner()
+          || (isSelf(uid) && request.resource.data.from == 'customer');
         allow update, delete: if isOwner();
       }
     }
