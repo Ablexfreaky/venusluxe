@@ -21,21 +21,21 @@ window.VL_DATA = {
         "text": "Wigs, bundles, closures and extensions.",
         "button": "Shop human hair",
         "link": "#shop-human-hair",
-        "image": ""
+        "image": "images/de5018227abbe6321156f30d4d89da80.jpg"
       },
       {
         "title": "Phones and electronics",
         "text": "Smartphones, laptops, audio and power.",
         "button": "Shop phones",
         "link": "#shop-phones",
-        "image": ""
+        "image": "images/iphone 17 rpo max orange.jpg"
       },
       {
         "title": "Buying for another country?",
         "text": "Talk to the owner about quantity, price and shipping.",
         "button": "Chat with the owner",
         "link": "#chat",
-        "image": ""
+        "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg"
       }
     ]
   },
@@ -50,7 +50,7 @@ window.VL_DATA = {
         "Closures",
         "Extensions"
       ],
-      "image": ""
+      "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg"
     },
     {
       "id": "phones",
@@ -61,7 +61,7 @@ window.VL_DATA = {
         "Basic phones",
         "Phone accessories"
       ],
-      "image": ""
+      "image": "images/iphone 17 rpo max orange.jpg"
     },
     {
       "id": "clothing",
@@ -154,7 +154,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "wig",
       "added": 0,
-      "image": "",
+      "image": "images/982ef85d7fc96b3b4480ca660ed40519.jpg",
       "colors": [
         { "name": "Natural black", "hex": "#231a1c" },
         { "name": "Dark brown", "hex": "#4a2c20" },
@@ -180,7 +180,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "bundle",
       "added": 17,
-      "image": "",
+      "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",
       "colors": [
         { "name": "Natural black", "hex": "#231a1c" },
         { "name": "Dark brown", "hex": "#4a2c20" },
@@ -206,7 +206,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "curly",
       "added": 1,
-      "image": "",
+      "image": "images/de5018227abbe6321156f30d4d89da80.jpg",
       "colors": [
         { "name": "Natural black", "hex": "#231a1c" },
         { "name": "Dark brown", "hex": "#4a2c20" },
@@ -232,7 +232,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "closure",
       "added": 18,
-      "image": "",
+      "image": "images/2ecc5ce3ebf5e6a6dcfce2b6cbd238de.jpg",
       "colors": [
         { "name": "Natural black", "hex": "#231a1c" },
         { "name": "Dark brown", "hex": "#4a2c20" },
@@ -258,7 +258,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "bundle",
       "added": 2,
-      "image": "",
+      "image": "images/3f8fcd6cfa32cae9a24affcd8196b7b1.jpg",
       "colors": [
         { "name": "Natural black", "hex": "#231a1c" },
         { "name": "Dark brown", "hex": "#4a2c20" },
@@ -284,7 +284,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "phone",
       "added": 19,
-      "image": "",
+      "image": "images/iphone 17 rpo max orange.jpg",
       "colors": [
         { "name": "Midnight", "hex": "#23233a" },
         { "name": "Violet", "hex": "#6d4a9c" },
@@ -309,7 +309,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "phone",
       "added": 3,
-      "image": "",
+      "image": "images/Apple iPhone 16 Pro Max Black .jpg",
       "colors": [
         { "name": "Midnight", "hex": "#23233a" },
         { "name": "Violet", "hex": "#6d4a9c" },
@@ -334,7 +334,7 @@ window.VL_DATA = {
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "buttonphone",
       "added": 20,
-      "image": "",
+      "image": "images/iPhone 16 Pro Max grey.jpg",
       "colors": [
         { "name": "Midnight", "hex": "#23233a" },
         { "name": "Violet", "hex": "#6d4a9c" },

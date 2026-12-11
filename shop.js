@@ -10,8 +10,8 @@
   const some = (v, d) => (typeof v === "string" && v.trim() ? v : d);
   const c = D.contact || {};
 
-  // Only pictures inside the images folder are accepted.
-  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._-]+\.(jpe?g|png|webp|gif)$/i.test(v) ? v : "");
+  // Only pictures inside the images folder are accepted. File names may contain spaces.
+  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._ -]+\.(jpe?g|png|webp|gif)$/i.test(v) && !v.includes("..") ? v : "");
 
   const bannerDefaults = [
     { title: "Human hair, by length and colour", text: "Wigs, bundles, closures and extensions.", button: "Shop human hair", link: "#shop-human-hair" },
