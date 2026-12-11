@@ -10,8 +10,8 @@
   const some = (v, d) => (typeof v === "string" && v.trim() ? v : d);
   const c = D.contact || {};
 
-  // Only pictures inside the images folder are accepted. Spaces in a file name are fine.
-  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._ -]+\.(jpe?g|png|webp|gif)$/i.test(v) ? v : "");
+  // Only pictures inside the images folder are accepted.
+  window.VL_CLEAN_PHOTO = v => (typeof v === "string" && /^images\/[A-Za-z0-9._-]+\.(jpe?g|png|webp|gif)$/i.test(v) ? v : "");
 
   const bannerDefaults = [
     { title: "Human hair, by length and colour", text: "Wigs, bundles, closures and extensions.", button: "Shop human hair", link: "#shop-human-hair" },
@@ -456,7 +456,7 @@
   const S = window.VL_STORE, art = window.VL_ART;
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = n => CFG.currencySymbol + Number(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const money = n => window.VL_FX ? window.VL_FX.money(n) : CFG.currencySymbol + Number(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const icon = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const catOf = id => CATS.find(c => c.id === id);
   const colorHex = (p, name) => (p.colors.find(c => c.name === name) || p.colors[0]).hex;
@@ -1242,8 +1242,8 @@
   }
   overlay.addEventListener("click", closeDrawer);
 
-    function confirmBox(title, text, yes, onYes, no) {
-    openDrawer(title, `<p>${P.esc(text)}</p><div class="share-row"><button type="button" class="btn" id="confirmYes">${P.esc(yes)}</button><button type="button" class="btn alt" data-action="close-drawer">${P.esc(no || "Keep it")}</button></div>`);
+  function confirmBox(title, text, yes, onYes) {
+    openDrawer(title, `<p>${P.esc(text)}</p><div class="share-row"><button type="button" class="btn" id="confirmYes">${P.esc(yes)}</button><button type="button" class="btn alt" data-action="close-drawer">Keep it</button></div>`);
     $("#confirmYes").addEventListener("click", () => { closeDrawer(); onYes(); });
   }
 
@@ -1323,6 +1323,7 @@
   }
 
   function addToCart(id, color, option, qty, source) {
+    if (!S.signedIn()) { if (window.VL_GATE) window.VL_GATE(); return; }
     if (!S.add(id, color, option, qty)) return toast("This item is sold out.");
     fly(source);
     toast("Added to cart", "View cart", "#cart");
@@ -1431,6 +1432,7 @@
     },
     "pdp-add": () => addToCart(state.current, state.sel.color, state.sel.option, state.sel.qty, $("#mainPic")),
     "pdp-buy"() {
+      if (!S.signedIn()) { if (window.VL_GATE) window.VL_GATE(); return; }
       if (S.add(state.current, state.sel.color, state.sel.option, state.sel.qty)) { state.co.step = 1; go("#checkout"); }
     },
     tab(el) {
@@ -1483,11 +1485,11 @@
       el.textContent = show ? "Hide" : "Show";
       el.setAttribute("aria-pressed", show);
     },
-        "sign-out": () => confirmBox("Sign out?", "You will need to sign in again to see your orders, messages and saved items.", "Sign out", async () => {
+    async "sign-out"() {
       state.authMode = "login"; state.authUi = {};
       try { if (FB() && FB().state === "ready") await FB().signOut(); else S.signOut(); } catch (e) { S.signOut(); }
       go("#account"); toast("Signed out");
-    }, "Stay signed in"),
+    },
     "del-address"(el) { S.data.addresses.splice(Number(el.dataset.i), 1); S.save(); refresh(); },
     "clear-saved": () => confirmBox("Clear saved items?", "This empties your cart, wishlist and saved addresses. Your orders and messages stay.", "Clear them", async () => {
       try { await CLOUD().clearSaved(); refresh(); toast("Cleared"); } catch (e) { toast(e.message); }
@@ -1782,6 +1784,8 @@
   });
 
   /* ---------- Start ---------- */
+  window.VL_OPEN_AUTH = function (mode) { state.authMode = mode; state.authUi = {}; state.returnTo = location.hash || "#home"; go("#account"); };
+  window.VL_GOOGLE = async function () { await FB().google(); finishSignIn("Signed in"); };
   window.VL_READY = true;
   if (!window.VL_DATA) {
     app.innerHTML = `<div class="wrap">${P.empty("The shop is not ready yet", "Owner: upload the file data.js to the same place as index.html. It holds your products.", "", "")}</div>`;
