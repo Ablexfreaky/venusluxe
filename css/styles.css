@@ -86,7 +86,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); }
 
 /* ---------- Header ---------- */
 .site-header { background: var(--brand-dark); color: #fff; position: sticky; top: 0; z-index: 30; }
-.topstrip { display: none; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.topstrip { display: block; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .topstrip .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: #d9c7dd; }
 .topstrip nav { display: flex; gap: 20px; }
 .topstrip a { color: #fff; }
