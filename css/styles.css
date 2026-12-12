@@ -393,7 +393,7 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   .line-pic { width: 100px; height: 100px; }
 }
 
-@media (min-width: 690px) {
+@media (max-width: 690px) {
    #topStrip{ display:none;}
 }
 @media (min-width: 760px) {
