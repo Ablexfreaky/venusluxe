@@ -100,6 +100,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); }
 .site-header { background: var(--brand-dark); color: #fff; position: sticky; top: 0; z-index: 30; }
 .topstrip { display: block; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .topstrip .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: #d9c7dd; }
+#topStrip{ display:none;}
 .topstrip nav { display: flex; gap: 20px; }
 .topstrip a { color: #fff; }
 .mainbar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand actions" "search search"; align-items: center; gap: 8px 12px; padding: 9px 0; }
@@ -419,7 +420,7 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   .gallery { position: sticky; top: 160px; }
 }
 @media (max-width: 690px) {
-   #topStrip{ display:none;}
+   #topStrip{ display:block;}
 }
 
 /* ---------- Desktop ---------- */
