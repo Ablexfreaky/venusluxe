@@ -397,7 +397,6 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   .tabbar { display: none; }
   .fab { display: flex; }
   .toasts { bottom: 82px; }
-  .topstrip { display: block; }
   .mainbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand search actions"; gap: 20px; padding: 12px 0; }
   .act-account { display: flex; }
   .act-label { display: block; }
