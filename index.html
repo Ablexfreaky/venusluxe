@@ -556,29 +556,36 @@ window.addEventListener("load", function () {
 });
 
 
-   const btn = document.getElementById('site-header');
-let lastY = window.scrollY;
-let ticking = false;
+</script>
 
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
+   <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('#site-header');
 
-  requestAnimationFrame(() => {
-    const y = window.scrollY;
+  if (!el) {
+    console.error('#site-header NOT found');
+    return;
+  }
 
-    if (y <= 10) {
-      btn.classList.remove('hidden');        // at the top → show
-    } else if (y > lastY + 5) {
-      btn.classList.add('hidden');           // scrolling down → hide
-    } else if (y < lastY - 5) {
-      btn.classList.remove('hidden');        // scrolling up → show
-    }
+  el.style.transition = 'transform 0.3s ease';
+
+  function setHidden(hide) {
+    el.style.transform = hide ? 'translateY(-100%)' : 'translateY(0)';
+  }
+
+  let lastY = 0;
+
+  document.addEventListener('scroll', (e) => {
+    const s = (e.target === document) ? document.documentElement : e.target;
+    const y = s.scrollTop;
+
+    if (y <= 10) setHidden(false);              // at top → show
+    else if (y > lastY + 5) setHidden(true);    // scrolling down → hide
+    else if (y < lastY - 5) setHidden(false);   // scrolling up → show
 
     lastY = y;
-    ticking = false;
-  });
-}, { passive: true });
+  }, { passive: true, capture: true });
+});
 </script>
 <noscript><p style="padding:24px">Please turn on JavaScript to browse VenusLuxe.</p></noscript>
 <script src="extras.js"></script>
