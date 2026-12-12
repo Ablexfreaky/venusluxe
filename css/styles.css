@@ -392,6 +392,10 @@ body.drawer-open .toasts { top: 66px; bottom: auto; }
   .line { grid-template-columns: 100px minmax(0, 1fr); }
   .line-pic { width: 100px; height: 100px; }
 }
+
+@media (min-width: 690px) {
+   #topStrip{ display:none;}
+}
 @media (min-width: 760px) {
   body { padding-bottom: 0; }
   .tabbar { display: none; }
