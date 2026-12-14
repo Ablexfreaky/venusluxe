@@ -109,7 +109,7 @@
   function shape(u) {
     if (!u) return null;
     var p = (u.providerData && u.providerData[0] && u.providerData[0].providerId) || "";
-    return { uid: u.uid, name: u.displayName || "", email: u.email || "", phone: u.phoneNumber || "", emailVerified: !!u.emailVerified, provider: p };
+    return { uid: u.uid, name: u.displayName || "", email: u.email || "", phone: u.phoneNumber || "", emailVerified: !!u.emailVerified, provider: p, photo: (u.photoURL || (u.providerData || []).map(function (x) { return x && x.photoURL; }).filter(Boolean)[0] || "").replace(/=s\d+-c$/, "=s160-c") };
   }
   function emptyShop() { return { cart: [], waitlist: [], wishlist: [], addresses: [] }; }
   function cleanShop(s) {
@@ -317,6 +317,13 @@
       if (current && current.uid === uid && p.name && current.displayName !== p.name) jobs.push(M.auth.updateProfile(current, { displayName: p.name }).catch(function () { /* not fatal */ }));
       return Promise.all(jobs);
     }).catch(function (e) { throw wrap(e, "save profile"); });
+  };
+
+  FB.getIdToken = function () {
+    return needReady().then(function () {
+      if (!current) throw new Error("Please sign in again and try once more.");
+      return current.getIdToken();
+    });
   };
 
   /* ---------- Orders ---------- */

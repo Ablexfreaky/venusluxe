@@ -27,7 +27,7 @@
     // Phone (SMS) sign-in. Off until the owner switches it on in the editor (needs the Firebase paid plan).
     phoneLogin: D.phoneLogin === true,
     topStrip: text(D.topStrip, "One seller. Export enquiries answered by the owner."),
-    footerText: some(D.footerText, "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export."),
+    footerText: some(D.footerText, "Your trusted one-stop shop for human hair, phones, fashion, beauty and electronics. Quality products, honest prices and direct answers from the owner, for customers at home and buyers abroad."),
     contact: {
       whatsapp: text(c.whatsapp, ""), telegram: text(c.telegram, ""), email: text(c.email, ""),
       phone: text(c.phone, ""), location: text(c.location, "")
@@ -371,7 +371,7 @@
     if (S.data.uid && S.data.uid !== u.uid) S.wipeAccount();
     const sameAccount = S.data.uid === u.uid;
     const old = sameAccount && S.data.user ? S.data.user : {};
-    S.setUser({ uid: u.uid, name: u.name || old.name || "", email: u.email, phone: u.phone || old.phone || "", country: old.country || "", emailVerified: u.emailVerified, provider: u.provider });
+    S.setUser({ uid: u.uid, name: u.name || old.name || "", email: u.email, phone: u.phone || old.phone || "", country: old.country || "", photo: u.photo || old.photo || "", emailVerified: u.emailVerified, provider: u.provider });
     S.setAuth("in");
     document.dispatchEvent(new CustomEvent("vl:change"));
     emit();
@@ -387,7 +387,7 @@
     const merged = sameAccount && sig() === before ? result.shop : S.mergeShop(result.shop);
     S.applyShop(merged);
     const p = result.profile;
-    S.setUser({ uid: u.uid, name: p.name || u.name || "", email: p.email || u.email, phone: p.phone || u.phone || "", country: p.country || "", emailVerified: u.emailVerified, provider: u.provider });
+    S.setUser({ uid: u.uid, name: p.name || u.name || "", email: p.email || u.email, phone: p.phone || u.phone || "", country: p.country || "", photo: u.photo || (S.data.user && S.data.user.photo) || "", emailVerified: u.emailVerified, provider: u.provider });
     lastSig = JSON.stringify(result.shop);
     loaded = true;
     if (sig() !== lastSig) flush();
@@ -468,6 +468,11 @@
   const variantOf = (p, l) => [p.colors.length > 1 ? l.color : "", l.option].filter(Boolean).join(", ");
   const off = p => p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0;
   const options = (list, sel, first) => (first ? `<option value="">${esc(first)}</option>` : "") + list.map(v => `<option${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const usd = n => window.VL_FX && window.VL_FX.usd ? window.VL_FX.usd(n) : "$" + Number(n);
+  const alt = n => window.VL_FX && window.VL_FX.alt ? window.VL_FX.alt(n) : "";
+  const profilePic = u => u.photo
+    ? `<div class="prof-pic"><img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer"><div><strong>${esc(u.name || "")}</strong><div class="small muted">${esc(u.email || "")}</div><div class="small muted">Photo from your Google account</div></div></div>`
+    : `<div class="prof-pic"><span class="prof-init">${esc((u.name || u.email || "?").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(u.name || "")}</strong><div class="small muted">${esc(u.email || "")}</div></div></div>`;
   const sampleNote = () => CFG.sampleMode ? `<span class="sample-note">Sample products and prices</span>` : "";
 
   function heart(p, cls) {
@@ -485,7 +490,7 @@
         <a class="p-name" href="#product-${p.id}">${esc(p.name)}</a>
         <span class="p-meta">${esc(p.type)}. Export from ${p.exportMin} pcs</span>
         <div class="p-foot">
-          <span><span class="price">${money(p.price)}</span>${d ? `<span class="was">${money(p.was)}</span>` : ""}</span>
+          <span><span class="price">${money(p.price)}</span>${d ? `<span class="was">${money(p.was)}</span>` : ""}${alt(p.price)}</span>
           <button type="button" class="add-btn" data-action="quick-add" data-id="${p.id}" aria-label="Add ${esc(p.name)} to cart"${p.inStock ? "" : " disabled"}>${icon("plus")}</button>
         </div>
       </div>
@@ -602,7 +607,7 @@
         ${CATS.map(c => `<a href="#shop-${c.id}"${f.cat === c.id ? ' class="on"' : ""}>${esc(c.name)}</a>`).join("")}
       </div></fieldset>
       ${types.length ? `<fieldset class="filter-group"><legend>Type</legend><div>${types.map(t => `<label class="check"><input type="checkbox" data-filter="type" value="${esc(t)}"${f.types.includes(t) ? " checked" : ""}> ${esc(t)}</label>`).join("")}</div></fieldset>` : ""}
-      <fieldset class="filter-group"><legend>Price (${esc(CFG.currencySymbol.trim())})</legend><div>
+      <fieldset class="filter-group"><legend>Price (USD $)</legend><div>
         <div class="price-row">
           <input type="number" min="0" inputmode="numeric" placeholder="Min" aria-label="Lowest price" data-filter="min" value="${esc(f.min)}">
           <span>to</span>
@@ -675,7 +680,7 @@
         </div>
         <div class="card">
           <h1>${esc(p.name)}</h1>
-          <div><span class="price" id="pdpPrice">${money(unit)}</span>${d && unit === p.price ? `<span class="was" id="pdpWas">${money(p.was)}</span>` : ""}</div>
+          <div><span class="price" id="pdpPrice">${money(unit)}</span>${d && unit === p.price ? `<span class="was" id="pdpWas">${money(p.was)}</span>` : ""}<span class="px-alt" id="pdpAlt">${alt(unit)}</span></div>
           <p class="small ${p.inStock ? "muted" : "soldline"}">${p.inStock ? "In stock." : "Sold out right now. Ask the owner about restocking."} ${CFG.sampleMode ? "Sample listing." : ""}</p>
           ${p.colors.length < 2 ? "" : `<div class="opt"><strong>Colour: <span id="colorName">${esc(sel.color)}</span></strong>
             <div class="swatches">${p.colors.map(col => `<button type="button" class="swatch${col.name === sel.color ? " on" : ""}" style="background:${col.hex}" data-action="color" data-color="${esc(col.name)}" aria-label="${esc(col.name)}" aria-pressed="${col.name === sel.color}"></button>`).join("")}</div>
@@ -824,8 +829,8 @@
   function orderText(o) {
     const d = o.delivery;
     return [`Hello ${CFG.brand}, here is my order ${o.id}.`, "",
-      ...o.items.map(i => { const v = i.variant != null ? i.variant : [i.color, i.option].filter(Boolean).join(", "); return `${i.qty} x ${i.name}${v ? " (" + v + ")" : ""} ${money(i.price * i.qty)}`; }),
-      `Subtotal: ${money(o.subtotal)}`, "",
+      ...o.items.map(i => { const v = i.variant != null ? i.variant : [i.color, i.option].filter(Boolean).join(", "); return `${i.qty} x ${i.name}${v ? " (" + v + ")" : ""} ${usd(i.price * i.qty)}`; }),
+      `Subtotal: ${usd(o.subtotal)}`, "",
       `Name: ${d.name}`, `Phone: ${d.phone}`, `Address: ${d.address}, ${d.city}, ${d.country}`,
       `Delivery: ${methodName(d.method)}`, d.notes ? `Notes: ${d.notes}` : "", "", "Please confirm the total and how to pay."].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
   }
@@ -950,6 +955,7 @@
         <button class="btn" type="submit">Save address</button></form>`;
     else if (tab === "messages") body = `<div class="card">${d.messages.length ? `<p>You have ${d.messages.filter(fromMe).length} messages in your chat${unread ? ` and ${unread} new ${unread === 1 ? "reply" : "replies"} from the owner` : ""}.</p>` : `<p>You have not written to the owner yet.</p>`}<a class="btn" href="#chat">Open chat</a></div>`;
     else if (tab === "profile") body = `<form class="card" id="profileForm" novalidate>
+        ${profilePic(u)}
         ${u.email && !u.emailVerified && u.provider === "password" ? `<p class="notice">Your email is not verified yet. We sent you a link. <button type="button" class="link-btn" data-action="resend-verify">Send it again</button></p>` : ""}
         <div class="grid-2">
         ${field("name", "Full name", u.name, 'type="text" autocomplete="name"', errors)}
@@ -1033,8 +1039,11 @@
 
   function footer() {
     const c = CFG.contact, ph = (v, label) => v ? esc(v) : `<span class="placeholder">Add ${label}</span>`;
+    const year = new Date().getFullYear();
     return `<div class="wrap foot-grid">
-      <div><h3>VenusLuxe</h3><p>${esc(CFG.footerText)}</p>${CFG.sampleMode ? `<p class="small">Preview store with sample products. No payments are taken.</p>` : ""}</div>
+      <div><h3>VenusLuxe</h3><p>${esc(CFG.footerText)}</p>
+        <ul class="foot-points"><li>Quality-checked products</li><li>Chat directly with the owner</li><li>Local delivery and export worldwide</li><li>Prices in USD, Birr and Yuan</li></ul>
+        ${CFG.sampleMode ? `<p class="small">Preview store with sample products. No payments are taken.</p>` : ""}</div>
       <div><h3>Shop</h3><ul>${CATS.slice(0, 6).map(x => `<li><a href="#shop-${x.id}">${esc(x.name)}</a></li>`).join("")}<li><a href="#shop">All products</a></li></ul></div>
       <div><h3>Contact the owner</h3><ul>
         <li>Phone: ${ph(c.phone, "phone number")}</li>
@@ -1043,10 +1052,11 @@
         <li>Location: ${ph(c.location, "location")}</li>
         <li><a href="#chat">Open chat</a></li><li><a href="#help">How ordering works</a></li>
       </ul></div>
-    </div>`;
+    </div>
+    <div class="wrap foot-base"><span>\u00A9 ${year} VenusLuxe.</span> <span>All rights reserved.</span></div>`;
   }
 
-  window.VL_PAGES = { wait, esc, money, photoOr, pic, card, grid, home, shop, results, filterForm, filtered, sortList, product, cart, checkout, placed, wishlist, auth, account, chat, chatMsgs, chatPage, help, footer, empty, matches, methodName };
+  window.VL_PAGES = { wait, esc, money, usd, alt, photoOr, pic, card, grid, home, shop, results, filterForm, filtered, sortList, product, cart, checkout, placed, wishlist, auth, account, chat, chatMsgs, chatPage, help, footer, empty, matches, methodName };
 })();
 
 ;
@@ -1172,6 +1182,16 @@
     });
     const u = S.data.user, st = S.auth.status;
     $("#accountLabel").textContent = u && (st === "in" || st === "loading") ? (u.name || u.email || "Account").split(/[ @]/)[0] : "Sign in";
+    const photo = u && (st === "in" || st === "loading") ? (u.photo || "") : "";
+    $$('.act-account, .tabbar [data-tab="account"]').forEach(a => {
+      const ico = a.querySelector("svg.ico"); let im = a.querySelector("img.vl-av");
+      if (photo) {
+        if (!im) { im = new Image(); im.className = "vl-av"; im.alt = ""; im.referrerPolicy = "no-referrer"; a.insertBefore(im, ico || a.firstChild); }
+        if (im.getAttribute("src") !== photo) im.src = photo;
+        im.onerror = () => { im.remove(); if (ico) ico.style.display = ""; };
+        if (ico) ico.style.display = "none";
+      } else { if (im) im.remove(); if (ico) ico.style.display = ""; }
+    });
   }
   document.addEventListener("vl:change", () => updateChrome());
 
@@ -1423,6 +1443,7 @@
       $$('[data-action="option"]').forEach(b => { b.classList.toggle("on", b === el); b.setAttribute("aria-pressed", b === el); });
       const unit = S.unitPrice(p, state.sel.option);
       $("#pdpPrice").textContent = P.money(unit);
+      { const pa = $("#pdpAlt"); if (pa) pa.textContent = window.VL_FX && window.VL_FX.altText ? window.VL_FX.altText(unit) : ""; }
       const was = $("#pdpWas");
       if (was) was.hidden = unit !== p.price;
     },
@@ -1485,10 +1506,16 @@
       el.textContent = show ? "Hide" : "Show";
       el.setAttribute("aria-pressed", show);
     },
-    async "sign-out"() {
+    "sign-out"() {
+      const ask = window.VL_POP
+        ? window.VL_POP.confirm({ title: "Sign out?", text: "Are you sure you want to sign out of your account?", yes: "Yes, sign out", no: "Stay signed in" })
+        : Promise.resolve(window.confirm("Are you sure you want to sign out?"));
+      ask.then(async ok => {
+        if (!ok) return;
       state.authMode = "login"; state.authUi = {};
       try { if (FB() && FB().state === "ready") await FB().signOut(); else S.signOut(); } catch (e) { S.signOut(); }
       go("#account"); toast("Signed out");
+      });
     },
     "del-address"(el) { S.data.addresses.splice(Number(el.dataset.i), 1); S.save(); refresh(); },
     "clear-saved": () => confirmBox("Clear saved items?", "This empties your cart, wishlist and saved addresses. Your orders and messages stay.", "Clear them", async () => {
@@ -1754,7 +1781,11 @@
     if (form.id === "profileForm") {
       const v = values(form);
       if (v.name.length < 2) return toast("Enter your name.");
-      CLOUD().saveProfile({ name: v.name, phone: v.phone || "", country: v.country || "" }).then(() => { refresh(); toast("Changes saved"); }, e => toast(e.message));
+      const cur = S.data.user || {}, next = { name: v.name, phone: v.phone || "", country: v.country || "" };
+      if (next.name === (cur.name || "") && next.phone === (cur.phone || "") && next.country === (cur.country || "")) return toast("Nothing changed yet. Edit a field first.");
+      if (!window.VL_POP) return toast("Please reload the page and try again.");
+      const save = () => CLOUD().saveProfile(next).then(() => { refresh(); window.VL_POP.success({ title: "Saved successfully", text: "Your profile has been updated.", ok: "Done" }); });
+      (cur.email ? window.VL_POP.verifyEmail(cur.email).then(ok => ok ? save() : null) : save()).catch(e => toast(e.message || "Could not save your changes."));
       return;
     }
     if (form.hasAttribute("data-export")) {

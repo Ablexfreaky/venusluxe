@@ -349,7 +349,8 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   }
   function normalize(d) {
     d = d && typeof d === "object" ? d : {};
-    d.settings = Object.assign({ currencySymbol: "$", sampleMode: true, phoneLogin: false, topStrip: "", footerText: "" }, d.settings);
+    d.settings = Object.assign({ currencySymbol: "$", sampleMode: true, phoneLogin: false, liveRates: true, showAllCurrencies: true, topStrip: "", footerText: "" }, d.settings);
+    d.settings.rates = Object.assign({ ETB: 155, CNY: 7.2 }, d.settings.rates);
     d.settings.contact = Object.assign({ whatsapp: "", telegram: "", email: "", phone: "", location: "" }, d.settings.contact);
     const b = Array.isArray(d.settings.banners) ? d.settings.banners : [];
     d.settings.banners = [0, 1, 2].map(i => Object.assign({ title: "", text: "", button: "", link: "#shop", image: "" }, b[i]));
@@ -512,7 +513,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
       <section class="card"><h2>Details</h2>
         ${field("Product name", `<input type="text" data-p="${id}" data-f="name" value="${esc(p.name)}" maxlength="120" autocomplete="off">`, e.name)}
         <div class="two">
-          ${field("Price", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-p="${id}" data-f="price" value="${esc(p.price)}"></span>`, e.price)}
+          ${field("Price", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-p="${id}" data-f="price" value="${esc(p.price)}"></span>`, e.price, `<b data-conv>${convText(p.price)}</b>`)}
           ${field("Old price (optional)", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-p="${id}" data-f="was" value="${p.was ? esc(p.was) : ""}"></span>`, e.was, "Shows a price drop. It must be higher than the price.")}
         </div>
         <label class="switch"><input type="checkbox" data-p="${id}" data-f="soldOut"${p.inStock ? "" : " checked"}><span class="track"></span><span><strong>Sold out</strong> (the shop shows a Sold out marker and blocks adding to cart)</span></label>
@@ -539,7 +540,13 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
       <section class="card"><h2>Shop details</h2>
         ${txt("Message at the top of every page", "settings.topStrip", s.topStrip, { max: 120 })}
         ${field("Text in the footer", `<textarea data-s="settings.footerText" maxlength="300">${esc(s.footerText)}</textarea>`)}
-        ${txt("Money symbol", "settings.currencySymbol", s.currencySymbol, { max: 6, hint: "Shown before every price, for example $ or ETB." })}
+        ${txt("Money symbol", "settings.currencySymbol", s.currencySymbol, { max: 6, hint: "Prices you type in this editor are US dollars (USD). Birr and Yuan are worked out from the rates below." })}
+        <h3 style="margin:18px 0 6px">Currencies shown to customers</h3>
+        ${txt("Birr for 1 US dollar (ETB)", "settings.rates.ETB", s.rates.ETB, { type: "number", mode: "decimal", hint: "Your own rate. Used when live rates are off or cannot load." })}
+        ${txt("Yuan for 1 US dollar (CNY)", "settings.rates.CNY", s.rates.CNY, { type: "number", mode: "decimal" })}
+        <label class="check"><input type="checkbox" data-s="settings.liveRates"${s.liveRates ? " checked" : ""}><span>Use the live exchange rate automatically (the numbers above are the backup).</span></label>
+        <label class="check"><input type="checkbox" data-s="settings.showAllCurrencies"${s.showAllCurrencies ? " checked" : ""}><span>Show USD, Birr and Yuan together under every price.</span></label>
+        <p class="small muted" data-rate-demo>Example: ${convText(100)}</p>
         <label class="check"><input type="checkbox" data-s="settings.sampleMode"${s.sampleMode ? " checked" : ""}><span>Show the "sample products" notices. Untick this when your real products are ready.</span></label>
       </section>
       <section class="card"><h2>Customer sign-in</h2>
@@ -605,6 +612,13 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   window.addEventListener("beforeunload", e => { if (data && (changeCount() || busy)) { e.preventDefault(); e.returnValue = ""; } });
 
   /* ---------- Editing ---------- */
+  function convText(v) {
+    const r = data.settings.rates || {}, n = Number(v);
+    if (!isFinite(n) || n <= 0) return "";
+    const f = (x, dp) => x.toLocaleString("en-US", { maximumFractionDigits: dp });
+    return "$" + f(n, 2) + " \u00B7 Br " + f(n * (Number(r.ETB) || 0), 0) + " \u00B7 \u00A5" + f(n * (Number(r.CNY) || 0), 0);
+  }
+  window.VL_CONV = convText;
   function setPath(obj, path, val) { const k = path.split("."), last = k.pop(); let o = obj; k.forEach(x => { o = o[x]; }); o[last] = val; }
 
   function onEdit(el) {
@@ -715,6 +729,8 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   function prepareForSave() {
     const s = data.settings, c = s.contact;
     s.currencySymbol = String(s.currencySymbol || "").trim().slice(0, 6) || "$";
+    s.rates.ETB = Number(s.rates.ETB) > 0 ? Number(s.rates.ETB) : 155; s.rates.CNY = Number(s.rates.CNY) > 0 ? Number(s.rates.CNY) : 7.2;
+    s.liveRates = !!s.liveRates; s.showAllCurrencies = !!s.showAllCurrencies;
     s.topStrip = s.topStrip.trim(); s.footerText = s.footerText.trim();
     c.whatsapp = c.whatsapp.replace(/\D/g, "");
     c.telegram = c.telegram.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
@@ -1123,5 +1139,14 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
 })();
 </script>
 <script src="extras.js"></script>
+<script>
+document.addEventListener("input", function (e) {
+  var t = e.target; if (!t || !t.dataset || !window.VL_CONV) return;
+  setTimeout(function () {
+    if (t.dataset.f === "price") { var l = t.closest("label.field"), b = l && l.querySelector("[data-conv]"); if (b) b.textContent = VL_CONV(t.value); }
+    if (t.dataset.s && t.dataset.s.indexOf("settings.rates") === 0) { var d = document.querySelector("[data-rate-demo]"); if (d) d.textContent = "Example: " + VL_CONV(100); }
+  }, 0);
+}, true);
+</script>
 </body>
 </html>

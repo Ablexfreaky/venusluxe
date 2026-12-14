@@ -4,10 +4,16 @@ window.VL_DATA = {
   "version": 1,
   "settings": {
     "currencySymbol": "$",
+    "rates": {
+      "ETB": 155,
+      "CNY": 7.2
+    },
+    "liveRates": true,
+    "showAllCurrencies": true,
     "sampleMode": true,
     "phoneLogin": false,
     "topStrip": "One seller. Export enquiries answered by the owner.",
-    "footerText": "Human hair, phones, fashion, beauty and electronics from one seller, for local buyers and export.",
+    "footerText": "Your trusted one-stop shop for human hair, phones, fashion, beauty and electronics. Quality products, honest prices and direct answers from the owner, for customers at home and buyers abroad.",
     "contact": {
       "whatsapp": "",
       "telegram": "",
