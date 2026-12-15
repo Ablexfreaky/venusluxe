@@ -5,6 +5,7 @@
   var get = function (k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var isAdmin = /admin\.html/i.test(location.pathname);
+  if (isAdmin) document.documentElement.classList.add("is-admin");
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
   /* ---------- Styles ---------- */
@@ -14,7 +15,8 @@
     'html[data-theme=dark] img{opacity:.92}' +
     '.vlx-bar{display:inline-flex;gap:6px;align-items:center;margin-left:10px}' +
     '.vlx-bar select,.vlx-bar button{background:rgba(255,255,255,.12);color:inherit;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 8px;font-size:13px;min-height:28px}' +
-    '.vlx-bar select option{color:#1e1222}' +
+    '.vlx-bar select option{background:#fff;color:#1e1222}' +
+    'html[data-theme=dark] .vlx-bar select option{background:#2a1a33;color:#f1e9f4}' +
     '.vlx-float{position:fixed;right:10px;bottom:84px;z-index:40;background:var(--brand-dark,#2a0b30);color:#fff;padding:6px;border-radius:999px;margin:0}' +
     '.vlx-modal{position:fixed;inset:0;z-index:300;background:rgba(10,4,14,.6);display:flex;align-items:center;justify-content:center;padding:16px}' +
     '.vlx-box{background:var(--surface,#fff);color:var(--ink,#1e1222);border-radius:18px;max-width:400px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative;animation:vlxPop .18s ease-out}' +
@@ -31,7 +33,23 @@
     '.px-alt{display:block;font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums;margin-top:2px}' +
     '.foot-points{list-style:none;padding:0;margin:12px 0 0}.foot-points li{position:relative;padding-left:22px;margin:5px 0;font-size:14px}' +
     '.foot-points li:before{content:"";position:absolute;left:1px;top:.5em;width:11px;height:6px;border-left:2px solid #e7b65c;border-bottom:2px solid #e7b65c;transform:rotate(-45deg)}' +
-    '.foot-base{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding:14px 0;font-size:13px;opacity:.85}';
+    '.foot-base{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding:14px 0;font-size:13px;opacity:.85}' + [
+    /* dark mode: text on lilac/brand coloured buttons and boxes becomes dark so it can be read */
+    'html[data-theme=dark] .add-btn,html[data-theme=dark] .sort-btns button.on,html[data-theme=dark] .dash-nav a.on,html[data-theme=dark] .msg.me,html[data-theme=dark] .tabs a.on,html[data-theme=dark] .chips button.on,html[data-theme=dark] .bub.mine{color:#1e1222}',
+    'html[data-theme=dark] .add-btn:hover{color:#fff}',
+    'html.is-admin[data-theme=dark] input[type=text],html.is-admin[data-theme=dark] input[type=email],html.is-admin[data-theme=dark] input[type=tel],html.is-admin[data-theme=dark] input[type=number],html.is-admin[data-theme=dark] input[type=search],html.is-admin[data-theme=dark] input[type=password],html.is-admin[data-theme=dark] select,html.is-admin[data-theme=dark] textarea,html.is-admin[data-theme=dark] .money{background:#fff;color:#1e1222}',
+    'html.is-admin[data-theme=dark] input::placeholder,html.is-admin[data-theme=dark] textarea::placeholder{color:#7d7185}',
+    'html.is-admin[data-theme=dark] .modal .box{background:var(--surface);color:var(--ink)}',
+    '.is-admin .top-in{flex-wrap:wrap}.is-admin .vlx-bar{margin:0 auto}',
+    /* photo gallery on the product page */
+    '.gal-wrap{position:relative}',
+    '.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(30,18,34,.55);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;padding:0 0 3px}',
+    '.gal-arrow.prev{left:8px}.gal-arrow.next{right:8px}',
+    '.gal-count{position:absolute;right:10px;bottom:10px;z-index:3;background:rgba(30,18,34,.65);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}',
+    '.gal-thumbs{display:flex!important;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:10px}',
+    '.gal-thumbs button{flex:0 0 58px;width:58px;height:58px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--surface)}',
+    '.gal-thumbs button.on{border-color:var(--accent)}.gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}'
+  ].join("");
   document.head.appendChild(css);
 
   var theme = get("vl-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -248,8 +266,11 @@
       bar.appendChild(sel("vlxLang", "Language", langs, lang, function (v) { lang = v; set("vl-lang", v); translateAll(); }));
       bar.appendChild(sel("vlxCur", "Currency", { USD: "USD $", ETB: "ETB Br", CNY: "CNY \u00A5" }, cur, function (v) { set("vl-cur", v); location.reload(); }));
     }
-    var host = isAdmin ? $("header.top") : $(".topstrip .wrap");
-    if (host) host.appendChild(bar); else { bar.classList.add("vlx-float"); document.body.appendChild(bar); }
+    var tin = isAdmin ? $(".top-in") : null, tnav = tin && $(".top-nav", tin);
+    var host = isAdmin ? null : $(".topstrip .wrap");
+    if (tin && tnav) tin.insertBefore(bar, tnav);
+    else if (host) host.appendChild(bar);
+    else { bar.classList.add("vlx-float"); document.body.appendChild(bar); }
     applyTheme();
   }
 

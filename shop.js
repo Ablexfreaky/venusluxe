@@ -79,18 +79,27 @@
   window.VL_PRODUCTS = (Array.isArray(D.products) ? D.products : [])
     .filter(p => p && p.id && catIds.includes(p.cat))
     .map((p, i) => {
-      const colors = (Array.isArray(p.colors) ? p.colors : [])
-        .filter(c => c && c.name).map(c => ({ name: String(c.name), hex: hex(c.hex) }));
-      if (!colors.length) colors.push({ name: "Standard", hex: "#6b2464" });
+      const allColors = (Array.isArray(p.colors) ? p.colors : [])
+        .filter(c => c && c.name).map(c => ({ name: String(c.name), hex: hex(c.hex), off: c.off === true, img: Math.max(0, Math.min(10, Math.round(num(c.img, 0)))) }));
+      let colors = allColors.filter(c => !c.off);
+      if (!colors.length) colors = allColors;
+      if (!colors.length) colors.push({ name: "Standard", hex: "#6b2464", off: false, img: 0 });
+      const seenImg = new Set();
+      const images = [].concat(Array.isArray(p.images) ? p.images : [], p.image ? [p.image] : []).map(clean).filter(x => x && !seenImg.has(x) && seenImg.add(x)).slice(0, 10);
       const o = p.option;
-      const option = o && Array.isArray(o.values) && o.values.length
-        ? { label: String(o.label || "Option"), values: o.values.map(String), step: num(o.step, 0) } : null;
+      let option = null;
+      if (o && Array.isArray(o.values)) {
+        const step = num(o.step, 0), offs = Array.isArray(o.off) ? o.off : [], all = [];
+        o.values.forEach((v, k) => { v = String(v == null ? "" : v).trim(); if (v && !all.some(x => x.v === v)) all.push({ v, off: offs[k] === true }); });
+        const on = all.filter(x => !x.off);
+        if (on.length) option = { label: String(o.label || "Option"), values: on.map(x => x.v), step, extra: Object.fromEntries(all.map((x, k) => [x.v, k * step])) };
+      }
       return {
         id: String(p.id), name: String(p.name || "Untitled"), cat: p.cat, type: String(p.type || ""),
         price: Math.max(0, num(p.price, 0)), was: Math.max(0, num(p.was, 0)),
-        art: p.art || "handbag", colors, option,
+        art: p.art || "handbag", colors, option, images,
         inStock: p.inStock !== false, exportMin: Math.max(1, Math.round(num(p.exportMin, 1))),
-        added: num(p.added, i), rank: i, image: clean(p.image),
+        added: num(p.added, i), rank: i, image: images[0] || "",
         desc: String(p.desc || ""), specs: specsFor(p, colors)
       };
     });
@@ -193,6 +202,7 @@
 
   function unitPrice(p, option) {
     if (!p.option) return p.price;
+    if (p.option.extra) return p.price + (p.option.extra[option] || 0);
     const i = Math.max(0, p.option.values.indexOf(option));
     return p.price + i * (p.option.step || 0);
   }
@@ -460,8 +470,8 @@
   const icon = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const catOf = id => CATS.find(c => c.id === id);
   const colorHex = (p, name) => (p.colors.find(c => c.name === name) || p.colors[0]).hex;
-  const pic = (p, color, label) => p.image
-    ? `<img src="${esc(p.image)}" alt="${label ? esc(p.name) : ""}" loading="lazy">`
+  const pic = (p, color, label, idx) => (idx != null && p.images && p.images[idx] ? p.images[idx] : p.image)
+    ? `<img src="${esc(idx != null && p.images && p.images[idx] ? p.images[idx] : p.image)}" alt="${label ? esc(p.name) : ""}" loading="lazy">`
     : art(p.art, colorHex(p, color), label ? p.name : "");
   // A real photo if one is set, otherwise the drawing.
   const photoOr = (src, drawing) => (src ? `<img src="${esc(src)}" alt="">` : drawing);
@@ -599,7 +609,7 @@
   }
 
   function filterForm(f) {
-    const types = f.cat ? catOf(f.cat).types : [];
+    const types = f.cat ? catOf(f.cat).types.filter(t => PRODUCTS.some(x => x.cat === f.cat && x.type === t)) : [];
     const check = (key, label) => `<label class="check"><input type="checkbox" data-filter="${key}"${f[key] ? " checked" : ""}> ${label}</label>`;
     return `<div class="filters">
       <fieldset class="filter-group"><legend>Category</legend><div class="filter-cats">
@@ -667,6 +677,12 @@
   }
 
   /* ---------- Product ---------- */
+  const galIndex = (p, sel) => {
+    const n = p.images.length;
+    if (sel.gal != null) return Math.max(0, Math.min(n - 1, sel.gal));
+    const col = p.colors.find(c => c.name === sel.color);
+    return col && col.img > 0 && p.images[col.img - 1] ? col.img - 1 : 0;
+  };
   function product(p, sel) {
     const c = catOf(p.cat), unit = S.unitPrice(p, sel.option), d = off(p);
     const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
@@ -674,7 +690,9 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#shop-${c.id}">${esc(c.name)}</a> / ${esc(p.name)}</nav>
       <div class="pdp">
         <div class="gallery">
-          <div class="main-pic" id="mainPic">${pic(p, sel.color, true)}</div>
+          <div class="gal-wrap"><div class="main-pic" id="mainPic">${pic(p, sel.color, true, p.images.length > 1 ? galIndex(p, sel) : undefined)}</div>
+            ${p.images.length > 1 ? `<button type="button" class="gal-arrow prev" data-action="gal-step" data-d="-1" aria-label="Previous photo">&#8249;</button><button type="button" class="gal-arrow next" data-action="gal-step" data-d="1" aria-label="Next photo">&#8250;</button><span class="gal-count" id="galCount">${galIndex(p, sel) + 1} / ${p.images.length}</span>` : ""}</div>
+          ${p.images.length > 1 ? `<div class="thumbs gal-thumbs" aria-label="Photos">${p.images.map((src, k) => `<button type="button" data-action="gal" data-i="${k}" class="${k === galIndex(p, sel) ? "on" : ""}" aria-label="Photo ${k + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
           ${p.image || p.colors.length < 2 ? "" : `<div class="thumbs" aria-label="Colour previews">${p.colors.map(col => `<button type="button" data-action="color" data-color="${esc(col.name)}" class="${col.name === sel.color ? "on" : ""}" aria-label="${esc(col.name)}">${art(p.art, col.hex)}</button>`).join("")}</div>`}
           <span class="small muted">${p.image ? "Hover or tap the picture to zoom." : "Illustration, not a photo. Hover or tap to zoom."}</span>
         </div>
@@ -1226,6 +1244,13 @@
     if (!typing && ((route === "account" && ["", "overview", "orders", "messages", "wishlist"].includes(tab)) || route === "order")) refresh();
   }
 
+  function showGal(i) {
+    const p = S.find(state.current); if (!p || p.images.length < 2) return;
+    state.sel.gal = i;
+    $("#mainPic").innerHTML = P.pic(p, state.sel.color, true, i);
+    $$(".gal-thumbs button").forEach((b, k) => b.classList.toggle("on", k === i));
+    const c = $("#galCount"); if (c) c.textContent = (i + 1) + " / " + p.images.length;
+  }
   function toast(msg, linkText, href) {
     const t = document.createElement("div");
     t.className = "toast";
@@ -1430,10 +1455,17 @@
       refreshFilterForms(); refreshResults();
     },
 
+    gal(el) { showGal(Number(el.dataset.i)); },
+    "gal-step"(el) {
+      const p = S.find(state.current), n = p.images.length;
+      showGal(((state.sel.gal || 0) + Number(el.dataset.d) + n) % n);
+    },
     color(el) {
       const p = S.find(state.current), name = el.dataset.color;
       state.sel.color = name;
-      $("#mainPic").innerHTML = P.pic(p, name, true);
+      const col = p.colors.find(c => c.name === name);
+      if (p.images.length > 1 && col && col.img > 0 && p.images[col.img - 1]) showGal(col.img - 1);
+      else $("#mainPic").innerHTML = P.pic(p, name, true, p.images.length > 1 ? (state.sel.gal || 0) : undefined);
       $("#colorName").textContent = name;
       $$('[data-action="color"]').forEach(b => { const on = b.dataset.color === name; b.classList.toggle("on", on); if (b.classList.contains("swatch")) b.setAttribute("aria-pressed", on); });
     },
@@ -1815,6 +1847,14 @@
   });
 
   /* ---------- Start ---------- */
+  let swipeX = null;
+  app.addEventListener("touchstart", e => { if (e.target.closest && e.target.closest("#mainPic")) swipeX = e.touches[0].clientX; }, { passive: true });
+  app.addEventListener("touchend", e => {
+    if (swipeX == null) return;
+    const dx = e.changedTouches[0].clientX - swipeX; swipeX = null;
+    const p = S.find(state.current);
+    if (Math.abs(dx) > 40 && p && p.images && p.images.length > 1) { const n = p.images.length; showGal(((state.sel.gal || 0) + (dx < 0 ? 1 : -1) + n) % n); }
+  });
   window.VL_OPEN_AUTH = function (mode) { state.authMode = mode; state.authUi = {}; state.returnTo = location.hash || "#home"; go("#account"); };
   window.VL_GOOGLE = async function () { await FB().google(); finishSignIn("Signed in"); };
   window.VL_READY = true;

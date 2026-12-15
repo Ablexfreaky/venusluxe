@@ -54,7 +54,14 @@ window.VL_DATA = {
         "Wigs",
         "Bundles",
         "Closures",
-        "Extensions"
+        "Extensions",
+        "Frontals",
+        "Brazilian",
+        "Peruvian",
+        "Indian",
+        "Vietnamese",
+        "Raw hair",
+        "Hair care"
       ],
       "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg"
     },
@@ -65,7 +72,19 @@ window.VL_DATA = {
       "types": [
         "Smartphones",
         "Basic phones",
-        "Phone accessories"
+        "Phone accessories",
+        "iPhone",
+        "Samsung",
+        "Tecno",
+        "Infinix",
+        "Xiaomi",
+        "Itel",
+        "Huawei",
+        "Oppo",
+        "Realme",
+        "Nokia",
+        "Chargers and cables",
+        "Phone cases"
       ],
       "image": "images/iphone 17 rpo max orange.jpg"
     },
@@ -76,7 +95,19 @@ window.VL_DATA = {
       "types": [
         "Women",
         "Men",
-        "Unisex"
+        "Unisex",
+        "Kids",
+        "Dresses",
+        "Shirts",
+        "Hoodies",
+        "Jeans",
+        "Traditional wear",
+        "Suits",
+        "Sportswear",
+        "Nike",
+        "Adidas",
+        "Puma",
+        "Zara"
       ],
       "image": ""
     },
@@ -88,7 +119,15 @@ window.VL_DATA = {
         "Face",
         "Eyes",
         "Lips",
-        "Tools"
+        "Tools",
+        "Skincare",
+        "Perfume",
+        "Maybelline",
+        "LOreal",
+        "MAC",
+        "Fenty Beauty",
+        "Huda Beauty",
+        "Nivea"
       ],
       "image": ""
     },
@@ -100,7 +139,18 @@ window.VL_DATA = {
         "Audio",
         "Computers",
         "TV and video",
-        "Power"
+        "Power",
+        "Samsung",
+        "LG",
+        "HP",
+        "Dell",
+        "Lenovo",
+        "Apple",
+        "Sony",
+        "JBL",
+        "Hisense",
+        "Cameras",
+        "Smart watches"
       ],
       "image": ""
     },
@@ -110,7 +160,19 @@ window.VL_DATA = {
       "art": "sneaker",
       "types": [
         "Sneakers",
-        "Heels"
+        "Heels",
+        "Nike",
+        "Adidas",
+        "Puma",
+        "Reebok",
+        "New Balance",
+        "Converse",
+        "Vans",
+        "Sandals",
+        "Boots",
+        "Sport shoes",
+        "Formal shoes",
+        "Kids shoes"
       ],
       "image": ""
     },
@@ -120,7 +182,15 @@ window.VL_DATA = {
       "art": "handbag",
       "types": [
         "Handbags",
-        "Backpacks"
+        "Backpacks",
+        "Travel bags",
+        "Wallets",
+        "Laptop bags",
+        "Nike",
+        "Adidas",
+        "Puma",
+        "Michael Kors",
+        "Coach"
       ],
       "image": ""
     },
@@ -130,7 +200,16 @@ window.VL_DATA = {
       "art": "watch",
       "types": [
         "Jewelry",
-        "Watches"
+        "Watches",
+        "Necklaces",
+        "Earrings",
+        "Rings",
+        "Bracelets",
+        "Casio",
+        "Fossil",
+        "Seiko",
+        "Gold plated",
+        "Silver"
       ],
       "image": ""
     },
@@ -141,7 +220,14 @@ window.VL_DATA = {
       "types": [
         "Lighting",
         "Kitchen",
-        "Bedding"
+        "Bedding",
+        "Decor",
+        "Furniture",
+        "Cookware",
+        "Curtains",
+        "Appliances",
+        "Philips",
+        "Tefal"
       ],
       "image": ""
     }
@@ -162,14 +248,31 @@ window.VL_DATA = {
       "added": 0,
       "image": "images/982ef85d7fc96b3b4480ca660ed40519.jpg",
       "colors": [
-        { "name": "Natural black", "hex": "#231a1c" },
-        { "name": "Dark brown", "hex": "#4a2c20" },
-        { "name": "Honey blonde", "hex": "#b9823f" },
-        { "name": "Burgundy", "hex": "#6d1f31" }
+        {
+          "name": "Natural black",
+          "hex": "#231a1c"
+        },
+        {
+          "name": "Dark brown",
+          "hex": "#4a2c20"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#b9823f"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#6d1f31"
+        }
       ],
       "option": {
         "label": "Length",
-        "values": ["12 in", "16 in", "20 in", "24 in"],
+        "values": [
+          "12 in",
+          "16 in",
+          "20 in",
+          "24 in"
+        ],
         "step": 18
       }
     },
@@ -188,14 +291,31 @@ window.VL_DATA = {
       "added": 17,
       "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg",
       "colors": [
-        { "name": "Natural black", "hex": "#231a1c" },
-        { "name": "Dark brown", "hex": "#4a2c20" },
-        { "name": "Honey blonde", "hex": "#b9823f" },
-        { "name": "Burgundy", "hex": "#6d1f31" }
+        {
+          "name": "Natural black",
+          "hex": "#231a1c"
+        },
+        {
+          "name": "Dark brown",
+          "hex": "#4a2c20"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#b9823f"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#6d1f31"
+        }
       ],
       "option": {
         "label": "Length",
-        "values": ["12 in", "16 in", "20 in", "24 in"],
+        "values": [
+          "12 in",
+          "16 in",
+          "20 in",
+          "24 in"
+        ],
         "step": 18
       }
     },
@@ -214,14 +334,31 @@ window.VL_DATA = {
       "added": 1,
       "image": "images/de5018227abbe6321156f30d4d89da80.jpg",
       "colors": [
-        { "name": "Natural black", "hex": "#231a1c" },
-        { "name": "Dark brown", "hex": "#4a2c20" },
-        { "name": "Honey blonde", "hex": "#b9823f" },
-        { "name": "Burgundy", "hex": "#6d1f31" }
+        {
+          "name": "Natural black",
+          "hex": "#231a1c"
+        },
+        {
+          "name": "Dark brown",
+          "hex": "#4a2c20"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#b9823f"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#6d1f31"
+        }
       ],
       "option": {
         "label": "Length",
-        "values": ["12 in", "16 in", "20 in", "24 in"],
+        "values": [
+          "12 in",
+          "16 in",
+          "20 in",
+          "24 in"
+        ],
         "step": 18
       }
     },
@@ -240,14 +377,31 @@ window.VL_DATA = {
       "added": 18,
       "image": "images/2ecc5ce3ebf5e6a6dcfce2b6cbd238de.jpg",
       "colors": [
-        { "name": "Natural black", "hex": "#231a1c" },
-        { "name": "Dark brown", "hex": "#4a2c20" },
-        { "name": "Honey blonde", "hex": "#b9823f" },
-        { "name": "Burgundy", "hex": "#6d1f31" }
+        {
+          "name": "Natural black",
+          "hex": "#231a1c"
+        },
+        {
+          "name": "Dark brown",
+          "hex": "#4a2c20"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#b9823f"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#6d1f31"
+        }
       ],
       "option": {
         "label": "Length",
-        "values": ["12 in", "16 in", "20 in", "24 in"],
+        "values": [
+          "12 in",
+          "16 in",
+          "20 in",
+          "24 in"
+        ],
         "step": 18
       }
     },
@@ -266,14 +420,31 @@ window.VL_DATA = {
       "added": 2,
       "image": "images/3f8fcd6cfa32cae9a24affcd8196b7b1.jpg",
       "colors": [
-        { "name": "Natural black", "hex": "#231a1c" },
-        { "name": "Dark brown", "hex": "#4a2c20" },
-        { "name": "Honey blonde", "hex": "#b9823f" },
-        { "name": "Burgundy", "hex": "#6d1f31" }
+        {
+          "name": "Natural black",
+          "hex": "#231a1c"
+        },
+        {
+          "name": "Dark brown",
+          "hex": "#4a2c20"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#b9823f"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#6d1f31"
+        }
       ],
       "option": {
         "label": "Length",
-        "values": ["12 in", "16 in", "20 in", "24 in"],
+        "values": [
+          "12 in",
+          "16 in",
+          "20 in",
+          "24 in"
+        ],
         "step": 18
       }
     },
@@ -292,13 +463,26 @@ window.VL_DATA = {
       "added": 19,
       "image": "images/iphone 17 rpo max orange.jpg",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": {
         "label": "Storage",
-        "values": ["64 GB", "128 GB", "256 GB"],
+        "values": [
+          "64 GB",
+          "128 GB",
+          "256 GB"
+        ],
         "step": 35
       }
     },
@@ -317,13 +501,26 @@ window.VL_DATA = {
       "added": 3,
       "image": "images/Apple iPhone 16 Pro Max Black .jpg",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": {
         "label": "Storage",
-        "values": ["64 GB", "128 GB", "256 GB"],
+        "values": [
+          "64 GB",
+          "128 GB",
+          "256 GB"
+        ],
         "step": 35
       }
     },
@@ -342,9 +539,18 @@ window.VL_DATA = {
       "added": 20,
       "image": "images/iPhone 16 Pro Max grey.jpg",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -363,10 +569,22 @@ window.VL_DATA = {
       "added": 4,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -385,14 +603,31 @@ window.VL_DATA = {
       "added": 21,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "Size",
-        "values": ["S", "M", "L", "XL"],
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
         "step": 0
       }
     },
@@ -411,14 +646,31 @@ window.VL_DATA = {
       "added": 5,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "Size",
-        "values": ["S", "M", "L", "XL"],
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
         "step": 0
       }
     },
@@ -437,14 +689,31 @@ window.VL_DATA = {
       "added": 22,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "Size",
-        "values": ["S", "M", "L", "XL"],
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
         "step": 0
       }
     },
@@ -463,14 +732,31 @@ window.VL_DATA = {
       "added": 6,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "Size",
-        "values": ["S", "M", "L", "XL"],
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
         "step": 0
       }
     },
@@ -489,10 +775,22 @@ window.VL_DATA = {
       "added": 23,
       "image": "",
       "colors": [
-        { "name": "Ruby", "hex": "#b01e3c" },
-        { "name": "Rose", "hex": "#d4637f" },
-        { "name": "Nude", "hex": "#b97861" },
-        { "name": "Berry", "hex": "#7c2151" }
+        {
+          "name": "Ruby",
+          "hex": "#b01e3c"
+        },
+        {
+          "name": "Rose",
+          "hex": "#d4637f"
+        },
+        {
+          "name": "Nude",
+          "hex": "#b97861"
+        },
+        {
+          "name": "Berry",
+          "hex": "#7c2151"
+        }
       ],
       "option": null
     },
@@ -511,10 +809,22 @@ window.VL_DATA = {
       "added": 7,
       "image": "",
       "colors": [
-        { "name": "Ruby", "hex": "#b01e3c" },
-        { "name": "Rose", "hex": "#d4637f" },
-        { "name": "Nude", "hex": "#b97861" },
-        { "name": "Berry", "hex": "#7c2151" }
+        {
+          "name": "Ruby",
+          "hex": "#b01e3c"
+        },
+        {
+          "name": "Rose",
+          "hex": "#d4637f"
+        },
+        {
+          "name": "Nude",
+          "hex": "#b97861"
+        },
+        {
+          "name": "Berry",
+          "hex": "#7c2151"
+        }
       ],
       "option": null
     },
@@ -533,10 +843,22 @@ window.VL_DATA = {
       "added": 24,
       "image": "",
       "colors": [
-        { "name": "Light", "hex": "#e6bd9c" },
-        { "name": "Medium", "hex": "#c68a62" },
-        { "name": "Tan", "hex": "#9c6442" },
-        { "name": "Deep", "hex": "#6a3f2b" }
+        {
+          "name": "Light",
+          "hex": "#e6bd9c"
+        },
+        {
+          "name": "Medium",
+          "hex": "#c68a62"
+        },
+        {
+          "name": "Tan",
+          "hex": "#9c6442"
+        },
+        {
+          "name": "Deep",
+          "hex": "#6a3f2b"
+        }
       ],
       "option": null
     },
@@ -555,10 +877,22 @@ window.VL_DATA = {
       "added": 8,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -577,9 +911,18 @@ window.VL_DATA = {
       "added": 25,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -598,9 +941,18 @@ window.VL_DATA = {
       "added": 9,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -619,13 +971,25 @@ window.VL_DATA = {
       "added": 26,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": {
         "label": "Memory",
-        "values": ["8 GB", "16 GB"],
+        "values": [
+          "8 GB",
+          "16 GB"
+        ],
         "step": 70
       }
     },
@@ -644,9 +1008,18 @@ window.VL_DATA = {
       "added": 10,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -665,9 +1038,18 @@ window.VL_DATA = {
       "added": 27,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -686,9 +1068,18 @@ window.VL_DATA = {
       "added": 11,
       "image": "",
       "colors": [
-        { "name": "Midnight", "hex": "#23233a" },
-        { "name": "Violet", "hex": "#6d4a9c" },
-        { "name": "Silver", "hex": "#a9adb8" }
+        {
+          "name": "Midnight",
+          "hex": "#23233a"
+        },
+        {
+          "name": "Violet",
+          "hex": "#6d4a9c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#a9adb8"
+        }
       ],
       "option": null
     },
@@ -707,14 +1098,34 @@ window.VL_DATA = {
       "added": 28,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "EU size",
-        "values": ["37", "38", "39", "40", "41", "42", "43"],
+        "values": [
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43"
+        ],
         "step": 0
       }
     },
@@ -733,14 +1144,34 @@ window.VL_DATA = {
       "added": 12,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": {
         "label": "EU size",
-        "values": ["37", "38", "39", "40", "41", "42", "43"],
+        "values": [
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43"
+        ],
         "step": 0
       }
     },
@@ -759,10 +1190,22 @@ window.VL_DATA = {
       "added": 29,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -781,10 +1224,22 @@ window.VL_DATA = {
       "added": 13,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -803,9 +1258,18 @@ window.VL_DATA = {
       "added": 30,
       "image": "",
       "colors": [
-        { "name": "Gold tone", "hex": "#c9972f" },
-        { "name": "Silver tone", "hex": "#9da3ae" },
-        { "name": "Rose tone", "hex": "#c47f6e" }
+        {
+          "name": "Gold tone",
+          "hex": "#c9972f"
+        },
+        {
+          "name": "Silver tone",
+          "hex": "#9da3ae"
+        },
+        {
+          "name": "Rose tone",
+          "hex": "#c47f6e"
+        }
       ],
       "option": null
     },
@@ -824,9 +1288,18 @@ window.VL_DATA = {
       "added": 14,
       "image": "",
       "colors": [
-        { "name": "Gold tone", "hex": "#c9972f" },
-        { "name": "Silver tone", "hex": "#9da3ae" },
-        { "name": "Rose tone", "hex": "#c47f6e" }
+        {
+          "name": "Gold tone",
+          "hex": "#c9972f"
+        },
+        {
+          "name": "Silver tone",
+          "hex": "#9da3ae"
+        },
+        {
+          "name": "Rose tone",
+          "hex": "#c47f6e"
+        }
       ],
       "option": null
     },
@@ -845,9 +1318,18 @@ window.VL_DATA = {
       "added": 31,
       "image": "",
       "colors": [
-        { "name": "Gold tone", "hex": "#c9972f" },
-        { "name": "Silver tone", "hex": "#9da3ae" },
-        { "name": "Rose tone", "hex": "#c47f6e" }
+        {
+          "name": "Gold tone",
+          "hex": "#c9972f"
+        },
+        {
+          "name": "Silver tone",
+          "hex": "#9da3ae"
+        },
+        {
+          "name": "Rose tone",
+          "hex": "#c47f6e"
+        }
       ],
       "option": null
     },
@@ -866,10 +1348,22 @@ window.VL_DATA = {
       "added": 15,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -888,10 +1382,22 @@ window.VL_DATA = {
       "added": 32,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     },
@@ -910,10 +1416,22 @@ window.VL_DATA = {
       "added": 16,
       "image": "",
       "colors": [
-        { "name": "Plum", "hex": "#6b2464" },
-        { "name": "Emerald", "hex": "#1f6b55" },
-        { "name": "Black", "hex": "#27222a" },
-        { "name": "Ivory", "hex": "#d9cdb8" }
+        {
+          "name": "Plum",
+          "hex": "#6b2464"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1f6b55"
+        },
+        {
+          "name": "Black",
+          "hex": "#27222a"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#d9cdb8"
+        }
       ],
       "option": null
     }

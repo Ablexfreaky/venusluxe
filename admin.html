@@ -175,6 +175,16 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.gal-item .frame{width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.gal-item .frame img,.gal-item .frame svg{width:100%;height:100%;object-fit:cover;display:block}
+.gal-btns{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.gal-add{display:grid;place-items:center;aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;color:var(--brand);font-weight:600;cursor:pointer;text-align:center;padding:8px}
+.rowx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.rowx input[type=color]{width:46px;height:46px;padding:2px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.rowx input[type=text]{flex:1 1 140px;width:auto}.rowx select{width:auto;flex:0 1 150px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.srow{display:flex;gap:8px;align-items:center}.srow input[type=text]{flex:1;min-width:0;width:auto}
 </style>
 </head>
 <body>
@@ -187,6 +197,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     <nav class="top-nav" aria-label="Editor">
       <a href="index.html" target="_blank" rel="noopener">View shop</a>
       <span id="who" class="who" hidden></span>
+      <button type="button" class="link light" id="alertBtn" data-act="alerts">Alerts off</button>
       <button type="button" class="link light" id="disc" data-act="disconnect" hidden>Disconnect</button>
     </nav>
   </div>
@@ -503,11 +514,13 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     const e = errors[p.id] || {}, id = esc(p.id), cat = catOf(p.cat) || data.categories[0];
     return `<p><a href="#products">&larr; All products</a></p>
       <h1>${p.name ? "Edit product" : "New product"}</h1>
-      <section class="card"><h2>Photo</h2>
-        <div class="photo"><div class="frame" id="frame">${prodPic(p)}</div>
-          <div><label class="btn alt file-btn">${p.image ? "Change photo" : "Choose photo"}<input class="sr-file" type="file" accept="image/*" data-upload="p:${id}"></label>
-          ${p.image ? `<div><button type="button" class="link red" data-act="rm-photo" data-upload="p:${id}">Remove photo</button></div>` : ""}
-          <p class="small muted">The photo is cropped to a square from the middle, so keep the product in the centre. Without a photo the shop shows a drawing.</p></div>
+      <section class="card"><h2>Photos (up to 10)</h2>
+        <p class="small muted">The first photo is the main one shown in shop lists. Customers can slide through all of them on the product page. Photos are cropped square from the middle.</p>
+        <div class="gal">${galleryOf(p).map((src, k) => `<div class="gal-item"><div class="frame">${pic(src, p.art, p.colors && p.colors[0] ? p.colors[0].hex : "")}</div>
+          <div class="gal-btns"><label class="link file-btn" style="cursor:pointer">Replace<input class="sr-file" type="file" accept="image/*" data-gal="${id}:${k}"></label>
+          ${k > 0 ? `<button type="button" class="link" data-act="gal-main" data-id="${id}" data-i="${k}">Make main</button>` : `<span class="small muted">Main</span>`}
+          <button type="button" class="link red" data-act="gal-rm" data-id="${id}" data-i="${k}">Remove</button></div></div>`).join("")}
+          ${galleryOf(p).length < 10 ? `<div class="gal-item"><label class="gal-add file-btn">+ Add photos<br><span class="small muted">${10 - galleryOf(p).length} left, you can pick several</span><input class="sr-file" type="file" accept="image/*" multiple data-gal="${id}:new"></label></div>` : ""}
         </div>
       </section>
       <section class="card"><h2>Details</h2>
@@ -522,6 +535,23 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
           ${field("Type", `<input type="text" list="types" data-p="${id}" data-f="type" value="${esc(p.type)}" maxlength="40" autocomplete="off"><datalist id="types">${cat.types.map(t => `<option value="${esc(t)}">`).join("")}</datalist>`, "", "Choose one or write your own.")}
         </div>
         ${field("Smallest export order (pieces)", `<input type="number" inputmode="numeric" min="1" step="1" data-p="${id}" data-f="exportMin" value="${esc(p.exportMin)}">`, e.exportMin)}
+      </section>
+      <section class="card"><h2>Colours</h2>
+        <p class="small muted">Switch a colour off to hide it from customers without deleting it. "Shows photo" jumps to that photo when a customer picks the colour.</p>
+        ${p.colors.map((c, k) => `<div class="rowx"><input type="color" value="${esc(c.hex)}" data-col="${id}:${k}:hex" aria-label="Colour">
+          <input type="text" value="${esc(c.name)}" maxlength="30" placeholder="Colour name" data-col="${id}:${k}:name" aria-label="Colour name">
+          <select data-col="${id}:${k}:img" aria-label="Shows photo"><option value="0">No linked photo</option>${galleryOf(p).map((s2, n) => `<option value="${n + 1}"${Number(c.img) === n + 1 ? " selected" : ""}>Photo ${n + 1}</option>`).join("")}</select>
+          <label class="switch"><input type="checkbox" data-col="${id}:${k}:on"${c.off ? "" : " checked"}><span class="track"></span><span class="small">On</span></label>
+          ${p.colors.length > 1 ? `<button type="button" class="link red" data-act="col-rm" data-id="${id}" data-i="${k}">Remove</button>` : ""}</div>`).join("")}
+        ${p.colors.length < 12 ? `<button type="button" class="btn alt" data-act="col-add" data-id="${id}">+ Add colour</button>` : ""}
+      </section>
+      <section class="card"><h2>Sizes or options</h2>
+        <p class="small muted">Up to 10, for example shoe sizes, clothes sizes, hair length or phone storage. Leave a box empty if you do not need it. Switch one off to hide it from customers.</p>
+        <div class="two">
+          ${field("Name of this option", `<input type="text" data-opt="${id}:label" value="${esc(p.option ? p.option.label : "Size")}" maxlength="30" placeholder="Size">`)}
+          ${field("Price added for each next option", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-opt="${id}:step" value="${esc(p.option ? p.option.step : 0)}"></span>`, "", "0 means every option costs the same.")}
+        </div>
+        <div class="sizes">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<div class="srow"><input type="text" maxlength="14" data-opt="${id}:v:${k}" value="${esc(p.option && p.option.values[k] ? p.option.values[k] : "")}" placeholder="Option ${k + 1}" aria-label="Option ${k + 1}"><label class="switch"><input type="checkbox" data-opt="${id}:on:${k}"${p.option && p.option.off && p.option.off[k] ? "" : " checked"} aria-label="Show option ${k + 1}"><span class="track"></span></label></div>`).join("")}</div>
       </section>
       <section class="card"><h2>Text</h2>
         ${field("Description", `<textarea data-p="${id}" data-f="desc" maxlength="1500">${esc(p.desc)}</textarea>`, "", "What it is made of, quality, what comes in the package.")}
@@ -739,11 +769,19 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     data.products.forEach(p => {
       p.name = p.name.trim(); p.desc = p.desc.trim(); p.details = p.details.trim(); p.type = p.type.trim();
       p.price = round2(p.price); p.was = Number(p.was) > 0 ? round2(p.was) : 0; p.exportMin = Math.max(1, Math.round(Number(p.exportMin) || 1));
+      p.images = galleryOf(p).filter(Boolean).slice(0, 10); p.image = p.images[0] || "";
+      p.colors = (p.colors || []).map(c => ({ name: String(c.name || "").trim(), hex: /^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#6b2464", off: !!c.off, img: Math.max(0, Math.min(p.images.length, Math.round(Number(c.img) || 0))) })).filter(c => c.name);
+      if (!p.colors.length) p.colors = [{ name: "Standard", hex: "#6b2464", off: false, img: 0 }];
+      if (p.option) {
+        const seen = new Set(), vals = [], offs = [];
+        (p.option.values || []).forEach((v, k) => { v = String(v || "").trim(); if (!v || seen.has(v)) return; seen.add(v); vals.push(v); offs.push(!!(p.option.off || [])[k]); });
+        p.option = vals.length ? { label: String(p.option.label || "").trim() || "Size", values: vals, off: offs, step: Math.max(0, round2(p.option.step || 0)) } : null;
+      }
       const cat = catOf(p.cat);
       if (cat && p.type && !cat.types.includes(p.type)) cat.types.push(p.type);
     });
   }
-  const usedImages = () => new Set([].concat(data.products.map(p => p.image), data.settings.banners.map(b => b.image), data.categories.map(c => c.image)).filter(Boolean));
+  const usedImages = () => new Set([].concat(data.products.map(p => p.image), ...data.products.map(p => p.images || []), data.settings.banners.map(b => b.image), data.categories.map(c => c.image)).filter(Boolean));
   const serialize = () => "/* VenusLuxe shop data. Written by the shop editor (admin.html).\n   You can also edit it by hand, but keep the structure the same. */\nwindow.VL_DATA = " + JSON.stringify(data, null, 2) + ";\n";
   const putFile = (path, b64, message, sha) => gh("PUT", `/repos/${conn.owner}/${conn.repo}/contents/${encPath(path)}`, Object.assign({ message, content: b64, branch: conn.branch }, sha ? { sha } : {}));
 
@@ -774,6 +812,99 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     busy = ""; render(true);
   }
 
+  /* ---------- Photos, colours and sizes of a product ---------- */
+  const findP = id => data.products.find(x => x.id === id);
+  function galleryOf(p) {
+    if (!Array.isArray(p.images)) p.images = p.image ? [p.image] : [];
+    else if (p.image && !p.images.includes(p.image)) p.images.unshift(p.image);
+    return p.images;
+  }
+  function syncMain(p) { p.image = (p.images && p.images[0]) || ""; }
+  function optOf(p) {
+    if (!p.option) p.option = { label: "Size", values: [], off: [], step: 0 };
+    const o = p.option; o.values = o.values || []; o.off = o.off || [];
+    for (let k = 0; k < 10; k++) { if (o.values[k] === undefined) o.values[k] = ""; if (o.off[k] === undefined) o.off[k] = false; }
+    return o;
+  }
+  async function uploadGallery(el) {
+    const parts = el.dataset.gal.split(":"), p = findP(parts[0]), files = Array.from(el.files || []);
+    el.value = "";
+    if (!p || !files.length) return;
+    const imgs = galleryOf(p);
+    try {
+      for (const file of files) {
+        const out = await processPhoto(file);
+        const path = "images/p-" + p.id.toLowerCase().replace(/[^a-z0-9]/g, "") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + ".jpg";
+        pending.set(path, out);
+        if (parts[1] === "new") { if (imgs.length >= 10) break; imgs.push(path); }
+        else { const k = Number(parts[1]); pending.delete(imgs[k]); imgs[k] = path; break; }
+      }
+      syncMain(p); render(true);
+    } catch (e) { notice = { kind: "bad", text: explain(e) }; render(true); }
+  }
+  document.addEventListener("input", e => {
+    const el = e.target, d = el.dataset; if (!d) return;
+    if (d.col) {
+      const q = d.col.split(":"), p = findP(q[0]), c = p && p.colors[Number(q[1])]; if (!c) return;
+      if (q[2] === "name") c.name = el.value; else if (q[2] === "hex") c.hex = el.value;
+      updateBar();
+    } else if (d.opt) {
+      const q = d.opt.split(":"), p = findP(q[0]); if (!p) return;
+      const o = optOf(p);
+      if (q[1] === "label") o.label = el.value; else if (q[1] === "step") o.step = Number(el.value) || 0; else if (q[1] === "v") o.values[Number(q[2])] = el.value;
+      updateBar();
+    }
+  });
+  document.addEventListener("change", e => {
+    const el = e.target, d = el.dataset; if (!d) return;
+    if (d.gal) return uploadGallery(el);
+    if (d.col) {
+      const q = d.col.split(":"), p = findP(q[0]), c = p && p.colors[Number(q[1])]; if (!c) return;
+      if (q[2] === "on") c.off = !el.checked; else if (q[2] === "img") c.img = Number(el.value) || 0;
+      updateBar();
+    } else if (d.opt && d.opt.split(":")[1] === "on") {
+      const q = d.opt.split(":"), p = findP(q[0]); if (!p) return;
+      optOf(p).off[Number(q[2])] = !el.checked;
+      updateBar();
+    }
+  });
+
+  /* ---------- Alerts for new orders and messages ---------- */
+  const alerts = { on: false, seen: { orders: null, chats: null } };
+  try { alerts.on = localStorage.getItem("vl-alerts") === "1" && "Notification" in window && Notification.permission === "granted"; } catch (e) { /* ignore */ }
+  let swReg = null;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
+  const baseTitle = document.title; let titleTimer = null;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = baseTitle; });
+  function beep() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), o = ac.createOscillator(), g = ac.createGain();
+      o.connect(g); g.connect(ac.destination); o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.2, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.6);
+      o.start(); o.stop(ac.currentTime + 0.6);
+    } catch (e) { /* ignore */ }
+  }
+  function showAlert(title, body, tag) {
+    if (!alerts.on) return;
+    beep();
+    if (document.hidden) { clearTimeout(titleTimer); document.title = "\uD83D\uDD14 " + title; titleTimer = setTimeout(() => { document.title = baseTitle; }, 10000); }
+    const opts = { body: body || "", tag, icon: "logo-mark.svg", badge: "logo-mark.svg", renotify: true };
+    try { if (swReg && swReg.showNotification) swReg.showNotification(title, opts); else new Notification(title, opts); } catch (e) { /* ignore */ }
+  }
+  function alertNew(key, list) {
+    if (key === "orders") {
+      const ids = new Set(list.map(o => o.id));
+      if (alerts.seen.orders) list.filter(o => !alerts.seen.orders.has(o.id)).forEach(o => showAlert("New order " + o.id, (o.customerName || "A customer") + " \u00B7 $" + Number(o.subtotal || 0).toFixed(2), "order-" + o.id));
+      alerts.seen.orders = ids;
+    } else if (key === "chats") {
+      const m = {}; list.forEach(c => { m[c.uid] = c.unreadOwner || 0; });
+      if (alerts.seen.chats) list.forEach(c => { if ((c.unreadOwner || 0) > (alerts.seen.chats[c.uid] || 0)) showAlert("New message from " + (c.name || c.email || "a customer"), c.lastText || "", "chat-" + c.uid); });
+      alerts.seen.chats = m;
+    }
+  }
+  function setAlertBtn() { const b = $("#alertBtn"); if (b) b.textContent = alerts.on ? "\uD83D\uDD14 Alerts on" : "\uD83D\uDD15 Alerts off"; }
+  setAlertBtn();
+
   /* ---------- Buttons ---------- */
   const acts = {
     add() {
@@ -801,6 +932,28 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
       const i = data.products.findIndex(x => x.id === el.dataset.id);
       data.products.unshift(data.products.splice(i, 1)[0]);
       updateBar(); toast("This product now shows first in the shop.");
+    },
+"gal-rm"(el) {
+      const p = findP(el.dataset.id), k = Number(el.dataset.i); if (!p) return;
+      const imgs = galleryOf(p); pending.delete(imgs[k]); imgs.splice(k, 1); syncMain(p);
+      p.colors.forEach(c => { if (c.img - 1 === k) c.img = 0; else if (c.img - 1 > k) c.img -= 1; });
+      render(true);
+    },
+    "gal-main"(el) {
+      const p = findP(el.dataset.id), k = Number(el.dataset.i); if (!p) return;
+      const imgs = galleryOf(p), t = imgs[0]; imgs[0] = imgs[k]; imgs[k] = t; syncMain(p);
+      p.colors.forEach(c => { if (c.img === 1) c.img = k + 1; else if (c.img === k + 1) c.img = 1; });
+      render(true);
+    },
+    "col-add"(el) { const p = findP(el.dataset.id); if (!p) return; p.colors.push({ name: "", hex: "#6b2464", off: false, img: 0 }); render(true); },
+    "col-rm"(el) { const p = findP(el.dataset.id); if (!p || p.colors.length < 2) return; p.colors.splice(Number(el.dataset.i), 1); render(true); },
+    async alerts() {
+      if (!("Notification" in window)) return toast("This browser does not support notifications.");
+      if (alerts.on) { alerts.on = false; try { localStorage.setItem("vl-alerts", "0"); } catch (e) { /* ignore */ } setAlertBtn(); return toast("Alerts are off."); }
+      const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+      if (perm !== "granted") return toast("Notifications are blocked. Allow them in your browser's site settings.");
+      alerts.on = true; try { localStorage.setItem("vl-alerts", "1"); } catch (e) { /* ignore */ }
+      setAlertBtn(); showAlert("Alerts are on", "You will see new orders and messages here.", "alerts-on");
     },
     "rm-photo"(el) {
       const h = imageHolder(el.dataset.upload);
@@ -873,10 +1026,10 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   function stopThread() { if (thread.stop) thread.stop(); thread = { uid: "", stop: null, messages: [], meta: null, loaded: false }; }
   function stopOwner() {
     ownStops.forEach(s => s()); ownStops = []; stopThread();
-    own.orders = []; own.chats = []; own.users = []; own.err = ""; own.loaded = { orders: false, chats: false, users: false };
+    alerts.seen = { orders: null, chats: null }; own.orders = []; own.chats = []; own.users = []; own.err = ""; own.loaded = { orders: false, chats: false, users: false };
   }
   function startOwner() {
-    const feed = (key, field) => (list, e) => { if (e) own.err = e.message; else { own[field] = list; own.err = ""; own.loaded[key] = true; } ownerChanged(false); };
+    const feed = (key, field) => (list, e) => { if (e) own.err = e.message; else { own[field] = list; own.err = ""; own.loaded[key] = true; alertNew(key, list); } ownerChanged(false); };
     ownStops.push(FB.watchAllOrders(feed("orders", "orders")));
     ownStops.push(FB.watchChats(feed("chats", "chats")));
     ownStops.push(FB.watchUsers(feed("users", "users")));
