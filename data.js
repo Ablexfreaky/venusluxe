@@ -253,6 +253,18 @@ window.VL_DATA = {
           "hex": "#f77830",
           "off": false,
           "img": 1
+        },
+        {
+          "name": "Silver",
+          "hex": "#4a4d68",
+          "off": false,
+          "img": 2
+        },
+        {
+          "name": "white",
+          "hex": "#ffffff",
+          "off": false,
+          "img": 3
         }
       ],
       "option": {
