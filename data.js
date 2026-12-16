@@ -286,7 +286,7 @@ window.VL_DATA = {
           2700,
           3550
         ],
-        "step": 0
+        "step": 200
       },
       "id": "nmxqgfim0",
       "images": [
