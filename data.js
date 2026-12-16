@@ -688,36 +688,30 @@ window.VL_DATA = {
       ]
     },
     {
-      "name": "6.7 inch 5G smartphone",
+      "name": "Iphone 16 pro max",
       "cat": "phones",
       "type": "Smartphones",
-      "price": 289,
-      "was": 329,
+      "price": 950,
+      "was": 0,
       "inStock": true,
-      "exportMin": 5,
-      "desc": "Sample description. Replace this with the material, quality and what is in the package for your 6.7 inch 5g smartphone.",
-      "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
+      "exportMin": 1,
+      "desc": "Apple iPhone 16 Pro Max – Premium Flagship Smartphone\n\nExperience next-level performance with the Apple iPhone 16 Pro Max, featuring a stunning 6.9-inch Super Retina XDR OLED display, powerful A18 Pro chip, and advanced camera system.",
+      "details": "Brand: iphone",
       "art": "phone",
       "added": 19,
-      "image": "images/iphone 17 rpo max orange.jpg",
+      "image": "images/p-ph1-mxqn0hds13h.jpg",
       "colors": [
         {
-          "name": "Midnight",
-          "hex": "#23233a",
+          "name": "Desert Titanium",
+          "hex": "#bebab3",
           "off": false,
-          "img": 0
+          "img": 1
         },
         {
-          "name": "Violet",
-          "hex": "#6d4a9c",
+          "name": "Black Titanium",
+          "hex": "#393533",
           "off": false,
-          "img": 0
-        },
-        {
-          "name": "Silver",
-          "hex": "#a9adb8",
-          "off": false,
-          "img": 0
+          "img": 2
         }
       ],
       "option": {
@@ -725,9 +719,13 @@ window.VL_DATA = {
         "values": [
           "64 GB",
           "128 GB",
-          "256 GB"
+          "256 GB",
+          "512 GB",
+          "1 TR"
         ],
         "off": [
+          true,
+          true,
           false,
           false,
           false
@@ -735,13 +733,16 @@ window.VL_DATA = {
         "prices": [
           0,
           0,
-          0
+          950,
+          1130,
+          1300
         ],
-        "step": 35
+        "step": 0
       },
       "id": "ph1",
       "images": [
-        "images/iphone 17 rpo max orange.jpg"
+        "images/p-ph1-mxqn0hds13h.jpg",
+        "images/p-ph1-mxqn0hec8de.jpg"
       ]
     },
     {
