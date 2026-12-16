@@ -586,11 +586,11 @@ window.VL_DATA = {
       ]
     },
     {
-      "name": "6.1 inch compact smartphone",
+      "name": "Oneplus 11",
       "cat": "phones",
       "type": "Smartphones",
       "price": 350,
-      "was": 0,
+      "was": 380,
       "inStock": true,
       "exportMin": 1,
       "desc": "The OnePlus 11 5G combines flagship performance, elegant design, professional photography, and ultra-fast charging to deliver an exceptional smartphone experience.\nKey Features\n- Display: 6.7-inch QHD+ AMOLED LTPO 3.0, 120Hz refresh rate.\n- Processor: Qualcomm Snapdragon 8 Gen 2.\n- RAM: 8GB / 12GB / 16GB options.\n- Storage: 128GB / 256GB / 512GB options.\n- Main Camera: 50MP Sony IMX890 with OIS.\n- Additional Cameras: 48MP ultra-wide and 32MP telephoto portrait camera.\n- Front Camera: 16MP selfie camera.\n- Battery: 5,000mAh.\n- Charging: 100W SUPERVOOC fast charging (80W in some regions).\n- Operating System: OxygenOS based on Android.\n- Network: 5G connectivity.\n- Colors: Titan Black and Eternal Green.\nWhy Choose OnePlus 11?\n- Powerful performance for gaming and multitasking.\n- Stunning AMOLED display with smooth scrolling.\n- Professional Hasselblad camera experience.\n- Long-lasting battery with ultra-fast charging.\n- Premium design and excellent build quality.\nProduct Highlights: Premium Performance | 5G Connectivity | Hasselblad Camera | 100W Fast Charging\n\nExperience more speed, more power, and more possibilities with the OnePlus 11 5G.",
