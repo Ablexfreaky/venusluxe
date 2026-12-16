@@ -809,42 +809,55 @@ window.VL_DATA = {
       ]
     },
     {
-      "name": "Dual SIM button phone",
+      "name": "Samsung s26 ultra",
       "cat": "phones",
       "type": "Basic phones",
       "price": 24,
       "was": 0,
       "inStock": true,
-      "exportMin": 20,
+      "exportMin": 2,
       "desc": "Sample description. Replace this with the material, quality and what is in the package for your dual sim button phone.",
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
       "art": "buttonphone",
       "added": 20,
-      "image": "images/iPhone 16 Pro Max grey.jpg",
+      "image": "images/p-ph3-mxqndwjrrik.jpg",
       "colors": [
         {
-          "name": "Midnight",
-          "hex": "#23233a",
+          "name": "Black",
+          "hex": "#333c39",
           "off": false,
-          "img": 0
+          "img": 2
         },
         {
-          "name": "Violet",
-          "hex": "#6d4a9c",
+          "name": "White",
+          "hex": "#f2f3f5",
           "off": false,
-          "img": 0
-        },
-        {
-          "name": "Silver",
-          "hex": "#a9adb8",
-          "off": false,
-          "img": 0
+          "img": 1
         }
       ],
-      "option": null,
+      "option": {
+        "label": "Size",
+        "values": [
+          "12GB+256GB",
+          "12GB+512GB",
+          "16GB+1TR"
+        ],
+        "off": [
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          880,
+          1000,
+          1230
+        ],
+        "step": 0
+      },
       "id": "ph3",
       "images": [
-        "images/iPhone 16 Pro Max grey.jpg"
+        "images/p-ph3-mxqndwjrrik.jpg",
+        "images/p-ph3-mxqndwk761g.jpg"
       ]
     },
     {
