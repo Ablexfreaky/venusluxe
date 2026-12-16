@@ -237,8 +237,8 @@ window.VL_DATA = {
       "name": "Iphone 18 pro max",
       "cat": "phones",
       "type": "Smartphones",
-      "price": 1600,
-      "was": 1650,
+      "price": 1800,
+      "was": 0,
       "inStock": true,
       "exportMin": 1,
       "desc": "The Apple iPhone 18 Pro Max delivers a premium smartphone experience with an elegant design, powerful performance, advanced camera technology, and an immersive display. Designed for users who demand exceptional performance, beautiful photography, and a smooth everyday experience.\n\nKey Features\n\n- Premium Design: Elegant, modern, and luxurious finish.\n- Display: Large immersive display for entertainment and gaming.\n- Performance: Powerful Apple processor for smooth multitasking.\n- Camera: Advanced camera system for stunning photos and videos.\n- Battery: Designed for reliable all-day use.\n- Operating System: Apple iOS with a smooth and secure experience.\n- Connectivity: Modern wireless connectivity and 5G support.",
@@ -281,10 +281,10 @@ window.VL_DATA = {
           false
         ],
         "prices": [
-          1800,
-          0,
-          0,
-          0
+          1800.08,
+          2150,
+          2700,
+          3550
         ],
         "step": 0
       },
