@@ -861,47 +861,63 @@ window.VL_DATA = {
       ]
     },
     {
-      "name": "Shockproof phone case",
+      "name": "Samsung s25 ultra",
       "cat": "phones",
       "type": "Phone accessories",
-      "price": 9,
-      "was": 12,
+      "price": 920,
+      "was": 0,
       "inStock": true,
-      "exportMin": 50,
-      "desc": "Sample description. Replace this with the material, quality and what is in the package for your shockproof phone case.",
-      "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
+      "exportMin": 1,
+      "desc": "The Samsung Galaxy S25 Ultra is a  [Highlight start] flagship smartphone featuring a 6.9-inch display, a titanium frame, a built-in S Pen, and the Snapdragon 8 Elite processor [Highlight end] . Released in February 2025, it remains a strong high-end option even alongside newer models like the Galaxy S26 Ultra",
+      "details": "Brand: samsung",
       "art": "case",
       "added": 4,
-      "image": "",
+      "image": "images/p-ph4-mxqo1db2myh.jpg",
       "colors": [
         {
-          "name": "Plum",
-          "hex": "#6b2464",
-          "off": false,
-          "img": 0
-        },
-        {
-          "name": "Emerald",
-          "hex": "#1f6b55",
-          "off": false,
-          "img": 0
-        },
-        {
           "name": "Black",
-          "hex": "#27222a",
+          "hex": "#39383d",
           "off": false,
-          "img": 0
+          "img": 1
         },
         {
-          "name": "Ivory",
-          "hex": "#d9cdb8",
+          "name": "Whitesilver",
+          "hex": "#a2a6b6",
           "off": false,
-          "img": 0
+          "img": 2
+        },
+        {
+          "name": "Gray",
+          "hex": "#a5a1a0",
+          "off": false,
+          "img": 3
         }
       ],
-      "option": null,
+      "option": {
+        "label": "Size",
+        "values": [
+          "12GB+256GB",
+          "12GB+512GB",
+          "16GB+1TR"
+        ],
+        "off": [
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          920,
+          1030,
+          1300
+        ],
+        "step": 0
+      },
       "id": "ph4",
-      "images": []
+      "images": [
+        "images/p-ph4-mxqo1db2myh.jpg",
+        "images/p-ph4-mxqo1dbhzoz.jpg",
+        "images/p-ph4-mxqo1ddg8ej.jpg"
+      ]
     },
     {
       "name": "Flowing maxi dress",
