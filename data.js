@@ -234,6 +234,56 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxqj0xm2",
+      "name": "Iphone 17 pro max",
+      "cat": "phones",
+      "type": "Smartphones",
+      "price": 1550,
+      "was": 0,
+      "inStock": true,
+      "exportMin": 1,
+      "desc": "The Apple iPhone 17 Pro Max is Apple's premium flagship smartphone, introduced in 2025. It combines powerful performance, a professional camera system, a large OLED display, and long battery life.\n\nMain features\n- Performance: A19 Pro chip for demanding games and applications.\n- Photography: Three 48MP cameras with up to 8x optical-quality zoom.\n- Video: 4K Dolby Vision recording.\n- Gaming: 120Hz display and hardware-accelerated ray tracing.\n- Battery: Up to 37 hours of video playback.\n- AI: Apple Intelligence support.\n- Security: Face ID.",
+      "details": "Brand : Iphone",
+      "art": "phone",
+      "added": 34,
+      "image": "images/p-nmxqj0xm2-mxqjftzgukm.jpg",
+      "colors": [
+        {
+          "name": "Orange",
+          "hex": "#f77830",
+          "off": false,
+          "img": 1
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "256 GB",
+          "512 GB",
+          "1 TR",
+          "2 TR"
+        ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          1550,
+          1900,
+          2300,
+          2600
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxqj0xm2-mxqjftzgukm.jpg",
+        "images/p-nmxqj0xm2-mxqjftwebyh.jpg",
+        "images/p-nmxqj0xm2-mxqjftu010m.jpg"
+      ]
+    },
+    {
       "name": "Iphone 18 pro max",
       "cat": "phones",
       "type": "Smartphones",
