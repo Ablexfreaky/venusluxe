@@ -89,10 +89,10 @@
       const o = p.option;
       let option = null;
       if (o && Array.isArray(o.values)) {
-        const step = num(o.step, 0), offs = Array.isArray(o.off) ? o.off : [], all = [];
-        o.values.forEach((v, k) => { v = String(v == null ? "" : v).trim(); if (v && !all.some(x => x.v === v)) all.push({ v, off: offs[k] === true }); });
+        const step = num(o.step, 0), offs = Array.isArray(o.off) ? o.off : [], prs = Array.isArray(o.prices) ? o.prices : [], all = [];
+        o.values.forEach((v, k) => { v = String(v == null ? "" : v).trim(); if (v && !all.some(x => x.v === v)) all.push({ v, off: offs[k] === true, pr: Math.max(0, num(prs[k], 0)) }); });
         const on = all.filter(x => !x.off);
-        if (on.length) option = { label: String(o.label || "Option"), values: on.map(x => x.v), step, extra: Object.fromEntries(all.map((x, k) => [x.v, k * step])) };
+        if (on.length) option = { label: String(o.label || "Option"), values: on.map(x => x.v), step, extra: Object.fromEntries(all.map((x, k) => [x.v, k * step])), fixed: Object.fromEntries(all.filter(x => x.pr > 0).map(x => [x.v, x.pr])) };
       }
       return {
         id: String(p.id), name: String(p.name || "Untitled"), cat: p.cat, type: String(p.type || ""),
@@ -202,6 +202,7 @@
 
   function unitPrice(p, option) {
     if (!p.option) return p.price;
+    if (p.option.fixed && p.option.fixed[option] > 0) return p.option.fixed[option];
     if (p.option.extra) return p.price + (p.option.extra[option] || 0);
     const i = Math.max(0, p.option.values.indexOf(option));
     return p.price + i * (p.option.step || 0);

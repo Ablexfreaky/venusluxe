@@ -183,8 +183,8 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
 .rowx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .rowx input[type=color]{width:46px;height:46px;padding:2px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .rowx input[type=text]{flex:1 1 140px;width:auto}.rowx select{width:auto;flex:0 1 150px}
-.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.srow{display:flex;gap:8px;align-items:center}.srow input[type=text]{flex:1;min-width:0;width:auto}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.srow{display:flex;gap:8px;align-items:center}.srow input[type=text]{flex:1;min-width:0;width:auto}.srow input[type=number]{flex:0 0 92px;min-width:0;width:92px}
 </style>
 </head>
 <body>
@@ -547,12 +547,12 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
         ${p.colors.length < 12 ? `<button type="button" class="btn alt" data-act="col-add" data-id="${id}">+ Add colour</button>` : ""}
       </section>
       <section class="card"><h2>Sizes or options</h2>
-        <p class="small muted">Up to 10, for example shoe sizes, clothes sizes, hair length or phone storage. Leave a box empty if you do not need it. Switch one off to hide it from customers.</p>
+        <p class="small muted">Up to 10, for example shoe sizes, clothes sizes, hair length or phone storage. Leave a box empty if you do not need it. Switch one off to hide it from customers. Type a price next to an option to give it its own price. Leave the price empty to use the product price plus the step below.</p>
         <div class="two">
           ${field("Name of this option", `<input type="text" data-opt="${id}:label" value="${esc(p.option ? p.option.label : "Size")}" maxlength="30" placeholder="Size">`)}
           ${field("Price added for each next option", `<span class="money"><span aria-hidden="true">${sym()}</span><input type="number" inputmode="decimal" min="0" step="0.01" data-opt="${id}:step" value="${esc(p.option ? p.option.step : 0)}"></span>`, "", "0 means every option costs the same.")}
         </div>
-        <div class="sizes">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<div class="srow"><input type="text" maxlength="14" data-opt="${id}:v:${k}" value="${esc(p.option && p.option.values[k] ? p.option.values[k] : "")}" placeholder="Option ${k + 1}" aria-label="Option ${k + 1}"><label class="switch"><input type="checkbox" data-opt="${id}:on:${k}"${p.option && p.option.off && p.option.off[k] ? "" : " checked"} aria-label="Show option ${k + 1}"><span class="track"></span></label></div>`).join("")}</div>
+        <div class="sizes">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<div class="srow"><input type="text" maxlength="14" data-opt="${id}:v:${k}" value="${esc(p.option && p.option.values[k] ? p.option.values[k] : "")}" placeholder="Option ${k + 1}" aria-label="Option ${k + 1}"><input type="number" inputmode="decimal" min="0" step="0.01" data-opt="${id}:pr:${k}" value="${p.option && p.option.prices && p.option.prices[k] ? esc(p.option.prices[k]) : ""}" placeholder="Price" aria-label="Price of option ${k + 1}"><label class="switch"><input type="checkbox" data-opt="${id}:on:${k}"${p.option && p.option.off && p.option.off[k] ? "" : " checked"} aria-label="Show option ${k + 1}"><span class="track"></span></label></div>`).join("")}</div>
       </section>
       <section class="card"><h2>Text</h2>
         ${field("Description", `<textarea data-p="${id}" data-f="desc" maxlength="1500">${esc(p.desc)}</textarea>`, "", "What it is made of, quality, what comes in the package.")}
@@ -774,9 +774,9 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
       p.colors = (p.colors || []).map(c => ({ name: String(c.name || "").trim(), hex: /^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#6b2464", off: !!c.off, img: Math.max(0, Math.min(p.images.length, Math.round(Number(c.img) || 0))) })).filter(c => c.name);
       if (!p.colors.length) p.colors = [{ name: "Standard", hex: "#6b2464", off: false, img: 0 }];
       if (p.option) {
-        const seen = new Set(), vals = [], offs = [];
-        (p.option.values || []).forEach((v, k) => { v = String(v || "").trim(); if (!v || seen.has(v)) return; seen.add(v); vals.push(v); offs.push(!!(p.option.off || [])[k]); });
-        p.option = vals.length ? { label: String(p.option.label || "").trim() || "Size", values: vals, off: offs, step: Math.max(0, round2(p.option.step || 0)) } : null;
+        const seen = new Set(), vals = [], offs = [], prs = [];
+        (p.option.values || []).forEach((v, k) => { v = String(v || "").trim(); if (!v || seen.has(v)) return; seen.add(v); vals.push(v); offs.push(!!(p.option.off || [])[k]); prs.push(Math.max(0, round2(Number((p.option.prices || [])[k]) || 0))); });
+        p.option = vals.length ? { label: String(p.option.label || "").trim() || "Size", values: vals, off: offs, prices: prs, step: Math.max(0, round2(p.option.step || 0)) } : null;
       }
       const cat = catOf(p.cat);
       if (cat && p.type && !cat.types.includes(p.type)) cat.types.push(p.type);
@@ -841,8 +841,8 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   function syncMain(p) { p.image = (p.images && p.images[0]) || ""; }
   function optOf(p) {
     if (!p.option) p.option = { label: "Size", values: [], off: [], step: 0 };
-    const o = p.option; o.values = o.values || []; o.off = o.off || [];
-    for (let k = 0; k < 10; k++) { if (o.values[k] === undefined) o.values[k] = ""; if (o.off[k] === undefined) o.off[k] = false; }
+    const o = p.option; o.values = o.values || []; o.off = o.off || []; o.prices = o.prices || [];
+    for (let k = 0; k < 10; k++) { if (o.values[k] === undefined) o.values[k] = ""; if (o.off[k] === undefined) o.off[k] = false; if (o.prices[k] === undefined) o.prices[k] = 0; }
     return o;
   }
   async function uploadGallery(el) {
@@ -870,7 +870,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     } else if (d.opt) {
       const q = d.opt.split(":"), p = findP(q[0]); if (!p) return;
       const o = optOf(p);
-      if (q[1] === "label") o.label = el.value; else if (q[1] === "step") o.step = Number(el.value) || 0; else if (q[1] === "v") o.values[Number(q[2])] = el.value;
+      if (q[1] === "label") o.label = el.value; else if (q[1] === "step") o.step = Number(el.value) || 0; else if (q[1] === "v") o.values[Number(q[2])] = el.value; else if (q[1] === "pr") o.prices[Number(q[2])] = Math.max(0, Number(el.value) || 0);
       updateBar();
     }
   });
