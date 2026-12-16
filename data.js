@@ -1422,56 +1422,48 @@ window.VL_DATA = {
       "images": []
     },
     {
-      "name": "14 inch laptop",
+      "name": "HP 860 G11 ultra5",
       "cat": "electronics",
       "type": "Computers",
-      "price": 420,
+      "price": 930,
       "was": 0,
       "inStock": true,
-      "exportMin": 3,
-      "desc": "Sample description. Replace this with the material, quality and what is in the package for your 14 inch laptop.",
-      "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
+      "exportMin": 1,
+      "desc": "The HP EliteBook 860 G11 is a premium 16-inch business laptop designed for professional work, multitasking, productivity, and AI-assisted computing.\nKey specifications\nFeature\tSpecifications\nProcessor\tIntel Core Ultra 5\nCPU options\t125H, 135H, 125U, 135U\nDisplay\t16-inch\nResolution\tUp to 2.8K OLED\nRAM\tDDR5 5600MHz\nMaximum RAM\t64GB\nStorage\t256GB–2TB SSD\nGraphics\tIntel Arc / Intel Graphics\nWi-Fi\tWi-Fi 6E\nBluetooth\t5.3\nOperating system\tWindows 11\nWeight\tStarting around 1.73kg",
+      "details": "Brand: HP",
       "art": "laptop",
       "added": 26,
-      "image": "",
+      "image": "images/p-el3-mxqomfoz0um.jpg",
       "colors": [
         {
-          "name": "Midnight",
-          "hex": "#23233a",
-          "off": false,
-          "img": 0
-        },
-        {
-          "name": "Violet",
-          "hex": "#6d4a9c",
-          "off": false,
-          "img": 0
-        },
-        {
           "name": "Silver",
-          "hex": "#a9adb8",
+          "hex": "#b1b1b9",
           "off": false,
-          "img": 0
+          "img": 1
         }
       ],
       "option": {
         "label": "Memory",
         "values": [
-          "8 GB",
+          "16G+512GB",
           "16 GB"
         ],
         "off": [
           false,
-          false
+          true
         ],
         "prices": [
-          0,
+          930,
           0
         ],
-        "step": 70
+        "step": 0
       },
       "id": "el3",
-      "images": []
+      "images": [
+        "images/p-el3-mxqomfoz0um.jpg",
+        "images/p-el3-mxqomfooar3.jpg",
+        "images/p-el3-mxqomfobhnb.jpg"
+      ]
     },
     {
       "name": "43 inch smart TV",
