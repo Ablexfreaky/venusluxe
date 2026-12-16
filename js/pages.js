@@ -417,7 +417,80 @@
         ${reg ? field("phone", "Phone number", v.phone || "", 'type="tel" autocomplete="tel"', errors) + selectField("country", "Country", v.country || "", CFG.countries, "Choose a country", errors) : ""}
         ${pw("password", "Password", reg ? "new-password" : "current-password")}
         ${reg ? `<div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="small muted" id="meterText">At least 8 characters.</p>${pw("confirm", "Repeat password", "new-password")}
-          <label class="check"><input type="checkbox" name="agree"> I agree to the <span class="placeholder">terms (add yours)</span></label>${errors.agree ? `<p class="err">${errors.agree}</p>` : ""}` : `<button type="button" class="link-btn" data-action="forgot">Forgot password?</button>`}
+          <label class="check"><input type="checkbox" name="agree"> I agree to the <span class="placeholder">terms (# VenusLuxe – Terms & Conditions
+
+**Last Updated: December 17, 2026**
+
+## 1. Introduction
+Welcome to VenusLuxe. By accessing or using our website, you agree to these Terms & Conditions. Please read them carefully before using our services.
+
+VenusLuxe is an online shopping platform offering products across multiple categories, including electronics, fashion, beauty, home appliances, mobile devices, and accessories.
+
+## 2. Website Usage
+- You must provide accurate information when creating an account or placing an order.
+- You must not use our website for illegal activities.
+- You must not attempt to damage, hack, or disrupt our website.
+- We reserve the right to restrict accounts involved in fraudulent or abusive activities.
+
+## 3. Products and Pricing
+- Product descriptions, images, specifications, and prices are provided for customer information.
+- Product availability and prices may change without prior notice.
+- We aim to provide accurate product information but cannot guarantee that every image or description is an exact representation.
+- Orders are subject to availability and confirmation.
+
+## 4. Orders and Purchases
+- Adding products to your cart does not guarantee availability or reserve the products.
+- An order is confirmed only after VenusLuxe provides confirmation.
+- We reserve the right to reject or cancel orders in cases of pricing errors, stock shortages, or suspected fraudulent activity.
+
+## 5. Payments
+- Payment arrangements will be communicated through official VenusLuxe channels.
+- Customers should only make payments using officially confirmed payment instructions.
+- Never send payments to unauthorized individuals claiming to represent VenusLuxe.
+
+## 6. Shipping and Delivery
+- Delivery times depend on product availability, destination, and shipping arrangements.
+- International customers may be responsible for customs duties, taxes, and import fees.
+- Customers must provide accurate delivery information.
+- VenusLuxe is not responsible for delays caused by customs authorities, shipping companies, or circumstances beyond our reasonable control.
+
+## 7. Returns and Refunds
+- Return and refund requests must be submitted through official VenusLuxe communication channels.
+- Products must meet the applicable return conditions.
+- Damaged, defective, or incorrect products should be reported as soon as possible after receipt.
+- Refund eligibility and processing will be assessed according to the applicable return policy and consumer protection laws.
+
+## 8. Customer Accounts
+- You are responsible for maintaining the confidentiality of your account credentials.
+- You are responsible for activities conducted through your account.
+- VenusLuxe reserves the right to suspend accounts involved in fraudulent or unauthorized activities.
+
+## 9. Privacy and Personal Information
+We respect customer privacy. Personal information may be used to:
+- Process customer enquiries and orders.
+- Communicate order updates.
+- Improve our website and services.
+- Support customer service.
+
+Personal information will be handled according to our Privacy Policy and applicable data protection laws.
+
+## 10. Intellectual Property
+All VenusLuxe branding, logos, website content, and original materials are protected by applicable intellectual property laws. Unauthorized copying, distribution, or commercial use is prohibited.
+
+## 11. Limitation of Liability
+VenusLuxe will not be responsible for indirect losses resulting from website interruptions, third-party service failures, or circumstances beyond our reasonable control, subject to applicable law.
+
+Nothing in these terms excludes rights or liabilities that cannot legally be excluded.
+
+## 12. Changes to These Terms
+VenusLuxe reserves the right to update these Terms & Conditions when necessary. Updated terms will be published on this website.
+
+## 13. Contact Information
+For questions, complaints, orders, or other enquiries, please contact us through the official VenusLuxe website communication channels.
+
+**Thank you for choosing VenusLuxe.**
+
+Your shopping experience matters to us.)</span></label>${errors.agree ? `<p class="err">${errors.agree}</p>` : ""}` : `<button type="button" class="link-btn" data-action="forgot">Forgot password?</button>`}
         <button class="btn block" type="submit">${reg ? "Create account" : "Sign in"}</button>
       </form>
     </div></div>`;
