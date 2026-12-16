@@ -348,7 +348,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     if (e.status === 401) return "GitHub did not accept the token. It may be copied wrongly or may have expired. Make a new token and connect again.";
     if (e.status === 403) return /rate limit/i.test(e.message) ? "GitHub says there were too many requests. Wait a few minutes and try again." : "This token is not allowed to change the repository. When you create the token, choose this repository and set Contents to Read and write.";
     if (e.status === 404) return "GitHub cannot find this repository, or the token has no access to it. Check the name and the token's repository access.";
-    if (e.status === 409 || e.status === 422) return "The shop file on GitHub was changed after you opened the editor, maybe from another phone or computer. Reload this page to get the latest version, then repeat your last edits.";
+    if (e.status === 409 || e.status === 422) return "GitHub refused the save (" + e.message + "). If the shop file was changed from another phone or computer, reload this page to get the latest version, then repeat your last edits. Your photos are not lost if you reload before closing the tab.";
     return "GitHub said: " + e.message;
   }
 
@@ -414,6 +414,7 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
     if (found.file.content) text = fromB64(found.file.content);
     else text = await (await gh("GET", fileUrl(found.dataPath), null, "application/vnd.github.raw+json")).text();
     data = normalize(parseData(text));
+    try { prepareForSave(); } catch (e) { /* keep data as loaded */ }
     setBaseline();
     pending.clear();
   }
@@ -783,7 +784,25 @@ details.order[open] > summary { border-bottom: 1px solid var(--line); }
   }
   const usedImages = () => new Set([].concat(data.products.map(p => p.image), ...data.products.map(p => p.images || []), data.settings.banners.map(b => b.image), data.categories.map(c => c.image)).filter(Boolean));
   const serialize = () => "/* VenusLuxe shop data. Written by the shop editor (admin.html).\n   You can also edit it by hand, but keep the structure the same. */\nwindow.VL_DATA = " + JSON.stringify(data, null, 2) + ";\n";
-  const putFile = (path, b64, message, sha) => gh("PUT", `/repos/${conn.owner}/${conn.repo}/contents/${encPath(path)}`, Object.assign({ message, content: b64, branch: conn.branch }, sha ? { sha } : {}));
+  const putRaw = (path, b64, message, sha) => gh("PUT", `/repos/${conn.owner}/${conn.repo}/contents/${encPath(path)}`, Object.assign({ message, content: b64, branch: conn.branch }, sha ? { sha } : {}));
+  async function putFile(path, b64, message, sha) {
+    try { return await putRaw(path, b64, message, sha); }
+    catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e;
+      let cur;
+      try { cur = await gh("GET", fileUrl(path, "&t=" + Date.now())); } catch (e2) { if (e2.status === 404) throw e; throw e2; }
+      if (path === conn.dataPath) {
+        // only retry when nobody else changed the shop data since this page loaded
+        let remote = null;
+        try { remote = cur.content ? fromB64(cur.content) : await (await gh("GET", fileUrl(path), null, "application/vnd.github.raw+json")).text(); } catch (e3) { throw e; }
+        let same = false;
+        try { const key = d => JSON.stringify(d.products.map(x => [x.id, x.name, x.price])); same = key(normalize(parseData(remote))) === key(baseObj); } catch (e4) { same = false; }
+        if (!same) throw e;
+      }
+      conn.sha = path === conn.dataPath ? cur.sha : conn.sha;
+      return putRaw(path, b64, message, cur.sha);
+    }
+  }
 
   async function publish() {
     if (busy) return;
