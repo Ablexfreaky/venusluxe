@@ -11,7 +11,7 @@ window.VL_DATA = {
     "topStrip": "One seller. Export enquiries answered by the owner.",
     "footerText": "Your trusted one-stop shop for human hair, phones, fashion, beauty and electronics. Quality products, honest prices and direct answers from the owner, for customers at home and buyers abroad.",
     "rates": {
-      "ETB": 155,
+      "ETB": 190,
       "CNY": 7.2
     },
     "contact": {
