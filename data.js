@@ -15,11 +15,11 @@ window.VL_DATA = {
       "CNY": 6.3
     },
     "contact": {
-      "whatsapp": "",
+      "whatsapp": "8613522872484",
       "telegram": "",
-      "email": "",
-      "phone": "",
-      "location": ""
+      "email": "selamawitbruk16@gmail.com",
+      "phone": "+8613522872484",
+      "location": "China, Guangzhou"
     },
     "banners": [
       {
