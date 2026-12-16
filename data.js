@@ -234,6 +234,47 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxqoxvjf",
+      "name": "HP 15S   R5-5500G",
+      "cat": "human-hair",
+      "type": "Wigs",
+      "price": 530,
+      "was": 0,
+      "inStock": true,
+      "exportMin": 10,
+      "desc": "The HP 15s is an affordable everyday laptop powered by AMD Ryzen 5, suitable for office work, programming, studying, and multitasking.\nKey specifications\nFeature\tSpecifications\nProcessor\tAMD Ryzen 5 5500U\nCores / Threads\t6 / 12\nMax speed\t4.0 GHz\nDisplay\t15.6-inch FHD\nGraphics\tAMD Radeon Vega 7\nRAM\t8GB / 16GB DDR4\nStorage\t256GB / 512GB SSD\nOperating system\tWindows 10 / 11\nWeight\tApproximately 1.69 kg",
+      "details": "Brand: hp",
+      "art": "wig",
+      "added": 35,
+      "image": "images/p-nmxqoxvjf-mxqoyxyvtkm.jpg",
+      "colors": [
+        {
+          "name": "Standard",
+          "hex": "#ffffff",
+          "off": true,
+          "img": 0
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "16GB+512GB"
+        ],
+        "off": [
+          false
+        ],
+        "prices": [
+          530
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxqoxvjf-mxqoyxyvtkm.jpg",
+        "images/p-nmxqoxvjf-mxqoyxxrtyb.jpg",
+        "images/p-nmxqoxvjf-mxqoyxzu7yw.jpg"
+      ]
+    },
+    {
       "id": "nmxqj0xm2",
       "name": "Iphone 17 pro max",
       "cat": "phones",
