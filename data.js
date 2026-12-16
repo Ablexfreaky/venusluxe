@@ -4,16 +4,16 @@ window.VL_DATA = {
   "version": 1,
   "settings": {
     "currencySymbol": "$",
+    "sampleMode": true,
+    "phoneLogin": false,
+    "liveRates": true,
+    "showAllCurrencies": true,
+    "topStrip": "One seller. Export enquiries answered by the owner.",
+    "footerText": "Your trusted one-stop shop for human hair, phones, fashion, beauty and electronics. Quality products, honest prices and direct answers from the owner, for customers at home and buyers abroad.",
     "rates": {
       "ETB": 155,
       "CNY": 7.2
     },
-    "liveRates": true,
-    "showAllCurrencies": true,
-    "sampleMode": true,
-    "phoneLogin": false,
-    "topStrip": "One seller. Export enquiries answered by the owner.",
-    "footerText": "Your trusted one-stop shop for human hair, phones, fashion, beauty and electronics. Quality products, honest prices and direct answers from the owner, for customers at home and buyers abroad.",
     "contact": {
       "whatsapp": "",
       "telegram": "",
@@ -234,7 +234,6 @@ window.VL_DATA = {
   ],
   "products": [
     {
-      "id": "hh1",
       "name": "Body wave lace front wig",
       "cat": "human-hair",
       "type": "Wigs",
@@ -250,19 +249,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Natural black",
-          "hex": "#231a1c"
+          "hex": "#231a1c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Dark brown",
-          "hex": "#4a2c20"
+          "hex": "#4a2c20",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Honey blonde",
-          "hex": "#b9823f"
+          "hex": "#b9823f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Burgundy",
-          "hex": "#6d1f31"
+          "hex": "#6d1f31",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -273,11 +280,20 @@ window.VL_DATA = {
           "20 in",
           "24 in"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 18
-      }
+      },
+      "id": "hh1",
+      "images": [
+        "images/982ef85d7fc96b3b4480ca660ed40519.jpg"
+      ]
     },
     {
-      "id": "hh2",
       "name": "Straight hair bundles, set of 3",
       "cat": "human-hair",
       "type": "Bundles",
@@ -293,19 +309,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Natural black",
-          "hex": "#231a1c"
+          "hex": "#231a1c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Dark brown",
-          "hex": "#4a2c20"
+          "hex": "#4a2c20",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Honey blonde",
-          "hex": "#b9823f"
+          "hex": "#b9823f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Burgundy",
-          "hex": "#6d1f31"
+          "hex": "#6d1f31",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -316,17 +340,26 @@ window.VL_DATA = {
           "20 in",
           "24 in"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 18
-      }
+      },
+      "id": "hh2",
+      "images": [
+        "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg"
+      ]
     },
     {
-      "id": "hh3",
       "name": "Deep curly bob wig",
       "cat": "human-hair",
       "type": "Wigs",
       "price": 110,
       "was": 0,
-      "inStock": true,
+      "inStock": false,
       "exportMin": 5,
       "desc": "Sample description. Replace this with the material, quality and what is in the package for your deep curly bob wig.",
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
@@ -336,19 +369,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Natural black",
-          "hex": "#231a1c"
+          "hex": "#231a1c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Dark brown",
-          "hex": "#4a2c20"
+          "hex": "#4a2c20",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Honey blonde",
-          "hex": "#b9823f"
+          "hex": "#b9823f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Burgundy",
-          "hex": "#6d1f31"
+          "hex": "#6d1f31",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -359,11 +400,20 @@ window.VL_DATA = {
           "20 in",
           "24 in"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 18
-      }
+      },
+      "id": "hh3",
+      "images": [
+        "images/de5018227abbe6321156f30d4d89da80.jpg"
+      ]
     },
     {
-      "id": "hh4",
       "name": "4x4 lace closure",
       "cat": "human-hair",
       "type": "Closures",
@@ -379,19 +429,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Natural black",
-          "hex": "#231a1c"
+          "hex": "#231a1c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Dark brown",
-          "hex": "#4a2c20"
+          "hex": "#4a2c20",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Honey blonde",
-          "hex": "#b9823f"
+          "hex": "#b9823f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Burgundy",
-          "hex": "#6d1f31"
+          "hex": "#6d1f31",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -402,11 +460,20 @@ window.VL_DATA = {
           "20 in",
           "24 in"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 18
-      }
+      },
+      "id": "hh4",
+      "images": [
+        "images/2ecc5ce3ebf5e6a6dcfce2b6cbd238de.jpg"
+      ]
     },
     {
-      "id": "hh5",
       "name": "Clip-in hair extensions",
       "cat": "human-hair",
       "type": "Extensions",
@@ -422,19 +489,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Natural black",
-          "hex": "#231a1c"
+          "hex": "#231a1c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Dark brown",
-          "hex": "#4a2c20"
+          "hex": "#4a2c20",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Honey blonde",
-          "hex": "#b9823f"
+          "hex": "#b9823f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Burgundy",
-          "hex": "#6d1f31"
+          "hex": "#6d1f31",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -445,11 +520,20 @@ window.VL_DATA = {
           "20 in",
           "24 in"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 18
-      }
+      },
+      "id": "hh5",
+      "images": [
+        "images/3f8fcd6cfa32cae9a24affcd8196b7b1.jpg"
+      ]
     },
     {
-      "id": "ph1",
       "name": "6.7 inch 5G smartphone",
       "cat": "phones",
       "type": "Smartphones",
@@ -465,15 +549,21 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -483,11 +573,19 @@ window.VL_DATA = {
           "128 GB",
           "256 GB"
         ],
+        "off": [
+          false,
+          false,
+          false
+        ],
         "step": 35
-      }
+      },
+      "id": "ph1",
+      "images": [
+        "images/iphone 17 rpo max orange.jpg"
+      ]
     },
     {
-      "id": "ph2",
       "name": "6.1 inch compact smartphone",
       "cat": "phones",
       "type": "Smartphones",
@@ -503,15 +601,21 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -521,11 +625,19 @@ window.VL_DATA = {
           "128 GB",
           "256 GB"
         ],
+        "off": [
+          false,
+          false,
+          false
+        ],
         "step": 35
-      }
+      },
+      "id": "ph2",
+      "images": [
+        "images/Apple iPhone 16 Pro Max Black .jpg"
+      ]
     },
     {
-      "id": "ph3",
       "name": "Dual SIM button phone",
       "cat": "phones",
       "type": "Basic phones",
@@ -541,21 +653,30 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "ph3",
+      "images": [
+        "images/iPhone 16 Pro Max grey.jpg"
+      ]
     },
     {
-      "id": "ph4",
       "name": "Shockproof phone case",
       "cat": "phones",
       "type": "Phone accessories",
@@ -571,25 +692,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "ph4",
+      "images": []
     },
     {
-      "id": "cl1",
       "name": "Flowing maxi dress",
       "cat": "clothing",
       "type": "Women",
@@ -605,19 +735,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -628,11 +766,18 @@ window.VL_DATA = {
           "L",
           "XL"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "cl1",
+      "images": []
     },
     {
-      "id": "cl2",
       "name": "Cotton oxford shirt",
       "cat": "clothing",
       "type": "Men",
@@ -648,19 +793,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -671,11 +824,18 @@ window.VL_DATA = {
           "L",
           "XL"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "cl2",
+      "images": []
     },
     {
-      "id": "cl3",
       "name": "Heavyweight pullover hoodie",
       "cat": "clothing",
       "type": "Unisex",
@@ -691,19 +851,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -714,11 +882,18 @@ window.VL_DATA = {
           "L",
           "XL"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "cl3",
+      "images": []
     },
     {
-      "id": "cl4",
       "name": "Embroidered occasion dress",
       "cat": "clothing",
       "type": "Women",
@@ -734,19 +909,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -757,11 +940,18 @@ window.VL_DATA = {
           "L",
           "XL"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "cl4",
+      "images": []
     },
     {
-      "id": "mk1",
       "name": "Velvet matte lipstick",
       "cat": "makeup",
       "type": "Lips",
@@ -777,25 +967,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Ruby",
-          "hex": "#b01e3c"
+          "hex": "#b01e3c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Rose",
-          "hex": "#d4637f"
+          "hex": "#d4637f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Nude",
-          "hex": "#b97861"
+          "hex": "#b97861",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Berry",
-          "hex": "#7c2151"
+          "hex": "#7c2151",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk1",
+      "images": []
     },
     {
-      "id": "mk2",
       "name": "12 shade eyeshadow palette",
       "cat": "makeup",
       "type": "Eyes",
@@ -811,25 +1010,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Ruby",
-          "hex": "#b01e3c"
+          "hex": "#b01e3c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Rose",
-          "hex": "#d4637f"
+          "hex": "#d4637f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Nude",
-          "hex": "#b97861"
+          "hex": "#b97861",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Berry",
-          "hex": "#7c2151"
+          "hex": "#7c2151",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk2",
+      "images": []
     },
     {
-      "id": "mk3",
       "name": "Long-wear liquid foundation",
       "cat": "makeup",
       "type": "Face",
@@ -845,25 +1053,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Light",
-          "hex": "#e6bd9c"
+          "hex": "#e6bd9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Medium",
-          "hex": "#c68a62"
+          "hex": "#c68a62",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Tan",
-          "hex": "#9c6442"
+          "hex": "#9c6442",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Deep",
-          "hex": "#6a3f2b"
+          "hex": "#6a3f2b",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk3",
+      "images": []
     },
     {
-      "id": "mk4",
       "name": "Makeup brush set, 8 pieces",
       "cat": "makeup",
       "type": "Tools",
@@ -879,25 +1096,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "mk4",
+      "images": []
     },
     {
-      "id": "el1",
       "name": "Wireless over-ear headphones",
       "cat": "electronics",
       "type": "Audio",
@@ -913,21 +1139,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el1",
+      "images": []
     },
     {
-      "id": "el2",
       "name": "True wireless earbuds",
       "cat": "electronics",
       "type": "Audio",
@@ -943,21 +1176,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el2",
+      "images": []
     },
     {
-      "id": "el3",
       "name": "14 inch laptop",
       "cat": "electronics",
       "type": "Computers",
@@ -973,15 +1213,21 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -990,11 +1236,16 @@ window.VL_DATA = {
           "8 GB",
           "16 GB"
         ],
+        "off": [
+          false,
+          false
+        ],
         "step": 70
-      }
+      },
+      "id": "el3",
+      "images": []
     },
     {
-      "id": "el4",
       "name": "43 inch smart TV",
       "cat": "electronics",
       "type": "TV and video",
@@ -1010,21 +1261,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el4",
+      "images": []
     },
     {
-      "id": "el5",
       "name": "20000 mAh power bank",
       "cat": "electronics",
       "type": "Power",
@@ -1040,21 +1298,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el5",
+      "images": []
     },
     {
-      "id": "el6",
       "name": "Portable Bluetooth speaker",
       "cat": "electronics",
       "type": "Audio",
@@ -1070,21 +1335,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Midnight",
-          "hex": "#23233a"
+          "hex": "#23233a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Violet",
-          "hex": "#6d4a9c"
+          "hex": "#6d4a9c",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver",
-          "hex": "#a9adb8"
+          "hex": "#a9adb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "el6",
+      "images": []
     },
     {
-      "id": "sh1",
       "name": "Everyday running sneakers",
       "cat": "shoes",
       "type": "Sneakers",
@@ -1100,19 +1372,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -1126,11 +1406,21 @@ window.VL_DATA = {
           "42",
           "43"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "sh1",
+      "images": []
     },
     {
-      "id": "sh2",
       "name": "Pointed block heels",
       "cat": "shoes",
       "type": "Heels",
@@ -1146,19 +1436,27 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
       "option": {
@@ -1172,11 +1470,21 @@ window.VL_DATA = {
           "42",
           "43"
         ],
+        "off": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
         "step": 0
-      }
+      },
+      "id": "sh2",
+      "images": []
     },
     {
-      "id": "bg1",
       "name": "Structured leather-look handbag",
       "cat": "bags",
       "type": "Handbags",
@@ -1192,25 +1500,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "bg1",
+      "images": []
     },
     {
-      "id": "bg2",
       "name": "Laptop backpack",
       "cat": "bags",
       "type": "Backpacks",
@@ -1226,25 +1543,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "bg2",
+      "images": []
     },
     {
-      "id": "jw1",
       "name": "Layered pendant necklace",
       "cat": "jewelry",
       "type": "Jewelry",
@@ -1260,21 +1586,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Gold tone",
-          "hex": "#c9972f"
+          "hex": "#c9972f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver tone",
-          "hex": "#9da3ae"
+          "hex": "#9da3ae",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Rose tone",
-          "hex": "#c47f6e"
+          "hex": "#c47f6e",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw1",
+      "images": []
     },
     {
-      "id": "jw2",
       "name": "Classic dial wristwatch",
       "cat": "jewelry",
       "type": "Watches",
@@ -1290,21 +1623,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Gold tone",
-          "hex": "#c9972f"
+          "hex": "#c9972f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver tone",
-          "hex": "#9da3ae"
+          "hex": "#9da3ae",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Rose tone",
-          "hex": "#c47f6e"
+          "hex": "#c47f6e",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw2",
+      "images": []
     },
     {
-      "id": "jw3",
       "name": "Drop earrings",
       "cat": "jewelry",
       "type": "Jewelry",
@@ -1320,21 +1660,28 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Gold tone",
-          "hex": "#c9972f"
+          "hex": "#c9972f",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Silver tone",
-          "hex": "#9da3ae"
+          "hex": "#9da3ae",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Rose tone",
-          "hex": "#c47f6e"
+          "hex": "#c47f6e",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "jw3",
+      "images": []
     },
     {
-      "id": "hm1",
       "name": "Ceramic table lamp",
       "cat": "home",
       "type": "Lighting",
@@ -1350,25 +1697,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm1",
+      "images": []
     },
     {
-      "id": "hm2",
       "name": "Non-stick cooking pot set",
       "cat": "home",
       "type": "Kitchen",
@@ -1384,25 +1740,34 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm2",
+      "images": []
     },
     {
-      "id": "hm3",
       "name": "Soft fleece blanket",
       "cat": "home",
       "type": "Bedding",
@@ -1418,22 +1783,32 @@ window.VL_DATA = {
       "colors": [
         {
           "name": "Plum",
-          "hex": "#6b2464"
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Emerald",
-          "hex": "#1f6b55"
+          "hex": "#1f6b55",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Black",
-          "hex": "#27222a"
+          "hex": "#27222a",
+          "off": false,
+          "img": 0
         },
         {
           "name": "Ivory",
-          "hex": "#d9cdb8"
+          "hex": "#d9cdb8",
+          "off": false,
+          "img": 0
         }
       ],
-      "option": null
+      "option": null,
+      "id": "hm3",
+      "images": []
     }
   ]
 };
