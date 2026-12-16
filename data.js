@@ -1433,13 +1433,13 @@ window.VL_DATA = {
       "details": "Brand: HP",
       "art": "laptop",
       "added": 26,
-      "image": "images/p-el3-mxqomfoz0um.jpg",
+      "image": "images/p-el3-mxqovm4twop.jpg",
       "colors": [
         {
           "name": "Silver",
           "hex": "#b1b1b9",
           "off": false,
-          "img": 1
+          "img": 0
         }
       ],
       "option": {
@@ -1460,9 +1460,9 @@ window.VL_DATA = {
       },
       "id": "el3",
       "images": [
-        "images/p-el3-mxqomfoz0um.jpg",
-        "images/p-el3-mxqomfooar3.jpg",
-        "images/p-el3-mxqomfobhnb.jpg"
+        "images/p-el3-mxqovm4twop.jpg",
+        "images/p-el3-mxqovm3uj2k.jpg",
+        "images/p-el3-mxqovm5t3ne.jpg"
       ]
     },
     {
