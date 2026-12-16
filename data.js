@@ -234,6 +234,62 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxqgfim0",
+      "name": "Iphone 18 pro max",
+      "cat": "phones",
+      "type": "Smartphones",
+      "price": 1600,
+      "was": 1650,
+      "inStock": true,
+      "exportMin": 1,
+      "desc": "The Apple iPhone 18 Pro Max delivers a premium smartphone experience with an elegant design, powerful performance, advanced camera technology, and an immersive display. Designed for users who demand exceptional performance, beautiful photography, and a smooth everyday experience.\n\nKey Features\n\n- Premium Design: Elegant, modern, and luxurious finish.\n- Display: Large immersive display for entertainment and gaming.\n- Performance: Powerful Apple processor for smooth multitasking.\n- Camera: Advanced camera system for stunning photos and videos.\n- Battery: Designed for reliable all-day use.\n- Operating System: Apple iOS with a smooth and secure experience.\n- Connectivity: Modern wireless connectivity and 5G support.",
+      "details": "Brand: Iphone",
+      "art": "phone",
+      "added": 33,
+      "image": "images/p-nmxqgfim0-mxqgfqke282.jpg",
+      "colors": [
+        {
+          "name": "deep wine",
+          "hex": "#610f20",
+          "off": false,
+          "img": 1
+        },
+        {
+          "name": "black",
+          "hex": "#000000",
+          "off": false,
+          "img": 2
+        },
+        {
+          "name": "white",
+          "hex": "#ffffff",
+          "off": false,
+          "img": 3
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "256 GB",
+          "512 GB",
+          "1 TR",
+          "2TR"
+        ],
+        "off": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "step": 100
+      },
+      "images": [
+        "images/p-nmxqgfim0-mxqgfqke282.jpg",
+        "images/p-nmxqgfim0-mxqgfqj7kws.jpg",
+        "images/p-nmxqgfim0-mxqgfqlrffp.jpg"
+      ]
+    },
+    {
       "name": "Body wave lace front wig",
       "cat": "human-hair",
       "type": "Wigs",
