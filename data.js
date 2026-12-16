@@ -290,8 +290,7 @@ window.VL_DATA = {
       },
       "id": "hh1",
       "images": [
-        "images/982ef85d7fc96b3b4480ca660ed40519.jpg",
-        "images/p-hh1-mxps6w29rv5.jpg"
+        "images/982ef85d7fc96b3b4480ca660ed40519.jpg"
       ]
     },
     {
