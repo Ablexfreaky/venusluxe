@@ -234,7 +234,6 @@ window.VL_DATA = {
   ],
   "products": [
     {
-      "id": "nmxqgfim0",
       "name": "Iphone 18 pro max",
       "cat": "phones",
       "type": "Smartphones",
@@ -281,8 +280,15 @@ window.VL_DATA = {
           false,
           false
         ],
-        "step": 100
+        "prices": [
+          1800,
+          0,
+          0,
+          0
+        ],
+        "step": 0
       },
+      "id": "nmxqgfim0",
       "images": [
         "images/p-nmxqgfim0-mxqgfqke282.jpg",
         "images/p-nmxqgfim0-mxqgfqj7kws.jpg",
@@ -341,6 +347,12 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
         ],
         "step": 18
       },
@@ -402,6 +414,12 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 18
       },
       "id": "hh2",
@@ -461,6 +479,12 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
         ],
         "step": 18
       },
@@ -522,6 +546,12 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 18
       },
       "id": "hh4",
@@ -582,6 +612,12 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 18
       },
       "id": "hh5",
@@ -633,6 +669,11 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0
         ],
         "step": 35
       },
@@ -687,6 +728,12 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
         ],
         "step": 35
       },
@@ -833,6 +880,12 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 0
       },
       "id": "cl1",
@@ -890,6 +943,12 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
         ],
         "step": 0
       },
@@ -949,6 +1008,12 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 0
       },
       "id": "cl3",
@@ -1006,6 +1071,12 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0
         ],
         "step": 0
       },
@@ -1301,6 +1372,10 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0
+        ],
         "step": 70
       },
       "id": "el3",
@@ -1476,6 +1551,15 @@ window.VL_DATA = {
           false,
           false
         ],
+        "prices": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "step": 0
       },
       "id": "sh1",
@@ -1539,6 +1623,15 @@ window.VL_DATA = {
           false,
           false,
           false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "step": 0
       },
