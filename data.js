@@ -34,14 +34,14 @@ window.VL_DATA = {
         "text": "Smartphones, laptops, audio and power.",
         "button": "Shop phones",
         "link": "#shop-phones",
-        "image": "images/iphone 17 rpo max orange.jpg"
+        "image": "images/b-1-mxq6w94r.jpg"
       },
       {
-        "title": "Buying for another country?",
+        "title": "Buying for another country? Clothes",
         "text": "Talk to the owner about quantity, price and shipping.",
         "button": "Chat with the owner",
         "link": "#chat",
-        "image": "images/Luvme Hair Ready to Go Wigs Store _ No_1 Human Hair Wig Brand.jpg"
+        "image": "images/b-2-mxq7owv5.jpg"
       }
     ]
   },
