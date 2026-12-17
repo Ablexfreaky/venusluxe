@@ -234,17 +234,16 @@ window.VL_DATA = {
   ],
   "products": [
     {
-      "id": "nmxqoxvjf",
       "name": "HP 15S   R5-5500G",
-      "cat": "human-hair",
-      "type": "Wigs",
+      "cat": "electronics",
+      "type": "Computers",
       "price": 530,
       "was": 0,
       "inStock": true,
       "exportMin": 10,
       "desc": "The HP 15s is an affordable everyday laptop powered by AMD Ryzen 5, suitable for office work, programming, studying, and multitasking.\nKey specifications\nFeature\tSpecifications\nProcessor\tAMD Ryzen 5 5500U\nCores / Threads\t6 / 12\nMax speed\t4.0 GHz\nDisplay\t15.6-inch FHD\nGraphics\tAMD Radeon Vega 7\nRAM\t8GB / 16GB DDR4\nStorage\t256GB / 512GB SSD\nOperating system\tWindows 10 / 11\nWeight\tApproximately 1.69 kg",
       "details": "Brand: hp",
-      "art": "wig",
+      "art": "headphones",
       "added": 35,
       "image": "images/p-nmxqoxvjf-mxqoyxyvtkm.jpg",
       "colors": [
@@ -268,6 +267,7 @@ window.VL_DATA = {
         ],
         "step": 0
       },
+      "id": "nmxqoxvjf",
       "images": [
         "images/p-nmxqoxvjf-mxqoyxyvtkm.jpg",
         "images/p-nmxqoxvjf-mxqoyxxrtyb.jpg",
@@ -275,7 +275,6 @@ window.VL_DATA = {
       ]
     },
     {
-      "id": "nmxqj0xm2",
       "name": "Iphone 17 pro max",
       "cat": "phones",
       "type": "Smartphones",
@@ -330,6 +329,7 @@ window.VL_DATA = {
         ],
         "step": 0
       },
+      "id": "nmxqj0xm2",
       "images": [
         "images/p-nmxqj0xm2-mxqjftzgukm.jpg",
         "images/p-nmxqj0xm2-mxqjftwebyh.jpg",
@@ -1026,15 +1026,15 @@ window.VL_DATA = {
     },
     {
       "name": "Cotton oxford shirt",
-      "cat": "clothing",
-      "type": "Men",
+      "cat": "electronics",
+      "type": "Audio",
       "price": 22,
       "was": 0,
       "inStock": true,
       "exportMin": 12,
       "desc": "Sample description. Replace this with the material, quality and what is in the package for your cotton oxford shirt.",
       "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
-      "art": "shirt",
+      "art": "headphones",
       "added": 5,
       "image": "",
       "colors": [
