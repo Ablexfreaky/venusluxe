@@ -150,7 +150,8 @@ window.VL_DATA = {
         "JBL",
         "Hisense",
         "Cameras",
-        "Smart watches"
+        "Smart watches",
+        "computerr"
       ],
       "image": ""
     },
@@ -234,13 +235,53 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxr5wtu5",
+      "name": "HP  860 G11   ultra5",
+      "cat": "electronics",
+      "type": "computerr",
+      "price": 900,
+      "was": 0,
+      "inStock": true,
+      "exportMin": 10,
+      "desc": "HP EliteBook 860 G11 – Core Ultra 5 | 16GB RAM | 512GB SSD\nThe HP EliteBook 860 G11 is a premium business laptop designed for professionals, students, and everyday productivity. Powered by an Intel Core Ultra 5 processor, it delivers excellent performance for multitasking, office work, business applications, and entertainment.\nKey Features\n- Processor: Intel Core Ultra 5\n- RAM: 16GB DDR5\n- Storage: 512GB SSD\n- Display: 16-inch Full HD+ display (configuration dependent)\n- Graphics: Intel integrated graphics\n- Operating System: Windows 11\n- Design: Premium, slim, and professional\n- Connectivity: Wi-Fi, Bluetooth, USB-C, USB-A, HDMI\nWhy Choose This Laptop?\n- Fast and reliable performance.\n- Smooth multitasking.\n- Fast SSD storage.\n- Large display for comfortable working.\n- Ideal for business, programming, studying, and office tasks.",
+      "details": "Brand: HP",
+      "art": "headphones",
+      "added": 36,
+      "image": "images/p-nmxr5wtu5-mxr5ysl2xme.jpg",
+      "colors": [
+        {
+          "name": "Standard",
+          "hex": "#6b2464",
+          "off": true,
+          "img": 0
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "16GB 512GB"
+        ],
+        "off": [
+          false
+        ],
+        "prices": [
+          0
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxr5wtu5-mxr5ysl2xme.jpg",
+        "images/p-nmxr5wtu5-mxr5ysm4vjc.jpg"
+      ]
+    },
+    {
       "name": "HP 15S   R5-5500G",
       "cat": "electronics",
       "type": "Computers",
       "price": 530,
       "was": 0,
       "inStock": true,
-      "exportMin": 10,
+      "exportMin": 1,
       "desc": "The HP 15s is an affordable everyday laptop powered by AMD Ryzen 5, suitable for office work, programming, studying, and multitasking.\nKey specifications\nFeature\tSpecifications\nProcessor\tAMD Ryzen 5 5500U\nCores / Threads\t6 / 12\nMax speed\t4.0 GHz\nDisplay\t15.6-inch FHD\nGraphics\tAMD Radeon Vega 7\nRAM\t8GB / 16GB DDR4\nStorage\t256GB / 512GB SSD\nOperating system\tWindows 10 / 11\nWeight\tApproximately 1.69 kg",
       "details": "Brand: hp",
       "art": "headphones",
