@@ -239,7 +239,7 @@ window.VL_DATA = {
       "name": "Nike Air Force 1",
       "cat": "shoes",
       "type": "Nike",
-      "price": 121,
+      "price": 120.5,
       "was": 130,
       "inStock": true,
       "exportMin": 1,
