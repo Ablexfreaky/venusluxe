@@ -235,6 +235,85 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxusptcz",
+      "name": "Nike Air Jordan 4",
+      "cat": "shoes",
+      "type": "Sneakers",
+      "price": 45,
+      "was": 0,
+      "inStock": true,
+      "exportMin": 1,
+      "desc": "Original Nike Air Jordan 4 Sneakers\n\nExperience iconic sneaker culture with the Nike Air Jordan 4, combining legendary basketball heritage, premium design, and exceptional streetwear style. Designed for both comfort and a bold look, the Jordan 4 is a must-have for sneaker lovers.\n\nKey Features:\n\nIconic Design: Legendary Air Jordan 4 silhouette.\n\nPremium Materials: Durable leather, suede, or synthetic upper depending on the edition.\n\nAir Cushioning: Visible Nike Air unit for cushioned comfort.\n\nSignature Details: Classic mesh panels and distinctive lace support wings.\n\nDurable Outsole: Rubber outsole for reliable traction.\n\nEveryday Style: Perfect for casual wear, streetwear, and sneaker collections.\n\nBrand: Nike / Jordan\nModel: Air Jordan 4\nStyle: Basketball & Lifestyle Sneakers\nSuitable for: Men & Women\n\nStand out with the legendary style of the Air Jordan 4.",
+      "details": "Brand: Nike",
+      "art": "sneaker",
+      "added": 39,
+      "image": "images/p-nmxusptcz-mxutfb171c1.jpg",
+      "colors": [
+        {
+          "name": "black1",
+          "hex": "#000000",
+          "off": false,
+          "img": 1
+        },
+        {
+          "name": "black2",
+          "hex": "#000000",
+          "off": false,
+          "img": 2
+        },
+        {
+          "name": "black3",
+          "hex": "#000000",
+          "off": false,
+          "img": 3
+        },
+        {
+          "name": "black4",
+          "hex": "#000000",
+          "off": false,
+          "img": 4
+        },
+        {
+          "name": "white",
+          "hex": "#ffffff",
+          "off": false,
+          "img": 5
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44"
+        ],
+        "off": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxusptcz-mxutfb171c1.jpg",
+        "images/p-nmxusptcz-mxutfb2ejdf.jpg",
+        "images/p-nmxusptcz-mxutfb3997g.jpg",
+        "images/p-nmxusptcz-mxutfb4bdej.jpg",
+        "images/p-nmxusptcz-mxutfd40cl2.jpg"
+      ]
+    },
+    {
       "id": "nmxureunc",
       "name": "Air Jordan 1",
       "cat": "shoes",
@@ -1801,42 +1880,48 @@ window.VL_DATA = {
       "images": []
     },
     {
-      "name": "Everyday running sneakers",
+      "name": "Air Jordan 4",
       "cat": "shoes",
       "type": "Sneakers",
-      "price": 34,
-      "was": 44,
+      "price": 48,
+      "was": 52,
       "inStock": true,
-      "exportMin": 12,
-      "desc": "Sample description. Replace this with the material, quality and what is in the package for your everyday running sneakers.",
-      "details": "Brand: Add your brand or supplier\nWarranty: Add your warranty terms",
+      "exportMin": 1,
+      "desc": "Original Nike Air Jordan 4 Sneakers\n\nExperience iconic sneaker culture with the Nike Air Jordan 4, combining legendary basketball heritage, premium design, and exceptional streetwear style. Designed for both comfort and a bold look, the Jordan 4 is a must-have for sneaker lovers.\n\nKey Features:\n\nIconic Design: Legendary Air Jordan 4 silhouette.\n\nPremium Materials: Durable leather, suede, or synthetic upper depending on the edition.\n\nAir Cushioning: Visible Nike Air unit for cushioned comfort.\n\nSignature Details: Classic mesh panels and distinctive lace support wings.\n\nDurable Outsole: Rubber outsole for reliable traction.\n\nEveryday Style: Perfect for casual wear, streetwear, and sneaker collections.\n\nBrand: Nike / Jordan\nModel: Air Jordan 4\nStyle: Basketball & Lifestyle Sneakers\nSuitable for: Men & Women\n\nStand out with the legendary style of the Air Jordan 4.",
+      "details": "Brand: nike",
       "art": "sneaker",
       "added": 28,
-      "image": "",
+      "image": "images/p-sh1-mxusq9m7gvk.jpg",
       "colors": [
         {
-          "name": "Plum",
-          "hex": "#6b2464",
+          "name": "Black1",
+          "hex": "#000000",
+          "off": false,
+          "img": 2
+        },
+        {
+          "name": "black2",
+          "hex": "#000000",
           "off": false,
           "img": 0
         },
         {
-          "name": "Emerald",
-          "hex": "#1f6b55",
+          "name": "Black3",
+          "hex": "#000000",
           "off": false,
-          "img": 0
+          "img": 1
         },
         {
-          "name": "Black",
-          "hex": "#27222a",
+          "name": "black4",
+          "hex": "#000000",
           "off": false,
-          "img": 0
+          "img": 3
         },
         {
-          "name": "Ivory",
-          "hex": "#d9cdb8",
+          "name": "white",
+          "hex": "#ffffff",
           "off": false,
-          "img": 0
+          "img": 4
         }
       ],
       "option": {
@@ -1851,8 +1936,8 @@ window.VL_DATA = {
           "43"
         ],
         "off": [
-          false,
-          false,
+          true,
+          true,
           false,
           false,
           false,
@@ -1871,7 +1956,13 @@ window.VL_DATA = {
         "step": 0
       },
       "id": "sh1",
-      "images": []
+      "images": [
+        "images/p-sh1-mxusq9m7gvk.jpg",
+        "images/p-sh1-mxusq9kd021.jpg",
+        "images/p-sh1-mxusq9mxmqr.jpg",
+        "images/p-sh1-mxusq9o1ps0.jpg",
+        "images/p-sh1-mxutdh75vhl.jpg"
+      ]
     },
     {
       "name": "Pointed block heels",
