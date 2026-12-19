@@ -238,7 +238,7 @@ window.VL_DATA = {
       "id": "nmxureunc",
       "name": "Air Jordan 1",
       "cat": "shoes",
-      "type": "Sneakers",
+      "type": "Boots",
       "price": 133,
       "was": 0,
       "inStock": true,
