@@ -235,6 +235,66 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxupo76y",
+      "name": "Nike Air Force 1",
+      "cat": "shoes",
+      "type": "Nike",
+      "price": 760,
+      "was": 800,
+      "inStock": true,
+      "exportMin": 1,
+      "desc": "Original Nike Air Force 1 Sneakers\n\nStep up your style with the Original Nike Air Force 1, an iconic sneaker that combines timeless design, comfort, and everyday versatility.\n\nKey Features:\n\nAuthentic Nike Design: Classic Air Force 1 silhouette.\n\nPremium Materials: Durable leather upper for a clean, stylish finish.\n\nAir Cushioning: Nike Air technology for lightweight comfort.\n\nDurable Outsole: Rubber sole with excellent traction.\n\nComfortable Fit: Padded collar and cushioned interior.\n\nVersatile Style: Perfect for casual wear, streetwear, and everyday outfits.\n\nStyle: Classic & Timeless\nBrand: Nike\nModel: Air Force 1\nSuitable for: Men & Women\n\nExperience the iconic sneaker that never goes out of style.",
+      "details": "Brand: Nike",
+      "art": "sneaker",
+      "added": 37,
+      "image": "images/p-nmxupo76y-mxupojy5p5p.jpg",
+      "colors": [
+        {
+          "name": "Standard",
+          "hex": "#6b2464",
+          "off": false,
+          "img": 0
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45"
+        ],
+        "off": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxupo76y-mxupojy5p5p.jpg",
+        "images/p-nmxupo76y-mxupojuv48a.jpg",
+        "images/p-nmxupo76y-mxupojvybp6.jpg",
+        "images/p-nmxupo76y-mxupojwlf1f.jpg",
+        "images/p-nmxupo76y-mxupojxlfiv.jpg",
+        "images/p-nmxupo76y-mxupojtiqjp.jpg",
+        "images/p-nmxupo76y-mxupojyhkzu.jpg"
+      ]
+    },
+    {
       "name": "HP  860 G11   ultra5",
       "cat": "electronics",
       "type": "computerr",
