@@ -235,6 +235,81 @@ window.VL_DATA = {
   ],
   "products": [
     {
+      "id": "nmxureunc",
+      "name": "Air Jordan 1",
+      "cat": "shoes",
+      "type": "Sneakers",
+      "price": 133,
+      "was": 0,
+      "inStock": true,
+      "exportMin": 1,
+      "desc": "Writing\n\nOriginal Nike Air Jordan 1 Sneakers\nStep into iconic streetwear style with the Original Nike Air Jordan 1. Combining legendary basketball heritage, premium materials, and timeless design, these sneakers deliver style and comfort for everyday wear.\n\nKey Features:\n- Iconic Design: Classic Air Jordan 1 silhouette.\n- Premium Materials: Durable leather upper with stylish detailing.\n- Comfortable Fit: Padded ankle collar for additional support.\n- Cushioned Comfort: Designed for everyday comfort.\n- Durable Outsole: Rubber sole for reliable traction.\n- Versatile Style: Perfect for casual outfits, streetwear, and everyday use.\nBrand: Nike / Jordan\nModel: Air Jordan 1\nStyle: Classic Basketball Sneakers\nSuitable for: Men & Women\n\nOwn a piece of sneaker history with the legendary Air Jordan 1.",
+      "details": "brand: nike",
+      "art": "sneaker",
+      "added": 38,
+      "image": "images/p-nmxureunc-mxurf5efryj.jpg",
+      "colors": [
+        {
+          "name": "red - black",
+          "hex": "#d80829",
+          "off": false,
+          "img": 0
+        },
+        {
+          "name": "blue - black",
+          "hex": "#374ca5",
+          "off": false,
+          "img": 0
+        },
+        {
+          "name": "green - white",
+          "hex": "#034e2d",
+          "off": false,
+          "img": 0
+        },
+        {
+          "name": "brown - white",
+          "hex": "#9e1f1f",
+          "off": false,
+          "img": 0
+        }
+      ],
+      "option": {
+        "label": "Size",
+        "values": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45"
+        ],
+        "off": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "prices": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "step": 0
+      },
+      "images": [
+        "images/p-nmxureunc-mxurf5efryj.jpg",
+        "images/p-nmxureunc-mxurf5dmz4a.jpg",
+        "images/p-nmxureunc-mxurf5ct7zg.jpg",
+        "images/p-nmxureunc-mxurf5faqoy.jpg"
+      ]
+    },
+    {
       "id": "nmxupo76y",
       "name": "Nike Air Force 1",
       "cat": "shoes",
