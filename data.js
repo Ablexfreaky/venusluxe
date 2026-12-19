@@ -253,25 +253,31 @@ window.VL_DATA = {
           "name": "red - black",
           "hex": "#d80829",
           "off": false,
-          "img": 0
+          "img": 1
         },
         {
           "name": "blue - black",
           "hex": "#374ca5",
           "off": false,
-          "img": 0
+          "img": 2
         },
         {
           "name": "green - white",
           "hex": "#034e2d",
           "off": false,
-          "img": 0
+          "img": 3
         },
         {
           "name": "brown - white",
           "hex": "#9e1f1f",
           "off": false,
-          "img": 0
+          "img": 4
+        },
+        {
+          "name": "silver - black",
+          "hex": "#616161",
+          "off": false,
+          "img": 5
         }
       ],
       "option": {
@@ -306,7 +312,8 @@ window.VL_DATA = {
         "images/p-nmxureunc-mxurf5efryj.jpg",
         "images/p-nmxureunc-mxurf5dmz4a.jpg",
         "images/p-nmxureunc-mxurf5ct7zg.jpg",
-        "images/p-nmxureunc-mxurf5faqoy.jpg"
+        "images/p-nmxureunc-mxurf5faqoy.jpg",
+        "images/p-nmxureunc-mxusokt96py.jpg"
       ]
     },
     {
