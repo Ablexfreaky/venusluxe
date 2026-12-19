@@ -86,7 +86,7 @@ window.VL_DATA = {
         "Chargers and cables",
         "Phone cases"
       ],
-      "image": "images/iphone 17 rpo max orange.jpg"
+      "image": ""
     },
     {
       "id": "clothing",
